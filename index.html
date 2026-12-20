@@ -281,9 +281,13 @@ html { overflow-x: clip; }
 .mockup-lines i:nth-child(4) { width: 45%; background: rgba(221,183,255,.3); }
 .work-foot { display: flex; flex-direction: column; gap: 10px; }
 @container (min-width: 640px) { .work-foot { flex-direction: row; } }
-.recovery { display: grid; gap: 20px; }
-.recovery .card { background: #fbfaf5; border: 1px solid rgba(19, 19, 27, .12); }
-.disclaimer { padding: 16px; border-radius: var(--radius-sm); background: #ebe6d8; border: 1px solid rgba(19, 19, 27, .12); font-style: italic; font-size: clamp(12.35px, calc(12.38px + 0.1599vw), 16.25px); color: var(--fg-2); }
+.recovery-panel { display: grid; gap: 22px; background: #fbfaf5; border: 3px solid #0b0b10; border-radius: 8px; box-shadow: 8px 8px 0 #0b0b10; }
+.recovery-panel .eyebrow-tag { display: inline-block; padding: 4px 10px; border: 2px solid #0b0b10; border-radius: 4px; background: #ffd60a; color: #0b0b10 !important; }
+.recovery-panel .grid > .card { background: #ffffff; border: 3px solid #0b0b10; border-radius: 6px; box-shadow: 5px 5px 0 #0b0b10; transition: transform .15s ease, box-shadow .15s ease; }
+.recovery-panel .grid > .card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 #0b0b10; }
+.recovery-panel .grid > .card .step-tag { display: inline-block; padding: 3px 8px; border-radius: 4px; background: #5b5bf7; color: #ffffff; }
+.recovery-panel .grid > .card h3 { color: #13131b; }
+.disclaimer { padding: 16px 18px; border-radius: 6px; background: #ebe6d8; border: 3px solid #0b0b10; box-shadow: 4px 4px 0 #0b0b10; font-style: italic; font-size: clamp(12.35px, calc(12.38px + 0.1599vw), 16.25px); color: var(--fg-2); }
 .philo .card { display: grid; gap: 10px; }
 .philo h3 { margin: 0; font: 600 clamp(17.1px, calc(17.14px + 0.2214vw), 22.5px)/1.4 var(--font-head); }
 .philo p { margin: 0; font-size: clamp(13.3px, calc(13.33px + 0.1722vw), 17.5px); color: var(--fg-2); }
@@ -536,13 +540,13 @@ footer { border-top: 1px solid var(--line); background: var(--bg); }
 </section>
 
 <section class="section sec-cream">
-  <div class="wrap card recovery" style="padding:clamp(20px,4vw,32px)">
-    <div><span class="mono c-cyan" style="font-size: clamp(11.4px, calc(11.42px + 0.1476vw), 15.0px)">SECURITY &amp; GUIDANCE</span><h2 class="h-md" style="margin-top:6px">Digital account recovery assistance</h2><p class="muted" style="margin:6px 0 0">Navigating technical recovery procedures with ethical, structured guidance.</p></div>
+  <div class="wrap recovery-panel" style="padding:clamp(20px,4vw,32px)">
+    <div><span class="mono eyebrow-tag" style="font-size: clamp(11.4px, calc(11.42px + 0.1476vw), 15.0px)">SECURITY &amp; GUIDANCE</span><h2 class="h-md" style="margin-top:6px">Digital account recovery assistance</h2><p class="muted" style="margin:6px 0 0">Navigating technical recovery procedures with ethical, structured guidance.</p></div>
     <div class="grid g-4">
-      <div class="card"><span class="mono c-primary" style="font-size: clamp(11.4px, calc(11.42px + 0.1476vw), 15.0px);font-weight:700">STEP 01</span><h3 class="h-sm" style="margin-top:8px">Assessment</h3><p class="muted" style="margin:6px 0 0;font-size: clamp(13.3px, calc(13.33px + 0.1722vw), 17.5px)">Evaluating the account state and security breach vectors.</p></div>
-      <div class="card"><span class="mono c-primary" style="font-size: clamp(11.4px, calc(11.42px + 0.1476vw), 15.0px);font-weight:700">STEP 02</span><h3 class="h-sm" style="margin-top:8px">Documentation</h3><p class="muted" style="margin:6px 0 0;font-size: clamp(13.3px, calc(13.33px + 0.1722vw), 17.5px)">Compiling verification materials and official logs.</p></div>
-      <div class="card"><span class="mono c-primary" style="font-size: clamp(11.4px, calc(11.42px + 0.1476vw), 15.0px);font-weight:700">STEP 03</span><h3 class="h-sm" style="margin-top:8px">Official recovery</h3><p class="muted" style="margin:6px 0 0;font-size: clamp(13.3px, calc(13.33px + 0.1722vw), 17.5px)">Following authorized platform dispute and recovery channels.</p></div>
-      <div class="card"><span class="mono c-primary" style="font-size: clamp(11.4px, calc(11.42px + 0.1476vw), 15.0px);font-weight:700">STEP 04</span><h3 class="h-sm" style="margin-top:8px">Follow-up</h3><p class="muted" style="margin:6px 0 0;font-size: clamp(13.3px, calc(13.33px + 0.1722vw), 17.5px)">Securing credentials and implementing preventive measures.</p></div>
+      <div class="card"><span class="mono step-tag" style="font-size: clamp(11.4px, calc(11.42px + 0.1476vw), 15.0px);font-weight:700">STEP 01</span><h3 class="h-sm" style="margin-top:8px">Assessment</h3><p class="muted" style="margin:6px 0 0;font-size: clamp(13.3px, calc(13.33px + 0.1722vw), 17.5px)">Evaluating the account state and security breach vectors.</p></div>
+      <div class="card"><span class="mono step-tag" style="font-size: clamp(11.4px, calc(11.42px + 0.1476vw), 15.0px);font-weight:700">STEP 02</span><h3 class="h-sm" style="margin-top:8px">Documentation</h3><p class="muted" style="margin:6px 0 0;font-size: clamp(13.3px, calc(13.33px + 0.1722vw), 17.5px)">Compiling verification materials and official logs.</p></div>
+      <div class="card"><span class="mono step-tag" style="font-size: clamp(11.4px, calc(11.42px + 0.1476vw), 15.0px);font-weight:700">STEP 03</span><h3 class="h-sm" style="margin-top:8px">Official recovery</h3><p class="muted" style="margin:6px 0 0;font-size: clamp(13.3px, calc(13.33px + 0.1722vw), 17.5px)">Following authorized platform dispute and recovery channels.</p></div>
+      <div class="card"><span class="mono step-tag" style="font-size: clamp(11.4px, calc(11.42px + 0.1476vw), 15.0px);font-weight:700">STEP 04</span><h3 class="h-sm" style="margin-top:8px">Follow-up</h3><p class="muted" style="margin:6px 0 0;font-size: clamp(13.3px, calc(13.33px + 0.1722vw), 17.5px)">Securing credentials and implementing preventive measures.</p></div>
     </div>
     <p class="disclaimer" style="margin:0">Ethical disclaimer: recovery assistance is provided strictly through legitimate, platform-authorized official channels. No unauthorized access, hacking, or policy circumvention is offered or performed.</p>
   </div>
