@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Digital Workflow Portfolio</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&family=Bebas+Neue&display=swap">
 <style>
 /* Layout: one column on phones, 12-col grid from 1024px. Dark-first system.
    Tokens from the Digital Workflow & Web Design style guide. */
@@ -354,6 +354,31 @@ footer { border-top: 1px solid var(--line); background: var(--bg); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Hero: full-height dark stage with a centered photo and oversized names on both sides */
+:root { --hero-accent: #cdff3a; }
+.hero.hero-stage { min-height: clamp(600px, 94vh, 920px); padding: 0; background: #0b0b10; }
+.hero-stage .hero-grid-bg { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px); background-size: 6cqi 6cqi; -webkit-mask-image: radial-gradient(ellipse at center, #000 35%, transparent 85%); mask-image: radial-gradient(ellipse at center, #000 35%, transparent 85%); }
+.hero-stage .hero-portrait { position: absolute; top: 0; bottom: 0; left: 50%; width: 42cqi; margin-left: -21cqi; max-width: none; aspect-ratio: auto; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+.hero-stage .hero-portrait > img { height: 100%; width: 100%; object-fit: cover; object-position: center top; -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 72%, transparent 100%); }
+.hero-stage .hero-portrait::after { display: none; }
+.hero-stage .hero-name { position: absolute; inset: 0; overflow: hidden; margin: 0; z-index: 2; pointer-events: none; font-family: "Bebas Neue", var(--font-head), sans-serif; font-weight: 400; text-transform: uppercase; color: var(--hero-accent); line-height: .82; }
+.hero-stage .hn-1 { position: absolute; left: 4cqi; top: 24%; font-size: 19cqi; }
+.hero-stage .hn-2 { position: absolute; right: 4cqi; bottom: 17%; font-size: 19cqi; }
+.hero-stage .hn-sub { position: absolute; right: 4cqi; bottom: 9%; font: 500 clamp(14px, 1.1cqi, 20px)/1.2 var(--font-body); text-transform: none; color: var(--fg); letter-spacing: .01em; }
+.hero-stage .hero-copy { position: absolute; top: 9%; right: 4cqi; z-index: 3; width: min(300px, 40cqi); display: grid; gap: 12px; justify-items: end; text-align: right; }
+.hero-stage .hero-copy p { margin: 0; font-size: clamp(12.5px, 0.9cqi, 15px); line-height: 1.6; color: var(--fg-2); }
+.hero-stage .hero-bottom { position: absolute; left: 4cqi; bottom: 8%; z-index: 3; display: flex; align-items: center; flex-wrap: wrap; gap: 16px; max-width: 40cqi; }
+.hero-stage .avatar { width: 56px; height: 56px; }
+@container (max-width: 759px) {
+  .hero-stage .hero-portrait { left: 0; right: 0; width: auto; margin-left: 0; }
+  .hero-stage::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(11,11,16,.15) 0%, rgba(11,11,16,.35) 40%, rgba(11,11,16,.92) 78%); }
+  .hero-stage .hn-1 { left: 4cqi; top: 12%; font-size: 21cqi; }
+  .hero-stage .hn-2 { left: 4cqi; right: auto; top: 27%; bottom: auto; font-size: 21cqi; }
+  .hero-stage .hn-sub { left: 4cqi; right: 4cqi; top: 45%; bottom: auto; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+  .hero-stage .hero-copy { top: auto; bottom: 25%; right: 4cqi; left: 4cqi; width: auto; justify-items: start; text-align: left; }
+  .hero-stage .hero-bottom { left: 4cqi; right: 4cqi; bottom: 3%; max-width: none; }
+}
 </style>
 
 <div class="stage" data-device="desktop" id="stage">
@@ -376,12 +401,16 @@ footer { border-top: 1px solid var(--line); background: var(--bg); }
 
 <main id="top">
 
-<section class="hero">
-  <div class="hero-glow" aria-hidden="true"></div>
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <span class="pill"><span class="dot"></span>Available for digital projects</span>
-      <svg class="avatar" id="avatar" viewBox="0 0 100 100" role="img" aria-label="Illustrated avatar whose eyes follow your cursor">
+<section class="hero hero-stage" aria-labelledby="hero-title">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="hero-portrait" role="img" aria-label="Portrait of James Jamora"><img src="img/portrait.jpg" alt=""></div>
+  <h1 class="hero-name" id="hero-title"><span class="hn-1">James</span><span class="hn-2">Jamora</span><span class="hn-sub">Full Stack Developer · Website Designer</span></h1>
+  <div class="hero-copy">
+    <span class="pill"><span class="dot"></span>Available for digital projects</span>
+    <p>I create modern web experiences, streamline digital workflows, support executive operations, and use AI-powered tools to turn ideas into efficient digital solutions.</p>
+  </div>
+  <div class="hero-bottom">
+    <svg class="avatar" id="avatar" viewBox="0 0 100 100" role="img" aria-label="Illustrated avatar whose eyes follow your cursor">
         <circle cx="50" cy="50" r="50" fill="#292933"/>
         <path d="M22 52 C20 26 38 18 52 20 C68 20 80 30 78 52 C72 38 60 34 50 36 C40 38 30 42 22 52 Z" fill="#23232e"/>
         <circle cx="50" cy="56" r="25" fill="#f2c9a8"/>
@@ -393,22 +422,10 @@ footer { border-top: 1px solid var(--line); background: var(--bg); }
         <circle cx="66" cy="63" r="3.5" fill="#f08f8f" opacity=".45"/>
         <path d="M44 68 Q50 72 56 68" stroke="#8a4b3c" stroke-width="2" fill="none" stroke-linecap="round"/>
       </svg>
-      <span class="label c-primary">Full Stack Developer · Website Designer</span>
-      <h1 class="h-xl">Designing digital experiences. Building smarter workflows.</h1>
-      <p class="muted" style="font-size: clamp(17.1px, calc(17.14px + 0.2214vw), 22.5px);line-height:1.6;margin:0;max-width:560px">I create modern web experiences, streamline digital workflows, support executive operations, and use AI-powered tools to turn ideas into efficient digital solutions.</p>
-      <div class="hero-actions">
-        <a class="btn" href="#projects">View my work</a>
-        <a class="btn btn-ghost" href="#contact">Let's work together</a>
-      </div>
+    <div class="hero-actions">
+      <a class="btn" href="#projects">View my work</a>
+      <a class="btn btn-ghost" href="#contact">Let's work together</a>
     </div>
-    <div class="hero-portrait" role="img" aria-label="Portrait of James with his skills: web design, UI/UX, FBA, EVA and AI workflow">
-      <img src="img/portrait.jpg" alt="">
-      <span class="float-tag t-cyan ft-1">Web design</span>
-      <span class="float-tag t-primary ft-2">FBA</span>
-      <span class="float-tag t-cyan ft-3">UI/UX</span>
-      <span class="float-tag t-violet ft-5">AI-assisted</span>
-      <span class="float-tag t-violet ft-4">EVA</span>
-          </div>
   </div>
 </section>
 
