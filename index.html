@@ -98,8 +98,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   box-shadow: inset 0 3px 0 rgba(255, 255, 255, .28), 0 5px 0 var(--btn-edge);
   transition: transform .12s ease, box-shadow .12s ease, border-color .2s;
 }
-.btn-ghost { --btn-edge: #0b0b10; background: #2a2a36; border-color: #0b0b10; color: var(--fg); box-shadow: inset 0 3px 0 rgba(255, 255, 255, .12), 0 5px 0 var(--btn-edge); }
-.btn-ghost:hover { border-color: #0b0b10; }
+.btn-ghost { --btn-edge: #0b0b10; background: transparent; border-color: #0b0b10; color: var(--fg); box-shadow: 0 5px 0 var(--btn-edge); }
+.btn-ghost:hover { background: var(--primary); color: var(--on-primary); --btn-edge: #2b2fb0; border-color: #0b0b10; }
 .btn-block { width: 100%; }
 
 /* Header */
@@ -382,13 +382,11 @@ footer { border-top: 1px solid var(--line); background: var(--bg); }
 }
 
 /* Alternating two-tone sections: cream (dotted) and blue. Tokens are redefined per section so cards and text adapt. */
-.sec-cream, .sec-blue { background-size: 22px 22px; }
 .sec-cream {
   --fg: #13131b; --fg-2: #4b4b57; --surface: #ffffff; --surface-low: #fbfaf5; --surface-high: #ebe6d8; --surface-top: #ddd7c6;
   --line: rgba(19, 19, 27, .14); --line-strong: rgba(19, 19, 27, .28);
   --primary: #3b5bfd; --primary-soft: #1e3ab8; --on-primary: #ffffff; --cyan: #2146e0; --violet-soft: #4a33c9;
   background-color: #f3efe4;
-  background-image: radial-gradient(rgba(19, 19, 27, .16) 1px, transparent 1.3px);
   color: var(--fg);
 }
 .sec-blue {
@@ -396,7 +394,6 @@ footer { border-top: 1px solid var(--line); background: var(--bg); }
   --line: rgba(255, 255, 255, .2); --line-strong: rgba(255, 255, 255, .36);
   --primary: #13131b; --primary-soft: #c9d4ff; --on-primary: #ffffff; --cyan: #ffd60a; --violet-soft: #ffd60a;
   background-color: #5b5bf7;
-  background-image: radial-gradient(rgba(255, 255, 255, .22) 1px, transparent 1.3px);
   color: var(--fg);
 }
 </style>
