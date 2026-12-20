@@ -425,6 +425,30 @@ footer { border-top: 1px solid var(--line); background: var(--bg); }
 .c-note { width: 100%; padding: 16px; border: 3px solid #0b0b10; border-radius: 6px; background: #0b0b10; color: #ffffff; box-shadow: 4px 4px 0 #5b5bf7; }
 .c-note b { display: block; font: 700 clamp(15px, calc(15.1px + 0.15vw), 19px)/1.3 var(--font-head); color: #ffd60a; }
 .c-note p { margin: 6px 0 0; font-size: clamp(13px, calc(13.1px + 0.12vw), 16px); color: rgba(255, 255, 255, .85); }
+
+/* Services: filter chips and light cards, matching the blocky style */
+.svc-filters { display: flex; flex-wrap: wrap; gap: 14px 16px; justify-content: center; margin: 0 0 clamp(28px, 4vw, 44px); }
+.svc-filter { font: 700 clamp(12px, calc(12.1px + 0.14vw), 15px)/1.2 var(--font-head); letter-spacing: .04em; text-transform: uppercase; padding: 10px 16px; background: #ffffff; color: #13131b; border: 3px solid #0b0b10; border-radius: 4px; box-shadow: 4px 4px 0 #0b0b10; cursor: pointer; transition: transform .12s ease, box-shadow .12s ease, background .15s ease, color .15s ease; }
+.svc-filter:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #0b0b10; }
+.svc-filter:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #0b0b10; }
+.svc-filter.is-active { background: #13131b; color: #ffffff; }
+.svc-filter:focus-visible { outline: 3px solid #ffd60a; outline-offset: 3px; }
+.svc-grid { display: grid; gap: 22px; }
+@container (min-width: 640px) { .svc-grid { grid-template-columns: 1fr 1fr; } }
+.svc-card { --fg: #13131b; --fg-2: #4b4b57; display: flex; flex-direction: column; gap: 14px; background: #ffffff; color: #13131b; border: 3px solid #0b0b10; border-radius: 8px; box-shadow: 6px 6px 0 #0b0b10; padding: clamp(20px, 3.5vw, 28px); transition: transform .15s ease, box-shadow .15s ease; }
+.svc-card:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 #0b0b10; }
+.svc-card[hidden] { display: none; }
+.svc-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.svc-tag { display: inline-block; padding: 5px 10px; border: 2px solid #0b0b10; border-radius: 4px; background: #ffd60a; color: #0b0b10; font: 700 clamp(10.5px, calc(10.6px + 0.12vw), 13px)/1.2 var(--font-head); letter-spacing: .06em; text-transform: uppercase; }
+.svc-num { font: 600 clamp(12px, calc(12.1px + 0.12vw), 15px)/1 var(--font-head); color: #4b4b57; }
+.svc-icon { font-size: 34px; color: #5b5bf7; font-variation-settings: 'FILL' 1; }
+.svc-card h3 { margin: 0; font: 700 clamp(18px, calc(18.1px + 0.2vw), 23px)/1.3 var(--font-head); color: #13131b; }
+.svc-card p { margin: 0; font-size: clamp(13.5px, calc(13.6px + 0.16vw), 17px); color: #4b4b57; }
+.svc-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.svc-chip { padding: 4px 10px; border: 2px solid #0b0b10; border-radius: 4px; background: #fbfaf5; font: 700 clamp(10.5px, calc(10.6px + 0.12vw), 13px)/1.3 var(--font-head); letter-spacing: .05em; text-transform: uppercase; color: #13131b; }
+.svc-more { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font: 700 clamp(12.5px, calc(12.6px + 0.14vw), 16px)/1.2 var(--font-head); color: #13131b; text-decoration: none; border-bottom: 3px solid #5b5bf7; padding-bottom: 2px; }
+.svc-more .material-symbols-outlined { font-size: 18px; }
+.svc-card:hover .svc-more { color: #5b5bf7; }
 </style>
 
 <div class="stage" data-device="desktop" id="stage">
@@ -503,8 +527,46 @@ footer { border-top: 1px solid var(--line); background: var(--bg); }
 <section class="section sec-blue" id="services">
   <div class="wrap">
     <div class="section-head"><span class="label c-primary">What I offer</span><h2 class="h-md">Specialized digital services</h2><p class="muted" style="margin:0">Comprehensive solutions to elevate your brand and optimize daily operations.</p></div>
-    <div class="grid g-3">
-      <article class="card hoverable svc"><div><div class="row-meta"><span class="mono c-primary" style="font-size: clamp(11.4px, calc(11.42px + 0.1476vw), 15.0px)">01</span><span class="material-symbols-outlined c-cyan fill">code</span></div><h3 style="margin-top:16px">Full Stack Developer</h3><p>Front-end and back-end development with responsive layouts, forms, and integrations that work across every device.</p><div class="skill-tags"><span class="chip c-cyan">Front-end</span><span class="chip c-cyan">Back-end</span></div></div><a class="more" href="#contact">Explore service <span class="material-symbols-outlined" style="font-size: clamp(17.1px, calc(17.14px + 0.2214vw), 22.5px)">arrow_forward</span></a></article><article class="card hoverable svc"><div><div class="row-meta"><span class="mono c-primary" style="font-size: clamp(11.4px, calc(11.42px + 0.1476vw), 15.0px)">02</span><span class="material-symbols-outlined c-cyan fill">support_agent</span></div><h3 style="margin-top:16px">Executive Virtual Assistant</h3><p>Email, calendar, travel, and file management so your day runs smoothly and on schedule.</p><div class="skill-tags"><span class="chip c-cyan">Admin</span><span class="chip c-cyan">Scheduling</span></div></div><a class="more" href="#contact">Explore service <span class="material-symbols-outlined" style="font-size: clamp(17.1px, calc(17.14px + 0.2214vw), 22.5px)">arrow_forward</span></a></article><article class="card hoverable svc"><div><div class="row-meta"><span class="mono c-primary" style="font-size: clamp(11.4px, calc(11.42px + 0.1476vw), 15.0px)">03</span><span class="material-symbols-outlined c-cyan fill">smart_toy</span></div><h3 style="margin-top:16px">AI Automation Specialist</h3><p>Workflow automation and AI-assisted tools that remove repetitive work and speed up daily operations.</p><div class="skill-tags"><span class="chip c-cyan">Automation</span><span class="chip c-cyan">AI workflows</span></div></div><a class="more" href="#contact">Explore service <span class="material-symbols-outlined" style="font-size: clamp(17.1px, calc(17.14px + 0.2214vw), 22.5px)">arrow_forward</span></a></article><article class="card hoverable svc"><div><div class="row-meta"><span class="mono c-primary" style="font-size: clamp(11.4px, calc(11.42px + 0.1476vw), 15.0px)">04</span><span class="material-symbols-outlined c-cyan fill">design_services</span></div><h3 style="margin-top:16px">Website Designer</h3><p>UI/UX design, responsive layouts, landing pages, and design systems built in Figma.</p><div class="skill-tags"><span class="chip c-cyan">UI/UX</span><span class="chip c-cyan">Figma</span></div></div><a class="more" href="#contact">Explore service <span class="material-symbols-outlined" style="font-size: clamp(17.1px, calc(17.14px + 0.2214vw), 22.5px)">arrow_forward</span></a></article>
+    <div class="svc-filters" role="group" aria-label="Filter services">
+      <button class="svc-filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="svc-filter" type="button" data-filter="fsd" aria-pressed="false">Full Stack Developer</button>
+      <button class="svc-filter" type="button" data-filter="eva" aria-pressed="false">Executive Virtual Assistant</button>
+      <button class="svc-filter" type="button" data-filter="ai" aria-pressed="false">AI Automation Specialist</button>
+      <button class="svc-filter" type="button" data-filter="web" aria-pressed="false">Website Designer</button>
+    </div>
+    <div class="svc-grid">
+      <article class="svc-card" data-cat="fsd">
+        <div class="svc-top"><span class="svc-tag">Development</span><span class="svc-num">01</span></div>
+        <div class="svc-icon material-symbols-outlined" aria-hidden="true">code</div>
+        <h3>Full Stack Developer</h3>
+        <p>Front-end and back-end development with responsive layouts, forms, and integrations that work across every device.</p>
+        <div class="svc-chips"><span class="svc-chip">Front-end</span><span class="svc-chip">Back-end</span></div>
+        <a class="svc-more" href="#contact">Explore service <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+      </article>
+      <article class="svc-card" data-cat="eva">
+        <div class="svc-top"><span class="svc-tag">Operations</span><span class="svc-num">02</span></div>
+        <div class="svc-icon material-symbols-outlined" aria-hidden="true">support_agent</div>
+        <h3>Executive Virtual Assistant</h3>
+        <p>Email, calendar, travel, and file management so your day runs smoothly and on schedule.</p>
+        <div class="svc-chips"><span class="svc-chip">Admin</span><span class="svc-chip">Scheduling</span></div>
+        <a class="svc-more" href="#contact">Explore service <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+      </article>
+      <article class="svc-card" data-cat="ai">
+        <div class="svc-top"><span class="svc-tag">Automation</span><span class="svc-num">03</span></div>
+        <div class="svc-icon material-symbols-outlined" aria-hidden="true">smart_toy</div>
+        <h3>AI Automation Specialist</h3>
+        <p>Workflow automation and AI-assisted tools that remove repetitive work and speed up daily operations.</p>
+        <div class="svc-chips"><span class="svc-chip">Automation</span><span class="svc-chip">AI workflows</span></div>
+        <a class="svc-more" href="#contact">Explore service <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+      </article>
+      <article class="svc-card" data-cat="web">
+        <div class="svc-top"><span class="svc-tag">Design</span><span class="svc-num">04</span></div>
+        <div class="svc-icon material-symbols-outlined" aria-hidden="true">design_services</div>
+        <h3>Website Designer</h3>
+        <p>UI/UX design, responsive layouts, landing pages, and design systems built in Figma.</p>
+        <div class="svc-chips"><span class="svc-chip">UI/UX</span><span class="svc-chip">Figma</span></div>
+        <a class="svc-more" href="#contact">Explore service <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+      </article>
     </div>
   </div>
 </section>
@@ -883,4 +945,17 @@ footer { border-top: 1px solid var(--line); background: var(--bg); }
   window.addEventListener('blur', reset);
   reset();
 })();
+
+  // Services filter: show only the chosen service card
+  (function () {
+    var filters = document.querySelectorAll('.svc-filter');
+    var cards = document.querySelectorAll('.svc-card');
+    filters.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-filter');
+        filters.forEach(function (f) { var on = f === btn; f.classList.toggle('is-active', on); f.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        cards.forEach(function (c) { c.hidden = !(key === 'all' || c.getAttribute('data-cat') === key); });
+      });
+    });
+  })();
 </script>
