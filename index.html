@@ -400,6 +400,31 @@ footer { border-top: 1px solid var(--line); background: var(--bg); }
   background-color: #5b5bf7;
   color: var(--fg);
 }
+
+/* Contact: two-column layout with hard-edged panels, matching the blocky button style */
+.contact-grid { display: grid; gap: 28px; align-items: start; }
+@container (min-width: 900px) { .contact-grid { grid-template-columns: 1.25fr 1fr; } }
+.c-panel { --fg: #13131b; --fg-2: #4b4b57; --surface: #ffffff; --surface-low: #fbfaf5; --surface-high: #ebe6d8; --line: rgba(19, 19, 27, .14); --line-strong: rgba(19, 19, 27, .28); --primary: #5b5bf7; --primary-soft: #1e3ab8; --on-primary: #ffffff; --cyan: #2146e0;
+  display: grid; gap: 18px; background: #ffffff; color: var(--fg); border: 3px solid #0b0b10; border-radius: 8px; box-shadow: 8px 8px 0 #0b0b10; padding: clamp(22px, 4vw, 36px); text-align: left; justify-items: start; }
+.c-panel .cta-actions { justify-content: flex-start; }
+.c-panel .c-primary { color: #2146e0; }
+.contact-main .contact-form { max-width: none; margin: 0; background: #fbfaf5; border: 3px solid #0b0b10; border-radius: 6px; box-shadow: 5px 5px 0 #0b0b10; width: 100%; }
+.contact-main .contact-form input, .contact-main .contact-form select, .contact-main .contact-form textarea { background: #f3efe4; color: #13131b; border: 3px solid #0b0b10; border-radius: 4px; padding: 11px 13px; }
+.contact-main .contact-form input::placeholder, .contact-main .contact-form textarea::placeholder { color: #7a7a86; }
+.contact-main .contact-form input:focus-visible, .contact-main .contact-form select:focus-visible, .contact-main .contact-form textarea:focus-visible { outline: none; box-shadow: 3px 3px 0 #5b5bf7; }
+.contact-main .contact-form label { color: #13131b; }
+.contact-side { gap: 14px; }
+.c-link { display: flex; align-items: center; gap: 14px; padding: 14px; border: 3px solid #0b0b10; border-radius: 6px; box-shadow: 4px 4px 0 #0b0b10; color: #0b0b10; text-decoration: none; width: 100%; transition: transform .12s ease, box-shadow .12s ease; }
+.c-link:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #0b0b10; }
+.c-link:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #0b0b10; }
+.c-link-blue { background: #3b5bfd; color: #ffffff; }
+.c-link-pink { background: #ff5a66; }
+.c-link b { display: block; font: 700 clamp(14px, calc(14.1px + 0.15vw), 18px)/1.2 var(--font-head); }
+.c-link small { display: block; font-size: clamp(12px, calc(12.1px + 0.12vw), 15px); opacity: .85; word-break: break-all; }
+.c-ico { flex: 0 0 auto; width: 44px; height: 44px; display: grid; place-items: center; background: #0b0b10; color: #ffffff; border-radius: 4px; font: 700 20px/1 var(--font-head); }
+.c-note { width: 100%; padding: 16px; border: 3px solid #0b0b10; border-radius: 6px; background: #0b0b10; color: #ffffff; box-shadow: 4px 4px 0 #5b5bf7; }
+.c-note b { display: block; font: 700 clamp(15px, calc(15.1px + 0.15vw), 19px)/1.3 var(--font-head); color: #ffd60a; }
+.c-note p { margin: 6px 0 0; font-size: clamp(13px, calc(13.1px + 0.12vw), 16px); color: rgba(255, 255, 255, .85); }
 </style>
 
 <div class="stage" data-device="desktop" id="stage">
@@ -574,15 +599,16 @@ footer { border-top: 1px solid var(--line); background: var(--bg); }
 </section>
 
 <section class="section sec-blue" id="contact">
-  <div class="wrap cta-panel">
-    <span class="label c-primary">Get in touch</span>
-    <h2 class="h-lg" style="max-width:560px">Have a project in mind?</h2>
-    <p class="muted" style="margin:0;font-size: clamp(17.1px, calc(17.14px + 0.2214vw), 22.5px);max-width:480px">Let's collaborate on transforming your digital workflow and web design needs into high-performing solutions.</p>
-    <div class="cta-actions">
-      <button class="btn" type="button" data-email-toggle aria-expanded="false" aria-controls="email-panel">Start a conversation →</button>
-      <a class="btn btn-ghost" href="#projects">View my work →</a>
-    </div>
-    <form id="email-panel" class="contact-form" hidden novalidate action="https://script.google.com/macros/s/AKfycbwtlWenBU8SMkqwR1uGKGCTQlAJPaUuIvcuwxRco0cEGYt7hR6euqm5frMFHDf-69QK/exec" method="POST">
+  <div class="wrap contact-grid">
+    <div class="c-panel contact-main">
+      <span class="label c-primary">Get in touch</span>
+      <h2 class="h-lg" style="max-width:560px">Have a project in mind?</h2>
+      <p class="muted" style="margin:0;font-size: clamp(16px, calc(16.1px + 0.15vw), 20px);max-width:480px">Let's collaborate on transforming your digital workflow and web design needs into high-performing solutions.</p>
+      <div class="cta-actions">
+        <button class="btn" type="button" data-email-toggle aria-expanded="false" aria-controls="email-panel">Start a conversation →</button>
+        <a class="btn btn-ghost" href="#projects">View my work →</a>
+      </div>
+      <form id="email-panel" class="contact-form" hidden novalidate action="https://script.google.com/macros/s/AKfycbwtlWenBU8SMkqwR1uGKGCTQlAJPaUuIvcuwxRco0cEGYt7hR6euqm5frMFHDf-69QK/exec" method="POST">
       <div class="cf-grid">
         <label>Your name<input name="name" type="text" required autocomplete="name" placeholder="Your name"></label>
         <label>Your email<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
@@ -599,9 +625,15 @@ footer { border-top: 1px solid var(--line); background: var(--bg); }
       <label>What do you need?<textarea name="message" rows="4" required placeholder="Tell me about your project or task"></textarea></label>
       <button class="btn" type="submit">Send message</button>
       <p id="cf-status" class="cf-note" role="status" aria-live="polite"></p>
-      <p class="muted cf-note">If the message does not go through, email me at <strong id="email-text">jamesivanrecover@gmail.com</strong>.</p>
+      <p class="muted cf-note">If the message does not go through, email me at <strong>jamesivanrecover@gmail.com</strong>.</p>
     </form>
-    <div class="links"><a href="https://www.facebook.com/poc.haccoo.2025" target="_blank" rel="noopener">Facebook</a></div>
+    </div>
+    <aside class="c-panel contact-side">
+      <h3 class="h-md" style="margin:0">Connect with me</h3>
+      <a class="c-link c-link-blue" href="https://www.facebook.com/poc.haccoo.2025" target="_blank" rel="noopener"><span class="c-ico">f</span><span><b>Facebook</b><small>Click to connect</small></span></a>
+      <div class="c-link c-link-pink"><span class="c-ico">@</span><span><b>Email</b><small id="email-text">jamesivanrecover@gmail.com</small></span></div>
+      <div class="c-note"><b>Quick response</b><p>Send a message through the form and I will get back to you soon.</p></div>
+    </aside>
   </div>
 </section>
 
