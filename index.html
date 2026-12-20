@@ -484,6 +484,13 @@ html { overflow-x: clip; }
 .pw-thumbs .thumb { border: 3px solid #0b0b10; border-radius: 4px; box-shadow: 3px 3px 0 #0b0b10; overflow: hidden; padding: 0; background: #fbfaf5; transition: transform .12s ease, box-shadow .12s ease; }
 .pw-thumbs .thumb:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 #0b0b10; }
 .pw-thumbs .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* All boxes: white cards with thick borders and hard shadows, including inside the blue sections */
+.card { border: 3px solid #0b0b10; border-radius: 6px; box-shadow: 6px 6px 0 #0b0b10; }
+.card:hover { box-shadow: 8px 8px 0 #0b0b10; }
+.sec-blue .card { --fg: #13131b; --fg-2: #4b4b57; --surface: #ffffff; --surface-low: #fbfaf5; --surface-high: #ebe6d8; --surface-top: #ddd7c6; --line: rgba(19, 19, 27, .14); --line-strong: rgba(19, 19, 27, .28); --primary: #5b5bf7; --primary-soft: #1e3ab8; --on-primary: #ffffff; --cyan: #2146e0; background: #ffffff; color: #13131b; }
+.sec-blue .card .c-cyan, .sec-blue .card .c-violet { color: #2146e0; }
+.sec-blue .card .muted, .sec-blue .card p { color: #4b4b57; }
 </style>
 
 <div class="stage" data-device="desktop" id="stage">
