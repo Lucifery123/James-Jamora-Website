@@ -510,6 +510,12 @@ html { overflow-x: clip; }
 .rm-bar { height: 12px; border-top: 3px solid #0b0b10; background: #f3efe4; }
 .rm-bar i { display: block; height: 100%; width: calc(var(--p) * 1%); background: var(--acc); }
 
+
+/* Hero roles line: wrap neatly over several lines */
+.hero-stage .hn-sub { max-width: 36cqi; text-align: right; line-height: 1.4; white-space: normal; }
+@container (max-width: 759px) { .hero-stage .hn-sub { max-width: 90cqi; text-align: left; } }
+/* Hero ghost button: solid dark fill so it reads over the photo */
+.hero .btn-ghost { background: #13131b; color: #ffffff; }
 </style>
 
 <div class="stage" data-device="desktop" id="stage">
@@ -535,7 +541,7 @@ html { overflow-x: clip; }
 <section class="hero hero-stage" aria-labelledby="hero-title">
   <div class="hero-grid-bg" aria-hidden="true"></div>
   <div class="hero-portrait" role="img" aria-label="Portrait of James Jamora"><img src="img/portrait.jpg" alt=""></div>
-  <h1 class="hero-name" id="hero-title"><span class="hn-1">James</span><span class="hn-2">Jamora</span><span class="hn-sub">Full Stack Developer · Website Designer</span></h1>
+  <h1 class="hero-name" id="hero-title"><span class="hn-1">James</span><span class="hn-2">Jamora</span><span class="hn-sub">Full Stack Developer · Executive Virtual Assistant · AI Automation Specialist · Website Designer</span></h1>
   <div class="hero-copy">
     <span class="pill"><span class="dot"></span>Available for digital projects</span>
     <p>I create modern web experiences, streamline digital workflows, support executive operations, and use AI-powered tools to turn ideas into efficient digital solutions.</p>
