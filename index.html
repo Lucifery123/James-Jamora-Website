@@ -465,6 +465,25 @@ html { overflow-x: clip; }
 .foot-top { display: grid; place-items: center; width: 48px; height: 48px; background: #ffd60a; color: #0b0b10; border: 3px solid #0b0b10; border-radius: 4px; box-shadow: 4px 4px 0 #5b5bf7; text-decoration: none; transition: transform .12s ease, box-shadow .12s ease; }
 .foot-top:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #5b5bf7; }
 .foot-top:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #5b5bf7; }
+
+/* Selected work: filter chips and light cards, matching the services style */
+.pw-filters { display: flex; flex-wrap: wrap; gap: 14px 16px; justify-content: center; margin: 0 0 clamp(28px, 4vw, 40px); }
+.pw-filter { font: 700 clamp(12px, calc(12.1px + 0.14vw), 15px)/1.2 var(--font-head); letter-spacing: .04em; text-transform: uppercase; padding: 10px 16px; background: #ffffff; color: #13131b; border: 3px solid #0b0b10; border-radius: 4px; box-shadow: 4px 4px 0 #0b0b10; cursor: pointer; transition: transform .12s ease, box-shadow .12s ease, background .15s ease, color .15s ease; }
+.pw-filter:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #0b0b10; }
+.pw-filter:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #0b0b10; }
+.pw-filter.is-active { background: #13131b; color: #ffffff; }
+.pw-filter:focus-visible { outline: 3px solid #5b5bf7; outline-offset: 3px; }
+.pw-grid { display: grid; gap: 26px; }
+@container (min-width: 900px) { .pw-grid { grid-template-columns: 1fr 1fr; } }
+.pw-card { background: #ffffff; color: #13131b; border: 3px solid #0b0b10; border-radius: 8px; box-shadow: 6px 6px 0 #0b0b10; padding: clamp(18px, 3vw, 24px); display: grid; gap: 16px; align-content: start; }
+.pw-card[hidden] { display: none; }
+.pw-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.pw-tag { display: inline-block; padding: 5px 10px; border: 2px solid #0b0b10; border-radius: 4px; background: #ffd60a; color: #0b0b10; font: 700 clamp(10.5px, calc(10.6px + 0.12vw), 13px)/1.2 var(--font-head); letter-spacing: .06em; text-transform: uppercase; }
+.pw-count { font: 600 clamp(11.5px, calc(11.6px + 0.12vw), 14px)/1 var(--font-head); color: #4b4b57; letter-spacing: .05em; text-transform: uppercase; }
+.pw-thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pw-thumbs .thumb { border: 3px solid #0b0b10; border-radius: 4px; box-shadow: 3px 3px 0 #0b0b10; overflow: hidden; padding: 0; background: #fbfaf5; transition: transform .12s ease, box-shadow .12s ease; }
+.pw-thumbs .thumb:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 #0b0b10; }
+.pw-thumbs .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 </style>
 
 <div class="stage" data-device="desktop" id="stage">
@@ -608,29 +627,33 @@ html { overflow-x: clip; }
 
 <section class="section sec-cream" id="projects">
   <div class="wrap">
-    <div class="section-head" style="margin-bottom:24px"><h2 class="h-md">Selected work</h2></div>
-    <div class="grid g-2">
-      <article class="card hoverable work">
-        <div class="thumbs">
-        <button class="thumb" type="button" data-sample-src="samples/construction.png" data-sample-alt="CL Materials homepage design" aria-label="View CL Materials homepage design full size"><img src="samples/construction.png" alt="CL Materials homepage design preview"><span>CL Materials</span></button>
-        <button class="thumb" type="button" data-sample-src="samples/medstaff.jpg" data-sample-alt="MedStaff healthcare homepage design" aria-label="View MedStaff healthcare homepage design full size"><img src="samples/medstaff.jpg" alt="MedStaff healthcare homepage design preview"><span>MedStaff</span></button>
-        <button class="thumb" type="button" data-sample-src="samples/fitcore.png" data-sample-alt="Fit Core gym homepage design" aria-label="View Fit Core gym homepage design full size"><img src="samples/fitcore.png" alt="Fit Core gym homepage design preview"><span>Fit Core</span></button>
-        <button class="thumb" type="button" data-sample-src="samples/jabank.jpg" data-sample-alt="JABank banking homepage design" aria-label="View JABank banking homepage design full size"><img src="samples/jabank.jpg" alt="JABank banking homepage design preview"><span>JABank</span></button>
-      </div>
-      <div class="row-meta"><span class="label c-cyan">Website design</span></div>
-      </article>
-      <article class="card hoverable work">
-        <div class="thumbs">
-        <button class="thumb" type="button" data-sample-src="eva-samples/eva-calendar-month.jpg" data-sample-alt="EVA calendar management: month view" aria-label="View EVA calendar month view full size"><img src="eva-samples/eva-calendar-month.jpg" alt="EVA calendar management month view preview" loading="lazy"><span>Month view</span></button>
-        <button class="thumb" type="button" data-sample-src="eva-samples/eva-calendar-week.jpg" data-sample-alt="EVA calendar management: week view" aria-label="View EVA calendar week view full size"><img src="eva-samples/eva-calendar-week.jpg" alt="EVA calendar management week view preview" loading="lazy"><span>Week view</span></button>
-        <button class="thumb" type="button" data-sample-src="eva-samples/eva-event-weekly-meeting.jpg" data-sample-alt="EVA meeting scheduling: weekly team meeting" aria-label="View EVA weekly team meeting event full size"><img src="eva-samples/eva-event-weekly-meeting.jpg" alt="EVA weekly team meeting event preview" loading="lazy"><span>Meeting</span></button>
-        <button class="thumb" type="button" data-sample-src="eva-samples/eva-event-workout.jpg" data-sample-alt="EVA calendar management: personal workout event" aria-label="View EVA personal workout event full size"><img src="eva-samples/eva-event-workout.jpg" alt="EVA personal workout event preview" loading="lazy"><span>Workout</span></button>
+    <div class="section-head" style="margin-bottom:24px"><span class="label c-primary">Sample work</span><h2 class="h-md">Selected work</h2></div>
+    <div class="pw-filters" role="group" aria-label="Filter sample work">
+      <button class="pw-filter is-active" type="button" data-pw="all" aria-pressed="true">All</button>
+      <button class="pw-filter" type="button" data-pw="web" aria-pressed="false">Website design</button>
+      <button class="pw-filter" type="button" data-pw="eva" aria-pressed="false">EVA</button>
+    </div>
+    <div class="pw-grid">
+      <article class="pw-card" data-pw-cat="web">
+        <div class="pw-head"><span class="pw-tag">Website design</span><span class="pw-count">4 samples</span></div>
+        <div class="pw-thumbs">
+          <button class="thumb" type="button" data-sample-src="samples/construction.png" data-sample-alt="CL Materials homepage design" aria-label="View CL Materials homepage design full size"><img src="samples/construction.png" alt="CL Materials homepage design preview"><span>CL Materials</span></button>
+          <button class="thumb" type="button" data-sample-src="samples/medstaff.jpg" data-sample-alt="MedStaff healthcare homepage design" aria-label="View MedStaff healthcare homepage design full size"><img src="samples/medstaff.jpg" alt="MedStaff healthcare homepage design preview"><span>MedStaff</span></button>
+          <button class="thumb" type="button" data-sample-src="samples/fitcore.png" data-sample-alt="Fit Core gym homepage design" aria-label="View Fit Core gym homepage design full size"><img src="samples/fitcore.png" alt="Fit Core gym homepage design preview"><span>Fit Core</span></button>
+          <button class="thumb" type="button" data-sample-src="samples/jabank.jpg" data-sample-alt="JABank banking homepage design" aria-label="View JABank banking homepage design full size"><img src="samples/jabank.jpg" alt="JABank banking homepage design preview"><span>JABank</span></button>
         </div>
-      <div class="row-meta"><span class="label c-violet">EVA</span></div>
       </article>
-      
-            </div>
-      </div>
+      <article class="pw-card" data-pw-cat="eva">
+        <div class="pw-head"><span class="pw-tag">EVA</span><span class="pw-count">4 samples</span></div>
+        <div class="pw-thumbs">
+          <button class="thumb" type="button" data-sample-src="eva-samples/eva-calendar-month.jpg" data-sample-alt="EVA calendar management: month view" aria-label="View EVA calendar month view full size"><img src="eva-samples/eva-calendar-month.jpg" alt="EVA calendar management month view preview" loading="lazy"><span>Month view</span></button>
+          <button class="thumb" type="button" data-sample-src="eva-samples/eva-calendar-week.jpg" data-sample-alt="EVA calendar management: week view" aria-label="View EVA calendar week view full size"><img src="eva-samples/eva-calendar-week.jpg" alt="EVA calendar management week view preview" loading="lazy"><span>Week view</span></button>
+          <button class="thumb" type="button" data-sample-src="eva-samples/eva-event-weekly-meeting.jpg" data-sample-alt="EVA meeting scheduling: weekly team meeting" aria-label="View EVA weekly team meeting event full size"><img src="eva-samples/eva-event-weekly-meeting.jpg" alt="EVA weekly team meeting event preview" loading="lazy"><span>Meeting</span></button>
+          <button class="thumb" type="button" data-sample-src="eva-samples/eva-event-workout.jpg" data-sample-alt="EVA calendar management: personal workout event" aria-label="View EVA personal workout event full size"><img src="eva-samples/eva-event-workout.jpg" alt="EVA personal workout event preview" loading="lazy"><span>Workout</span></button>
+        </div>
+      </article>
+    </div>
+  </div>
 </section>
 
 <section class="section sec-blue" id="certifications">
@@ -989,6 +1012,19 @@ html { overflow-x: clip; }
         var key = btn.getAttribute('data-filter');
         filters.forEach(function (f) { var on = f === btn; f.classList.toggle('is-active', on); f.setAttribute('aria-pressed', on ? 'true' : 'false'); });
         cards.forEach(function (c) { c.hidden = !(key === 'all' || c.getAttribute('data-cat') === key); });
+      });
+    });
+  })();
+
+  // Selected work filter
+  (function () {
+    var pwFilters = document.querySelectorAll('.pw-filter');
+    var pwCards = document.querySelectorAll('.pw-card');
+    pwFilters.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-pw');
+        pwFilters.forEach(function (f) { var on = f === btn; f.classList.toggle('is-active', on); f.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        pwCards.forEach(function (c) { c.hidden = !(key === 'all' || c.getAttribute('data-pw-cat') === key); });
       });
     });
   })();
