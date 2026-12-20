@@ -516,6 +516,22 @@ html { overflow-x: clip; }
 @container (max-width: 759px) { .hero-stage .hn-sub { max-width: 90cqi; text-align: left; } }
 /* Hero ghost button: solid dark fill so it reads over the photo */
 .hero .btn-ghost { background: #13131b; color: #ffffff; }
+
+/* Four core roles: colored icon tiles, numbered headers, and bordered skill rows */
+.roles { display: grid; gap: 24px; }
+@container (min-width: 900px) { .roles { grid-template-columns: 1fr 1fr; } }
+.role { background: #ffffff; color: #13131b; border: 3px solid #0b0b10; border-radius: 8px; box-shadow: 6px 6px 0 #0b0b10; padding: clamp(20px, 3vw, 28px); display: flex; flex-direction: column; gap: 16px; transition: transform .15s ease, box-shadow .15s ease; }
+.role:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 #0b0b10; }
+.role-head { display: flex; justify-content: space-between; align-items: center; }
+.role-ico { width: 56px; height: 56px; display: grid; place-items: center; background: var(--acc); color: #0b0b10; border: 3px solid #0b0b10; border-radius: 6px; box-shadow: 3px 3px 0 #0b0b10; font-size: 30px; font-variation-settings: 'FILL' 1; }
+.role-no { font: 800 clamp(22px, calc(22.2px + 0.2vw), 28px)/1 var(--font-head); color: #b5b5c2; }
+.role h3 { margin: 0; font: 700 clamp(19px, calc(19.1px + 0.25vw), 26px)/1.25 var(--font-head); color: #13131b; }
+.role-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.role-list li { display: flex; align-items: center; gap: 10px; padding: 9px 12px; background: #fbfaf5; border: 2px solid #0b0b10; border-radius: 4px; font-size: clamp(13.5px, calc(13.6px + 0.16vw), 17px); color: #13131b; }
+.role-list li::before { content: ""; flex: 0 0 auto; width: 10px; height: 10px; background: var(--acc); border: 2px solid #0b0b10; }
+.tool-strip { margin-top: clamp(28px, 4vw, 40px); display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 18px; background: #ffffff; border: 3px solid #0b0b10; border-radius: 8px; box-shadow: 6px 6px 0 #0b0b10; }
+.tool { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; background: #fbfaf5; border: 2px solid #0b0b10; border-radius: 4px; font: 700 clamp(12px, calc(12.1px + 0.14vw), 15px)/1.2 var(--font-head); color: #13131b; }
+.tool .material-symbols-outlined { color: #5b5bf7; font-size: 20px; }
 </style>
 
 <div class="stage" data-device="desktop" id="stage">
@@ -641,10 +657,29 @@ html { overflow-x: clip; }
 <section class="section sec-cream" id="skills">
   <div class="wrap">
     <div class="section-head"><span class="label c-primary">Capabilities</span><h2 class="h-md">Four core roles</h2><p class="muted" style="margin:0">The technical, operational, and creative skills I bring to every project.</p></div>
-    <div class="grid g-4">
-      <div class="card"><h3 class="h-sm c-cyan">Full Stack Developer</h3><div class="skill-tags"><span>HTML, CSS, JavaScript</span><span>Responsive layouts</span><span>APIs &amp; integrations</span><span>Forms &amp; data handling</span></div></div><div class="card"><h3 class="h-sm c-cyan">Executive Virtual Assistant</h3><div class="skill-tags"><span>Email &amp; calendar management</span><span>Travel &amp; event planning</span><span>Task &amp; project coordination</span><span>Confidential file management</span></div></div><div class="card"><h3 class="h-sm c-cyan">AI Automation Specialist</h3><div class="skill-tags"><span>Workflow automation</span><span>Prompt design</span><span>AI-assisted research</span><span>Process optimization</span></div></div><div class="card"><h3 class="h-sm c-cyan">Website Designer</h3><div class="skill-tags"><span>UI/UX design</span><span>Responsive layouts</span><span>Landing pages</span><span>Design systems</span></div></div>
+    <div class="roles">
+      <article class="role" style="--acc:#ffd60a">
+        <div class="role-head"><span class="role-ico material-symbols-outlined" aria-hidden="true">code</span><span class="role-no">01</span></div>
+        <h3>Full Stack Developer</h3>
+        <ul class="role-list"><li>HTML, CSS, JavaScript</li><li>Responsive layouts</li><li>APIs &amp; integrations</li><li>Forms &amp; data handling</li></ul>
+      </article>
+      <article class="role" style="--acc:#5b5bf7">
+        <div class="role-head"><span class="role-ico material-symbols-outlined" aria-hidden="true">support_agent</span><span class="role-no">02</span></div>
+        <h3>Executive Virtual Assistant</h3>
+        <ul class="role-list"><li>Email &amp; calendar management</li><li>Travel &amp; event planning</li><li>Task &amp; project coordination</li><li>Confidential file management</li></ul>
+      </article>
+      <article class="role" style="--acc:#ff5a66">
+        <div class="role-head"><span class="role-ico material-symbols-outlined" aria-hidden="true">smart_toy</span><span class="role-no">03</span></div>
+        <h3>AI Automation Specialist</h3>
+        <ul class="role-list"><li>Workflow automation</li><li>Prompt design</li><li>AI-assisted research</li><li>Process optimization</li></ul>
+      </article>
+      <article class="role" style="--acc:#1fcf7a">
+        <div class="role-head"><span class="role-ico material-symbols-outlined" aria-hidden="true">design_services</span><span class="role-no">04</span></div>
+        <h3>Website Designer</h3>
+        <ul class="role-list"><li>UI/UX design</li><li>Responsive layouts</li><li>Landing pages</li><li>Design systems</li></ul>
+      </article>
     </div>
-    <div class="tools"><span><span class="material-symbols-outlined c-primary">brush</span>Figma</span><span><span class="material-symbols-outlined c-cyan">image</span>Adobe Photoshop</span><span><span class="material-symbols-outlined c-violet">palette</span>Canva</span><span><span class="material-symbols-outlined c-primary">smart_toy</span>Claude AI</span><span><span class="material-symbols-outlined c-cyan">memory</span>AI workflow tools</span></div>
+    <div class="tool-strip" aria-label="Tools I use"><div class="tool"><span class="material-symbols-outlined" aria-hidden="true">brush</span>Figma</div><div class="tool"><span class="material-symbols-outlined" aria-hidden="true">image</span>Adobe Photoshop</div><div class="tool"><span class="material-symbols-outlined" aria-hidden="true">palette</span>Canva</div><div class="tool"><span class="material-symbols-outlined" aria-hidden="true">smart_toy</span>Claude AI</div><div class="tool"><span class="material-symbols-outlined" aria-hidden="true">memory</span>AI workflow tools</div></div>
   </div>
 </section>
 
