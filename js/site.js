@@ -1,0 +1,275 @@
+(function () {
+  var stage = document.getElementById('stage');
+  var menuBtn = document.getElementById('menu-btn');
+  var menu = document.getElementById('mobile-menu');
+
+  // Device preview switcher
+  document.querySelectorAll('[data-device-btn]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var d = btn.getAttribute('data-device-btn');
+      stage.setAttribute('data-device', d);
+      document.querySelectorAll('[data-device-btn]').forEach(function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+    });
+  });
+
+  // Mobile menu: open, and close after picking a link
+  menuBtn.addEventListener('click', function () {
+    var open = menu.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  menu.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      menu.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Case-study modals
+  var lastFocus = null;
+  function openModal(id) {
+    var m = document.getElementById('modal-' + id);
+    if (!m) return;
+    lastFocus = document.activeElement;
+    m.classList.add('open');
+    var c = m.querySelector('[data-modal-close]');
+    if (c) c.focus();
+  }
+  function closeModals() {
+    document.querySelectorAll('.modal.open').forEach(function (m) { m.classList.remove('open'); });
+    if (lastFocus) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-modal-open]').forEach(function (b) {
+    b.addEventListener('click', function () { openModal(b.getAttribute('data-modal-open')); });
+  });
+  document.querySelectorAll('[data-modal-close]').forEach(function (b) {
+    b.addEventListener('click', closeModals);
+  });
+  document.querySelectorAll('.modal').forEach(function (m) {
+    m.addEventListener('click', function (e) { if (e.target === m) closeModals(); });
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModals(); });
+  // Sample thumbnails: load the full design into the viewer, then open it
+  document.querySelectorAll('[data-sample-src]').forEach(function (t) {
+    t.addEventListener('click', function () {
+      var full = document.getElementById('sample-full');
+      full.src = t.getAttribute('data-sample-src');
+      full.alt = t.getAttribute('data-sample-alt');
+      document.getElementById('sample-title').textContent = t.getAttribute('data-sample-alt');
+      openModal('sample');
+    });
+  });
+
+  // Email: show the address as selectable text, with a copy button (mailto links are blocked in artifacts)
+  var emailBtn = document.querySelector('[data-email-toggle]');
+  var emailPanel = document.getElementById('email-panel');
+  var copyBtn = document.querySelector('[data-copy]');
+  var emailText = document.getElementById('email-text');
+  if (emailBtn && emailPanel) {
+    emailBtn.addEventListener('click', function () {
+      var show = emailPanel.hidden;
+      emailPanel.hidden = !show;
+      emailBtn.setAttribute('aria-expanded', show ? 'true' : 'false');
+      if (show) { var firstField = emailPanel.querySelector('input'); if (firstField) firstField.focus(); }
+    });
+  }
+  // Motion: scroll reveal both ways, hero intro, button ripple, nav magnet
+  (function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (reduce) return;
+
+    // Rows, cards, headings and the hero animate in when they enter the view, and out again when they leave
+    if ('IntersectionObserver' in window) {
+      document.documentElement.classList.add('js-reveal');
+      var dirs = ['r-up', 'r-left', 'r-right', 'r-zoom'];
+      var targets = document.querySelectorAll('.section-head, .grid > *, .cta-panel > *, .tools > *, .hero-copy > *, .hero-portrait');
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          entry.target.classList.toggle('is-in', entry.isIntersecting);
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+      targets.forEach(function (el, i) {
+        var idx = Array.prototype.indexOf.call(el.parentNode.children, el);
+        var dir = el.matches('.section-head, .hero h1') ? 'r-text' : dirs[(idx + i) % dirs.length];
+        el.classList.add('reveal', dir);
+        el.style.setProperty('--d', (Math.min(idx, 4) * 0.1) + 's');
+        io.observe(el);
+      });
+    }
+
+    // Button ripple from the click point
+    document.querySelectorAll('.btn').forEach(function (b) {
+      b.addEventListener('pointerdown', function (e) {
+        var r = b.getBoundingClientRect();
+        var s = document.createElement('span');
+        s.className = 'ripple';
+        s.style.left = (e.clientX - r.left) + 'px';
+        s.style.top = (e.clientY - r.top) + 'px';
+        b.appendChild(s);
+        setTimeout(function () { s.remove(); }, 700);
+      });
+    });
+
+    // Nav links lean toward the cursor as it approaches
+    var navLinks = document.querySelectorAll('.nav-links a');
+    if (fine && navLinks.length) {
+      var RANGE = 120;
+      document.addEventListener('pointermove', function (e) {
+        navLinks.forEach(function (a) {
+          var r = a.getBoundingClientRect();
+          var dx = e.clientX - (r.left + r.width / 2);
+          var dy = e.clientY - (r.top + r.height / 2);
+          var k = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / RANGE);
+          a.style.translate = (dx * 0.2 * k).toFixed(1) + 'px ' + (dy * 0.2 * k).toFixed(1) + 'px';
+          a.style.scale = (1 + 0.1 * k).toFixed(3);
+        });
+      });
+      document.documentElement.addEventListener('pointerleave', function () {
+        navLinks.forEach(function (a) { a.style.translate = ''; a.style.scale = ''; });
+      });
+    }
+  })();
+
+  // Contact form: send to Formspree
+  var contactForm = document.getElementById('email-panel');
+  var cfStatus = document.getElementById('cf-status');
+  if (contactForm && cfStatus) {
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!contactForm.reportValidity()) return;
+      cfStatus.textContent = 'Sending…';
+      var submitBtn = contactForm.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+      // Send via a script tag (JSONP) so the script can confirm success or failure
+      var cb = 'cfReply' + Date.now();
+      var query = ['name', 'email', 'service', 'message'].map(function (k) {
+        return encodeURIComponent(k) + '=' + encodeURIComponent(contactForm.elements[k].value);
+      }).join('&');
+      var script = document.createElement('script');
+      var done = false;
+      var timer = null;
+      function finish(ok) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        delete window[cb];
+        script.remove();
+        if (submitBtn) submitBtn.disabled = false;
+        if (ok) {
+          cfStatus.textContent = 'Thanks! Your message was sent. I will get back to you soon.';
+          contactForm.reset();
+        } else {
+          cfStatus.textContent = 'The message could not be sent. Please email me directly at jamesivanrecover@gmail.com.';
+        }
+      }
+      timer = setTimeout(function () { finish(false); }, 15000);
+      window[cb] = function (res) { finish(!!(res && res.ok)); };
+      script.onerror = function () { finish(false); };
+      script.src = contactForm.action + '?callback=' + cb + '&' + query;
+      document.body.appendChild(script);
+    });
+  }
+  function selectEmail() {
+    var r = document.createRange();
+    r.selectNodeContents(emailText);
+    var s = window.getSelection();
+    s.removeAllRanges();
+    s.addRange(r);
+    copyBtn.textContent = 'Selected, press Ctrl+C';
+  }
+  if (copyBtn && emailText) {
+    copyBtn.addEventListener('click', function () {
+      try {
+        navigator.clipboard.writeText(emailText.textContent).then(function () {
+          copyBtn.textContent = 'Copied';
+        }, selectEmail);
+      } catch (err) {
+        selectEmail();
+      }
+    });
+  }
+})();
+
+(function () {
+  var av = document.getElementById('avatar');
+  if (!av) return;
+  var pupils = av.querySelectorAll('.pupil');
+  var MAX = 2.2; // pupil travel inside the eye, in SVG units
+  function look(x, y) {
+    var r = av.getBoundingClientRect();
+    var dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2);
+    var d = Math.sqrt(dx * dx + dy * dy) || 1;
+    var k = Math.min(1, d / 220) * MAX;
+    var ox = (dx / d) * k * (88 / 100), oy = (dy / d) * k * (88 / 100);
+    for (var i = 0; i < pupils.length; i++) {
+      pupils[i].style.transform = 'translate(' + ox.toFixed(2) + 'px,' + oy.toFixed(2) + 'px)';
+    }
+  }
+  function reset() { look(-1e6, -1e6); }
+  document.addEventListener('pointermove', function (e) { look(e.clientX, e.clientY); });
+  document.addEventListener('mouseleave', reset);
+  window.addEventListener('blur', reset);
+  reset();
+})();
+
+  // Services filter: show only the chosen service card
+  (function () {
+    var filters = document.querySelectorAll('.svc-filter');
+    var cards = document.querySelectorAll('.svc-card');
+    filters.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-filter');
+        filters.forEach(function (f) { var on = f === btn; f.classList.toggle('is-active', on); f.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        cards.forEach(function (c) { c.hidden = !(key === 'all' || c.getAttribute('data-cat') === key); });
+      });
+    });
+  })();
+
+  // Selected work filter
+  (function () {
+    var pwFilters = document.querySelectorAll('.pw-filter');
+    var pwCards = document.querySelectorAll('.pw-card');
+    pwFilters.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-pw');
+        pwFilters.forEach(function (f) { var on = f === btn; f.classList.toggle('is-active', on); f.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        pwCards.forEach(function (c) { c.hidden = !(key === 'all' || c.getAttribute('data-pw-cat') === key); });
+      });
+    });
+  })();
+
+  // Slow, smooth scroll for in-page links (about ~1.1s, ease in-out); instant when reduced motion is on
+  (function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function go(targetY) {
+      var startY = window.scrollY, dist = targetY - startY, dur = reduce ? 0 : 1100, t0 = null;
+      if (dur === 0 || Math.abs(dist) < 2) { window.scrollTo(0, targetY); return; }
+      function step(ts) {
+        if (t0 === null) t0 = ts;
+        var k = Math.min((ts - t0) / dur, 1);
+        window.scrollTo(0, startY + dist * ease(k));
+        if (k < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var id = a.getAttribute('href').slice(1);
+      var targetY;
+      if (id === '' || id === 'top') { targetY = 0; }
+      else {
+        var el = document.getElementById(id);
+        if (!el) return;
+        var header = document.querySelector('.site-header');
+        var offset = header ? header.offsetHeight + 8 : 8;
+        targetY = el.getBoundingClientRect().top + window.scrollY - offset;
+      }
+      e.preventDefault();
+      if (history.replaceState) history.replaceState(null, '', '#' + id);
+      go(Math.max(0, targetY));
+    });
+  })();
