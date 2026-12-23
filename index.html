@@ -543,6 +543,15 @@ html { overflow-x: clip; }
 #about .about-photo > .card p.muted { color: #3a3a48; }
 #about .stats .stat { background: #ffffff; border: 3px solid #0b0b10; border-radius: 6px; box-shadow: 5px 5px 0 #0b0b10; padding: 16px 20px; }
 #about .stats .stat b { color: #5b5bf7; font: 800 clamp(30px, calc(30.3px + 0.4vw), 40px)/1 var(--font-head); display: block; margin-bottom: 6px; }
+
+/* Scrollbar: blocky blue thumb with black border on a dark track, matching the site */
+html { scrollbar-width: auto; scrollbar-color: #5b5bf7 #13131b; }
+::-webkit-scrollbar { width: 14px; height: 14px; }
+::-webkit-scrollbar-track { background: #13131b; border-left: 3px solid #0b0b10; }
+::-webkit-scrollbar-thumb { background: #5b5bf7; border: 3px solid #0b0b10; border-radius: 4px; box-shadow: inset 0 2px 0 rgba(255, 255, 255, .3); }
+::-webkit-scrollbar-thumb:hover { background: #7a7afa; }
+::-webkit-scrollbar-button { display: none; }
+::-webkit-scrollbar-corner { background: #13131b; }
 </style>
 
 <div class="stage" data-device="desktop" id="stage">
