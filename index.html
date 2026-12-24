@@ -666,6 +666,36 @@ html { scrollbar-width: auto; scrollbar-color: #5b5bf7 #13131b; }
 .role-list li { padding: 11px 0; background: none; border: 0; border-top: 1px solid rgba(19, 19, 27, .16); border-radius: 0; }
 .cert-card .thumb { aspect-ratio: 16 / 9; }
 .cert-card .thumb.cert img { height: 100%; padding: 0; object-fit: cover; object-position: center; }
+
+/* Contact: big heading and links sit on the blue, the open form is the only card */
+.contact-grid { gap: 36px; }
+.contact-intro { display: grid; gap: 18px; justify-items: start; color: #ffffff; }
+.contact-intro h2 { margin: 0; max-width: 8ch; font: 400 clamp(60px, 8.4vw, 116px)/.9 "Bebas Neue", var(--font-head); letter-spacing: .005em; text-transform: uppercase; color: #f3efe4; text-shadow: .035em .035em 0 #0b0b10; }
+.contact-intro p { margin: 0; max-width: 44ch; font-size: clamp(16px, calc(16.1px + 0.15vw), 20px); line-height: 1.6; }
+.contact-work { padding: 6px 0; color: #ffffff; font: 700 16px/1.3 var(--font-head); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.contact-work:hover { color: #ffd60a; }
+.contact-work:focus-visible { outline: 3px solid #0b0b10; outline-offset: 3px; }
+.contact-main { width: 100%; min-width: 0; }
+.contact-main > h3 { margin: 0; }
+.contact-main .contact-form { padding: 0; gap: 18px; background: none; border: 0; border-radius: 0; box-shadow: none; }
+.contact-main .contact-form input, .contact-main .contact-form select, .contact-main .contact-form textarea { min-height: 50px; background-color: #fbfaf5; border-width: 2px; }
+.contact-main .contact-form select { appearance: none; -webkit-appearance: none; padding-right: 42px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230b0b10' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 15px center; background-size: 13px; }
+.contact-main .contact-form textarea { min-height: 130px; }
+.contact-main .contact-form .btn { justify-content: center; margin-bottom: 4px; }
+.contact-main #cf-status:empty { display: none; }
+.contact-side { display: grid; gap: 0; align-content: start; color: #ffffff; }
+.contact-side h3 { margin: 0 0 12px; font: 700 18px/1.3 var(--font-head); color: #ffffff; }
+.contact-side .c-pick { border-top: 2px solid #0b0b10; }
+.contact-side .c-pick:last-child { border-bottom: 2px solid #0b0b10; }
+.contact-side .c-link, .contact-side .c-link:hover, .contact-side .c-link:active { padding: 14px 4px; background: none; color: #ffffff; border: 0; border-radius: 0; box-shadow: none; transform: none; }
+.contact-side .c-link:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.contact-side .c-link small { opacity: 1; }
+.contact-side .c-choices { padding: 2px 0 18px; }
+@container (min-width: 900px) {
+  .contact-grid { grid-template-columns: 1fr 1.05fr; grid-template-rows: auto 1fr; column-gap: clamp(36px, 6cqi, 80px); }
+  .contact-main { grid-column: 2; grid-row: 1 / span 2; }
+  .contact-side { grid-column: 1; grid-row: 2; }
+}
 </style>
 
 <div class="stage" data-device="desktop" id="stage">
@@ -981,15 +1011,15 @@ html { scrollbar-width: auto; scrollbar-color: #5b5bf7 #13131b; }
 
 <section class="section sec-blue" id="contact">
   <div class="wrap contact-grid">
+    <div class="contact-intro">
+      <span class="label">Get in touch</span>
+      <h2>Have a project in mind?</h2>
+      <p>Let's collaborate on transforming your digital workflow and web design needs into high-performing solutions.</p>
+      <a class="contact-work" href="#projects">View my work →</a>
+    </div>
     <div class="c-panel contact-main">
-      <span class="label c-primary">Get in touch</span>
-      <h2 class="h-lg" style="max-width:560px">Have a project in mind?</h2>
-      <p class="muted" style="margin:0;font-size: clamp(16px, calc(16.1px + 0.15vw), 20px);max-width:480px">Let's collaborate on transforming your digital workflow and web design needs into high-performing solutions.</p>
-      <div class="cta-actions">
-        <button class="btn" type="button" data-email-toggle aria-expanded="false" aria-controls="email-panel">Start a conversation →</button>
-        <a class="btn btn-ghost" href="#projects">View my work →</a>
-      </div>
-      <form id="email-panel" class="contact-form" hidden novalidate action="https://script.google.com/macros/s/AKfycbwtlWenBU8SMkqwR1uGKGCTQlAJPaUuIvcuwxRco0cEGYt7hR6euqm5frMFHDf-69QK/exec" method="POST">
+      <h3 class="h-md">Send me a message</h3>
+      <form id="email-panel" class="contact-form" novalidate action="https://script.google.com/macros/s/AKfycbwtlWenBU8SMkqwR1uGKGCTQlAJPaUuIvcuwxRco0cEGYt7hR6euqm5frMFHDf-69QK/exec" method="POST">
       <div class="cf-grid">
         <label>Your name<input name="name" type="text" maxlength="100" required autocomplete="name" placeholder="Your name"></label>
         <label>Your email<input name="email" type="email" maxlength="200" required autocomplete="email" placeholder="you@example.com"></label>
@@ -1006,13 +1036,13 @@ html { scrollbar-width: auto; scrollbar-color: #5b5bf7 #13131b; }
       <label>What do you need?<textarea name="message" rows="4" maxlength="5000" required placeholder="Tell me about your project or task"></textarea></label>
       <!-- Spam trap: hidden from people, but bots often fill it in -->
       <div hidden><label>Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
-      <button class="btn" type="submit">Send message</button>
+      <button class="btn btn-block" type="submit">Send message</button>
       <p id="cf-status" class="cf-note" role="status" aria-live="polite"></p>
       <p class="muted cf-note">If the message does not go through, email me at <strong>jamesivanrecover@gmail.com</strong>.</p>
     </form>
     </div>
-    <aside class="c-panel contact-side">
-      <h3 class="h-md" style="margin:0">Connect with me</h3>
+    <aside class="contact-side">
+      <h3>Connect with me</h3>
       <details class="c-pick" id="connect-facebook" name="connect">
         <summary class="c-link c-link-blue"><span class="c-ico">f</span><span><b>Facebook</b><small>Choose an account</small></span><span class="c-arrow" aria-hidden="true">▾</span></summary>
         <div class="c-choices">
@@ -1027,7 +1057,6 @@ html { scrollbar-width: auto; scrollbar-color: #5b5bf7 #13131b; }
           <div class="c-choice"><a href="mailto:jamesivanrecovery@gmail.com"><b>Gmail 2</b><small>jamesivanrecovery@gmail.com</small></a><button type="button" class="c-copy" data-copy="jamesivanrecovery@gmail.com" aria-label="Copy jamesivanrecovery@gmail.com">Copy</button></div>
         </div>
       </details>
-      <div class="c-note"><b>Quick response</b><p>Send a message through the form and I will get back to you soon.</p></div>
     </aside>
   </div>
 </section>
