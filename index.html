@@ -499,6 +499,17 @@ a.c-choice:hover, .c-choice:has(a:hover) { background: #ffd60a; }
 .pw-thumbs .thumb { border: 3px solid #0b0b10; border-radius: 4px; box-shadow: 3px 3px 0 #0b0b10; overflow: hidden; padding: 0; background: #fbfaf5; transition: transform .12s ease, box-shadow .12s ease; }
 .pw-thumbs .thumb:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 #0b0b10; }
 .pw-thumbs .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* AI automation sample: portrait poster beside the text, across both columns on wide screens */
+.pw-video { display: grid; gap: 20px; justify-items: start; }
+.pw-poster { display: block; width: 100%; max-width: 260px; justify-self: center; border: 3px solid #0b0b10; border-radius: 4px; box-shadow: 3px 3px 0 #0b0b10; overflow: hidden; transition: transform .12s ease, box-shadow .12s ease; }
+.pw-poster:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 #0b0b10; }
+.pw-poster:focus-visible { outline: 3px solid #5b5bf7; outline-offset: 3px; }
+.pw-poster img { width: 100%; height: auto; display: block; }
+.pw-video-text { display: grid; gap: 14px; justify-items: start; align-content: center; }
+.pw-video-text h3, .pw-video-text p { margin: 0; }
+.pw-video-text p { color: #4b4b57; }
+@container (min-width: 600px) { .pw-video { grid-template-columns: 240px 1fr; gap: 32px; } }
+@container (min-width: 900px) { .pw-card-wide { grid-column: 1 / -1; } }
 
 /* All boxes: white cards with thick borders and hard shadows, including inside the blue sections */
 .card { border: 3px solid #0b0b10; border-radius: 6px; box-shadow: 6px 6px 0 #0b0b10; }
@@ -812,10 +823,24 @@ html { scrollbar-width: auto; scrollbar-color: #5b5bf7 #13131b; }
     <div class="section-head" style="margin-bottom:24px"><span class="label c-primary">Sample work</span><h2 class="h-md">Selected work</h2></div>
     <div class="pw-filters" role="group" aria-label="Filter sample work">
       <button class="pw-filter is-active" type="button" data-pw="all" aria-pressed="true">All</button>
+      <button class="pw-filter" type="button" data-pw="ai" aria-pressed="false">AI automation</button>
       <button class="pw-filter" type="button" data-pw="web" aria-pressed="false">Website design</button>
       <button class="pw-filter" type="button" data-pw="eva" aria-pressed="false">EVA</button>
     </div>
     <div class="pw-grid">
+      <article class="pw-card pw-card-wide" data-pw-cat="ai">
+        <div class="pw-head"><span class="pw-tag">AI automation</span><span class="pw-count">1 sample</span></div>
+        <div class="pw-video">
+          <a class="pw-poster" href="https://drive.google.com/file/d/19yEynOeiDkLbHA9ocFU-lMr-k9t8cfir/view" target="_blank" rel="noopener noreferrer" aria-label="Watch the AI drama sample, Episode 26 (opens in a new tab)"><img src="samples/ai-drama-episode-26.jpg" width="600" height="1066" alt="Poster for the AI drama Ang CEO at ang Lalaking Hindi Niya Kayang Bilhin, Episode 26" loading="lazy"></a>
+          <div class="pw-video-text">
+            <h3 class="h-md">AI drama automation</h3>
+            <p>I write the prompts. The automation generates the images, turns them into video, and downloads the files by itself.</p>
+            <p>This 50-second sample is Episode 26 of a Filipino drama series made with it.</p>
+            <p><strong>Tools:</strong> ChatGPT, Claude, Google Flow</p>
+            <a class="btn" href="https://drive.google.com/file/d/19yEynOeiDkLbHA9ocFU-lMr-k9t8cfir/view" target="_blank" rel="noopener noreferrer">Watch the sample</a>
+          </div>
+        </div>
+      </article>
       <article class="pw-card" data-pw-cat="web">
         <div class="pw-head"><span class="pw-tag">Website design</span><span class="pw-count">4 samples</span></div>
         <div class="pw-thumbs">
