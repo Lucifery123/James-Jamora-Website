@@ -61,11 +61,9 @@
     });
   });
 
-  // Email: show the address as selectable text, with a copy button (mailto links are blocked in artifacts)
+  // Show or hide the contact form
   var emailBtn = document.querySelector('[data-email-toggle]');
   var emailPanel = document.getElementById('email-panel');
-  var copyBtn = document.querySelector('[data-copy]');
-  var emailText = document.getElementById('email-text');
   if (emailBtn && emailPanel) {
     emailBtn.addEventListener('click', function () {
       var show = emailPanel.hidden;
@@ -170,25 +168,26 @@
       });
     });
   }
-  function selectEmail() {
-    var r = document.createRange();
-    r.selectNodeContents(emailText);
-    var s = window.getSelection();
-    s.removeAllRanges();
-    s.addRange(r);
-    copyBtn.textContent = 'Selected, press Ctrl+C';
-  }
-  if (copyBtn && emailText) {
-    copyBtn.addEventListener('click', function () {
-      try {
-        navigator.clipboard.writeText(emailText.textContent).then(function () {
-          copyBtn.textContent = 'Copied';
-        }, selectEmail);
-      } catch (err) {
-        selectEmail();
+  // Copy buttons next to each email address
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      function show(text) {
+        btn.textContent = text;
+        setTimeout(function () { btn.textContent = 'Copy'; }, 2000);
       }
+      if (!navigator.clipboard) { show('Not copied'); return; }
+      navigator.clipboard.writeText(btn.getAttribute('data-copy')).then(
+        function () { show('Copied'); },
+        function () { show('Not copied'); }
+      );
     });
-  }
+  });
+  // Links to an account list (such as the footer icon) also open it
+  document.querySelectorAll('a[href^="#connect-"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      document.getElementById(a.getAttribute('href').slice(1)).open = true;
+    });
+  });
 })();
 
 (function () {
