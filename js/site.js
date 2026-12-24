@@ -132,7 +132,7 @@
     }
   })();
 
-  // Contact form: send to Formspree
+  // Contact form: send to Google Apps Script, which emails the message
   var contactForm = document.getElementById('email-panel');
   var cfStatus = document.getElementById('cf-status');
   if (contactForm && cfStatus) {
@@ -142,33 +142,32 @@
       cfStatus.textContent = 'Sending…';
       var submitBtn = contactForm.querySelector('button[type="submit"]');
       if (submitBtn) submitBtn.disabled = true;
-      // Send via a script tag (JSONP) so the script can confirm success or failure
-      var cb = 'cfReply' + Date.now();
-      var query = ['name', 'email', 'service', 'message'].map(function (k) {
-        return encodeURIComponent(k) + '=' + encodeURIComponent(contactForm.elements[k].value);
-      }).join('&');
-      var script = document.createElement('script');
-      var done = false;
-      var timer = null;
-      function finish(ok) {
-        if (done) return;
-        done = true;
-        clearTimeout(timer);
-        delete window[cb];
-        script.remove();
-        if (submitBtn) submitBtn.disabled = false;
-        if (ok) {
+      var direct = ' Please email me directly at jamesivanrecover@gmail.com.';
+      var errors = {
+        invalid: 'Please check your details and try again.',
+        limit: 'Too many messages were sent recently.' + direct
+      };
+      var abort = new AbortController();
+      var timer = setTimeout(function () { abort.abort(); }, 20000);
+      // POST keeps the visitor's details out of the web address
+      fetch(contactForm.action, {
+        method: 'POST',
+        body: new URLSearchParams(new FormData(contactForm)),
+        credentials: 'omit',
+        signal: abort.signal
+      }).then(function (res) { return res.json(); }).then(function (res) {
+        if (res.ok) {
           cfStatus.textContent = 'Thanks! Your message was sent. I will get back to you soon.';
           contactForm.reset();
         } else {
-          cfStatus.textContent = 'The message could not be sent. Please email me directly at jamesivanrecover@gmail.com.';
+          cfStatus.textContent = errors[res.error] || 'The message could not be sent.' + direct;
         }
-      }
-      timer = setTimeout(function () { finish(false); }, 15000);
-      window[cb] = function (res) { finish(!!(res && res.ok)); };
-      script.onerror = function () { finish(false); };
-      script.src = contactForm.action + '?callback=' + cb + '&' + query;
-      document.body.appendChild(script);
+      }).catch(function () {
+        cfStatus.textContent = 'The message could not be sent.' + direct;
+      }).finally(function () {
+        clearTimeout(timer);
+        if (submitBtn) submitBtn.disabled = false;
+      });
     });
   }
   function selectEmail() {
