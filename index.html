@@ -508,6 +508,12 @@ a.c-choice:hover, .c-choice:has(a:hover) { background: #ffd60a; }
 .pw-video-text { display: grid; gap: 14px; justify-items: start; align-content: center; }
 .pw-video-text h3, .pw-video-text p { margin: 0; }
 .pw-video-text p { color: #4b4b57; }
+/* Tool sample: popup screenshot that opens full size, with numbered steps beside it */
+.pw-tool { display: block; width: 100%; max-width: 260px; justify-self: center; padding: 0; border: 3px solid #0b0b10; border-radius: 4px; box-shadow: 3px 3px 0 #0b0b10; overflow: hidden; background: #000000; cursor: pointer; transition: transform .12s ease, box-shadow .12s ease; }
+.pw-tool:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 #0b0b10; }
+.pw-tool:focus-visible { outline: 3px solid #5b5bf7; outline-offset: 3px; }
+.pw-tool img { width: 100%; height: auto; display: block; }
+.pw-steps { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; color: #4b4b57; }
 @container (min-width: 600px) { .pw-video { grid-template-columns: 240px 1fr; gap: 32px; } }
 @container (min-width: 900px) { .pw-card-wide { grid-column: 1 / -1; } }
 
@@ -838,6 +844,25 @@ html { scrollbar-width: auto; scrollbar-color: #5b5bf7 #13131b; }
             <p>This 50-second sample is Episode 26 of a Filipino drama series made with it.</p>
             <p><strong>Tools:</strong> ChatGPT, Claude, Google Flow</p>
             <a class="btn" href="https://drive.google.com/file/d/19yEynOeiDkLbHA9ocFU-lMr-k9t8cfir/view" target="_blank" rel="noopener noreferrer">Watch the sample</a>
+          </div>
+        </div>
+      </article>
+      <article class="pw-card pw-card-wide" data-pw-cat="ai">
+        <div class="pw-head"><span class="pw-tag">AI automation</span><span class="pw-count">Chrome extension</span></div>
+        <div class="pw-video">
+          <button class="pw-tool" type="button" data-sample-src="samples/oniibot-drama-pipeline.png" data-sample-alt="Oniibot Drama Pipeline popup with sample prompts" aria-label="View the Oniibot Drama Pipeline screenshot full size"><img src="samples/oniibot-drama-pipeline.png" width="840" height="1200" alt="Oniibot Drama Pipeline popup with fields for the project name, image prompts and video prompts, and Run, Pause and Stop buttons" loading="lazy"></button>
+          <div class="pw-video-text">
+            <h3 class="h-md">Oniibot Drama Pipeline</h3>
+            <p>A Chrome extension I made for my AI drama workflow. I enter the prompts for each scene and press Run.</p>
+            <ol class="pw-steps">
+              <li>It checks that every scene has an image prompt and a video prompt.</li>
+              <li>ChatGPT makes the images.</li>
+              <li>Oniibot turns each image into a video, one scene at a time.</li>
+              <li>The images and videos are saved in one folder per project.</li>
+            </ol>
+            <p>If a run stops, it continues with the remaining scenes and does not repeat the finished ones.</p>
+            <p><strong>Tools:</strong> JavaScript, Chrome extension, ChatGPT, Oniibot. Built with the help of Claude Code.</p>
+            <p><strong>Status:</strong> Version 1.3.2, in testing</p>
           </div>
         </div>
       </article>
