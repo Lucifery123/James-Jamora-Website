@@ -36,8 +36,6 @@ body {
   background: var(--bg);
   color: var(--fg);
   font: 400 clamp(14.25px, calc(14.28px + 0.1845vw), 18.75px)/1.6 var(--font-body);
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -107,8 +105,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
   background: rgba(19, 19, 27, 0.85); backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
-  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
-  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
@@ -171,8 +167,6 @@ body::before {
 .stage[data-device="tablet"] { max-width: 768px; }
 .stage[data-device="mobile"] { max-width: 390px; }
 .stage[data-device="desktop"] { max-width: 100%; }
-.stage { outline: 1px dashed var(--line-strong); outline-offset: 8px; }
-@media (max-width: 800px) { .stage { outline: none; } }
 
 /* Hero */
 .hero { position: relative; padding-block: clamp(48px, 8vw, 96px); overflow: hidden; }
@@ -625,6 +619,53 @@ html { scrollbar-width: auto; scrollbar-color: #5b5bf7 #13131b; }
 .recovery-panel .grid > .card:nth-child(4) { --step: #1fcf7a; }
 .recovery-panel .grid > .card h3 { color: #13131b; }
 .disclaimer { background: #fff6cc !important; border-left: 10px solid #ffd60a !important; font-style: italic; }
+
+/* ===== Visual polish: full-width sections, readable hero, stronger headings ===== */
+/* Section colors run edge to edge; the gutter sits inside each section */
+.section, .site-foot { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+
+/* Headings share the hero typeface and start at the left edge of the content */
+.section-head { text-align: left; margin-left: 0; max-width: 720px; }
+.section-head h2, #about h2, .recovery-panel h2, .contact-main h2 { font: 400 clamp(42px, 5.4vw, 72px)/.98 "Bebas Neue", var(--font-head); letter-spacing: .005em; text-transform: uppercase; }
+.recovery-panel h2, .contact-main h2 { font-size: clamp(38px, 4.4vw, 56px); }
+.recovery-panel h2 { padding-top: 8px; }
+.svc-filters, .pw-filters { justify-content: flex-start; }
+.card .h-sm { font-weight: 700; }
+
+/* Hero: cream name with a blue block shadow, photo edges fade into the stage */
+.hero-stage .hero-name { color: #f3efe4; }
+.hero-stage .hn-1, .hero-stage .hn-2 { font-size: 17cqi; text-shadow: .035em .035em 0 #5b5bf7; }
+.hero-stage .hn-sub { text-shadow: 0 1px 6px #0b0b10, 0 0 14px #0b0b10; }
+.hero-stage .hero-copy { width: min(320px, 27cqi); justify-items: start; text-align: left; }
+.hero-stage .pill { white-space: nowrap; letter-spacing: .04em; font-size: 12px; }
+.hero .btn-ghost { border-color: #f3efe4; --btn-edge: #8d8a83; }
+.hero .btn-ghost:hover { border-color: #f3efe4; }
+@container (min-width: 760px) {
+  .hero-stage .hero-portrait { -webkit-mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, .12) 7%, rgba(0, 0, 0, .5) 15%, rgba(0, 0, 0, .88) 23%, #000 30%, #000 70%, rgba(0, 0, 0, .88) 77%, rgba(0, 0, 0, .5) 85%, rgba(0, 0, 0, .12) 93%, transparent); mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, .12) 7%, rgba(0, 0, 0, .5) 15%, rgba(0, 0, 0, .88) 23%, #000 30%, #000 70%, rgba(0, 0, 0, .88) 77%, rgba(0, 0, 0, .5) 85%, rgba(0, 0, 0, .12) 93%, transparent); }
+}
+/* Narrow screens: let the badge wrap instead of leaving its box */
+@container (max-width: 1179px) { .hero-stage .pill { white-space: normal; } }
+/* Phones: the photo stays clear at the top and the text follows below the face */
+@container (max-width: 759px) {
+  .hero.hero-stage { min-height: 0; display: flex; flex-direction: column; gap: 18px; padding: 80cqi 20px 40px; }
+  .hero-stage::after { display: none; }
+  .hero-stage .hero-portrait { bottom: auto; height: 118cqi; }
+  .hero-stage .hero-portrait > img { -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent 96%); mask-image: linear-gradient(180deg, #000 50%, transparent 96%); }
+  .hero-stage .hero-name { position: relative; inset: auto; overflow: visible; }
+  .hero-stage .hn-1, .hero-stage .hn-2, .hero-stage .hn-sub { position: static; display: block; }
+  .hero-stage .hn-1, .hero-stage .hn-2 { font-size: 27cqi; }
+  .hero-stage .hn-sub { max-width: none; margin-top: 14px; }
+  .hero-stage .hero-copy, .hero-stage .hero-bottom { position: relative; inset: auto; width: auto; max-width: none; }
+  .hero-stage .hero-bottom { flex-wrap: nowrap; gap: 12px; }
+}
+
+/* Lighter details: fewer boxes inside boxes */
+#about .stats .stat { display: flex; align-items: center; gap: 14px; width: fit-content; padding: 12px 18px; }
+#about .stats .stat b { margin: 0; }
+.role-list { gap: 0; }
+.role-list li { padding: 11px 0; background: none; border: 0; border-top: 1px solid rgba(19, 19, 27, .16); border-radius: 0; }
+.cert-card .thumb { aspect-ratio: 16 / 9; }
+.cert-card .thumb.cert img { height: 100%; padding: 0; object-fit: cover; object-position: center; }
 </style>
 
 <div class="stage" data-device="desktop" id="stage">
