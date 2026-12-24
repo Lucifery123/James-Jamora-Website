@@ -2,6 +2,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Digital Workflow Portfolio</title>
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="img/favicon.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&family=Bebas+Neue&display=swap">
 <style>
 /* Layout: one column on phones, 12-col grid from 1024px. Dark-first system.
@@ -115,6 +118,7 @@ body::before {
 .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
 .logo { font: 700 clamp(19.0px, calc(19.04px + 0.246vw), 25.0px)/1 var(--font-head); }
 .logo span { color: var(--cyan); }
+.logo img { display: inline-block; width: 36px; height: 36px; margin-right: 10px; vertical-align: middle; }
 .nav-links { display: none; gap: 24px; }
 .nav-links a { font: 500 clamp(11.4px, calc(11.42px + 0.1476vw), 15.0px)/1.4 var(--font-head); letter-spacing: 0.05em; color: var(--fg-2); transition: color .2s; }
 .nav-links a:hover { color: var(--primary-soft); }
@@ -459,7 +463,6 @@ a.c-choice:hover, .c-choice:has(a:hover) { background: #ffd60a; }
 @container (min-width: 900px) { .foot-grid { grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; } }
 .foot-brand p { margin: 16px 0 0; max-width: 360px; font-size: clamp(13.5px, calc(13.6px + 0.16vw), 17px); line-height: 1.6; color: #a7a7b4; }
 .foot-brand-row { display: flex; align-items: center; gap: 12px; }
-.foot-mark { display: grid; place-items: center; width: 44px; height: 44px; background: #ffd60a; color: #0b0b10; border: 3px solid #ffd60a; border-radius: 4px; font: 700 16px/1 var(--font-head); letter-spacing: .04em; box-shadow: 3px 3px 0 #5b5bf7; }
 .foot-name { font: 700 clamp(17px, calc(17.1px + 0.2vw), 22px)/1.2 var(--font-head); color: #f3efe4; }
 .foot-col { display: grid; gap: 12px; align-content: start; }
 .foot-col h4 { margin: 0 0 4px; font: 700 clamp(12px, calc(12.1px + 0.14vw), 15px)/1.2 var(--font-head); letter-spacing: .1em; text-transform: uppercase; color: #f3efe4; }
@@ -703,7 +706,7 @@ html { scrollbar-width: auto; scrollbar-color: #5b5bf7 #13131b; }
 
 <header class="site-header">
   <div class="wrap nav-row">
-    <a class="logo" href="#top">James Jamora<span>.</span></a>
+    <a class="logo" href="#top"><img src="img/logo.svg" width="36" height="36" alt="">James Jamora<span>.</span></a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#top">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Portfolio</a><a href="#contact">Contact</a>
     </nav>
@@ -1067,7 +1070,7 @@ html { scrollbar-width: auto; scrollbar-color: #5b5bf7 #13131b; }
   <div class="wrap foot-wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <div class="foot-brand-row"><span class="foot-mark">JJ</span><span class="foot-name">James Jamora</span></div>
+        <div class="foot-brand-row"><img src="img/logo.svg" width="48" height="48" alt=""><span class="foot-name">James Jamora</span></div>
         <p>Filipino digital workflow and web design specialist. Building organized systems and websites that help you work smarter.</p>
       </div>
       <nav class="foot-col" aria-label="Footer">
