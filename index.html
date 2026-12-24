@@ -407,6 +407,21 @@ html { overflow-x: clip; }
 .contact-main .contact-form input:focus-visible, .contact-main .contact-form select:focus-visible, .contact-main .contact-form textarea:focus-visible { outline: none; box-shadow: 3px 3px 0 #5b5bf7; }
 .contact-main .contact-form label { color: #13131b; }
 .contact-side { gap: 14px; }
+/* Facebook and Email open a short list of accounts to choose from */
+.c-pick { width: 100%; }
+.c-pick > summary { list-style: none; cursor: pointer; }
+.c-pick > summary::-webkit-details-marker { display: none; }
+.c-pick > summary:focus-visible, .c-choice a:focus-visible, a.c-choice:focus-visible, .c-copy:focus-visible { outline: 3px solid #0b0b10; outline-offset: 3px; }
+.c-arrow { margin-left: auto; font-size: 20px; transition: transform .2s; }
+.c-pick[open] .c-arrow { transform: rotate(180deg); }
+.c-choices { display: grid; gap: 10px; padding: 14px 0 4px; }
+.c-choice { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; padding: 10px 12px; background: #fbfaf5; color: #0b0b10; border: 3px solid #0b0b10; border-radius: 4px; text-decoration: none; }
+.c-choice > :first-child { min-width: 0; color: inherit; text-decoration: none; }
+.c-choice b, .c-choice small { display: block; overflow-wrap: anywhere; }
+.c-choice small { color: #45454f; font-size: clamp(12px, calc(12.1px + 0.12vw), 15px); }
+a.c-choice:hover, .c-choice:has(a:hover) { background: #ffd60a; }
+.c-copy { flex: none; padding: 6px 10px; font: inherit; font-size: 13px; font-weight: 700; color: #fff; background: #0b0b10; border: 0; border-radius: 4px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .c-arrow { transition: none; } }
 .c-link { display: flex; align-items: center; gap: 14px; padding: 14px; border: 3px solid #0b0b10; border-radius: 6px; box-shadow: 4px 4px 0 #0b0b10; color: #0b0b10; text-decoration: none; width: 100%; transition: transform .12s ease, box-shadow .12s ease; }
 .c-link:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #0b0b10; }
 .c-link:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #0b0b10; }
@@ -907,8 +922,20 @@ html { scrollbar-width: auto; scrollbar-color: #5b5bf7 #13131b; }
     </div>
     <aside class="c-panel contact-side">
       <h3 class="h-md" style="margin:0">Connect with me</h3>
-      <a class="c-link c-link-blue" href="https://www.facebook.com/poc.haccoo.2025" target="_blank" rel="noopener"><span class="c-ico">f</span><span><b>Facebook</b><small>Click to connect</small></span></a>
-      <div class="c-link c-link-pink"><span class="c-ico">@</span><span><b>Email</b><small id="email-text">jamesivanrecover@gmail.com</small></span></div>
+      <details class="c-pick" id="connect-facebook" name="connect">
+        <summary class="c-link c-link-blue"><span class="c-ico">f</span><span><b>Facebook</b><small>Choose an account</small></span><span class="c-arrow" aria-hidden="true">▾</span></summary>
+        <div class="c-choices">
+          <a class="c-choice" href="https://www.facebook.com/poc.haccoo.2025" target="_blank" rel="noopener"><span><b>Facebook account 1</b><small>poc.haccoo.2025</small></span><span aria-hidden="true">→</span></a>
+          <a class="c-choice" href="https://www.facebook.com/share/19FtgFj2xB/" target="_blank" rel="noopener"><span><b>Facebook account 2</b><small>James Ivan</small></span><span aria-hidden="true">→</span></a>
+        </div>
+      </details>
+      <details class="c-pick" id="connect-email" name="connect">
+        <summary class="c-link c-link-pink"><span class="c-ico">@</span><span><b>Email</b><small>Choose an address</small></span><span class="c-arrow" aria-hidden="true">▾</span></summary>
+        <div class="c-choices">
+          <div class="c-choice"><a href="mailto:jamesivanrecover@gmail.com"><b>Gmail 1</b><small>jamesivanrecover@gmail.com</small></a><button type="button" class="c-copy" data-copy="jamesivanrecover@gmail.com" aria-label="Copy jamesivanrecover@gmail.com">Copy</button></div>
+          <div class="c-choice"><a href="mailto:jamesivanrecovery@gmail.com"><b>Gmail 2</b><small>jamesivanrecovery@gmail.com</small></a><button type="button" class="c-copy" data-copy="jamesivanrecovery@gmail.com" aria-label="Copy jamesivanrecovery@gmail.com">Copy</button></div>
+        </div>
+      </details>
       <div class="c-note"><b>Quick response</b><p>Send a message through the form and I will get back to you soon.</p></div>
     </aside>
   </div>
@@ -930,7 +957,7 @@ html { scrollbar-width: auto; scrollbar-color: #5b5bf7 #13131b; }
       <div class="foot-col">
         <h4>Connect</h4>
         <div class="foot-icons">
-          <a class="foot-icon" href="https://www.facebook.com/poc.haccoo.2025" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M14 8V6.5c0-.8.4-1.2 1.2-1.2H17V2h-2.6C11.9 2 11 3.6 11 5.5V8H9v3h2v11h3V11h2.6l.4-3z"/></svg></a>
+          <a class="foot-icon" href="#connect-facebook" aria-label="Choose a Facebook account"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M14 8V6.5c0-.8.4-1.2 1.2-1.2H17V2h-2.6C11.9 2 11 3.6 11 5.5V8H9v3h2v11h3V11h2.6l.4-3z"/></svg></a>
           <a class="foot-icon" href="#contact" aria-label="Contact form"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 6h18v12H3z M3 7l9 6 9-6"/></svg></a>
         </div>
       </div>
