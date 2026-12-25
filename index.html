@@ -511,6 +511,15 @@ a.c-choice:hover, .c-choice:has(a:hover) { background: #ffd60a; }
 .pw-tool:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 #0b0b10; }
 .pw-tool:focus-visible { outline: 3px solid #5b5bf7; outline-offset: 3px; }
 .pw-tool img { width: 100%; height: auto; display: block; }
+.pw-series { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+.pw-eps { display: grid; gap: clamp(10px, 2vw, 18px); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@container (min-width: 900px) { .pw-series { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px; } .pw-series .pw-eps { order: -1; } }
+.pw-ep { display: block; border: 3px solid #0b0b10; border-radius: 4px; box-shadow: 3px 3px 0 #0b0b10; overflow: hidden; background: #fbfaf5; color: #13131b; text-decoration: none; transition: transform .12s ease, box-shadow .12s ease; }
+.pw-ep:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 #0b0b10; }
+.pw-ep:focus-visible { outline: 3px solid #5b5bf7; outline-offset: 3px; }
+.pw-ep img { width: 100%; height: auto; display: block; }
+.pw-ep span { display: grid; gap: 4px; padding: 10px clamp(7px, 1.5vw, 12px); border-top: 3px solid #0b0b10; font-family: var(--font-head); }
+.pw-ep small { color: #4b4b57; font-size: 13px; }
 .pw-steps { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; color: #4b4b57; }
 @container (min-width: 600px) { .pw-video { grid-template-columns: 240px 1fr; gap: 32px; } }
 @container (min-width: 900px) { .pw-card-wide { grid-column: 1 / -1; } }
@@ -951,10 +960,26 @@ body::before { background: #f3efe4; }
     <div class="pw-filters" role="group" aria-label="Filter sample work">
       <button class="pw-filter is-active" type="button" data-pw="all" aria-pressed="true">All</button>
       <button class="pw-filter" type="button" data-pw="ai" aria-pressed="false">AI automation</button>
+      <button class="pw-filter" type="button" data-pw="video" aria-pressed="false">AI video</button>
       <button class="pw-filter" type="button" data-pw="web" aria-pressed="false">Website design</button>
       <button class="pw-filter" type="button" data-pw="eva" aria-pressed="false">EVA</button>
     </div>
     <div class="pw-grid">
+      <article class="pw-card pw-card-wide" data-pw-cat="video">
+        <div class="pw-head"><span class="pw-tag">AI video</span><span class="pw-count">3 samples</span></div>
+        <div class="pw-series">
+        <div class="pw-video-text">
+          <h3 class="h-md">Draevora: AI drama series</h3>
+          <p>My Filipino AI drama series, posted on my own Facebook page. Episode 1 reached 77K organic views, with no boost or paid ads. The page has 5.2K followers.</p>
+          <a class="btn" href="https://www.facebook.com/share/1D5bPCJakF/" target="_blank" rel="noopener noreferrer">Visit Draevora</a>
+        </div>
+        <div class="pw-eps">
+          <a class="pw-ep" href="https://www.facebook.com/reel/2513564575816604/" target="_blank" rel="noopener noreferrer"><img src="samples/ai-drama-episode-1.jpg" width="480" height="852" alt="Episode 1 scene: the CEO walks out of the elevator into the company lobby" loading="lazy"><span><b>Episode 1</b><small>77K organic views</small></span></a>
+          <a class="pw-ep" href="https://www.facebook.com/reel/1819534716044185/" target="_blank" rel="noopener noreferrer"><img src="samples/ai-drama-episode-23.jpg" width="480" height="852" alt="Episode 23 scene: the CEO looks closely at an old group photo" loading="lazy"><span><b>Episode 23</b><small>2K organic views</small></span></a>
+          <a class="pw-ep" href="https://drive.google.com/file/d/1AmZnEIMlQ0GgjG_pxS-Be7ndWYjhguV_/view" target="_blank" rel="noopener noreferrer"><img src="samples/ai-drama-episode-28.jpg" width="480" height="852" alt="Episode 28 scene: the two leads say goodbye outside the building at sunset" loading="lazy"><span><b>Episode 28</b><small>Watch on Google Drive</small></span></a>
+        </div>
+        </div>
+      </article>
       <article class="pw-card pw-card-wide" data-pw-cat="ai">
         <div class="pw-head"><span class="pw-tag">AI automation</span><span class="pw-count">1 sample</span></div>
         <div class="pw-video">
