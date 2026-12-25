@@ -440,7 +440,7 @@ a.c-choice:hover, .c-choice:has(a:hover) { background: #ffd60a; }
 .svc-filter.is-active { background: #13131b; color: #ffffff; }
 .svc-filter:focus-visible { outline: 3px solid #ffd60a; outline-offset: 3px; }
 .svc-grid { display: grid; gap: 22px; }
-@container (min-width: 640px) { .svc-grid { grid-template-columns: 1fr 1fr; } }
+@container (min-width: 640px) { .svc-grid { grid-template-columns: 1fr 1fr; } .svc-card[data-cat="video"] { grid-column: 1 / -1; } }
 .svc-card { --fg: #13131b; --fg-2: #4b4b57; display: flex; flex-direction: column; gap: 14px; background: #ffffff; color: #13131b; border: 3px solid #0b0b10; border-radius: 8px; box-shadow: 6px 6px 0 #0b0b10; padding: clamp(20px, 3.5vw, 28px); transition: transform .15s ease, box-shadow .15s ease; }
 .svc-card:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 #0b0b10; }
 .svc-card[hidden] { display: none; }
@@ -546,9 +546,9 @@ a.c-choice:hover, .c-choice:has(a:hover) { background: #ffd60a; }
 /* Hero ghost button: solid dark fill so it reads over the photo */
 .hero .btn-ghost { background: #13131b; color: #ffffff; }
 
-/* Four core roles: colored icon tiles, numbered headers, and bordered skill rows */
+/* Five core roles: colored icon tiles, numbered headers, and bordered skill rows */
 .roles { display: grid; gap: 24px; }
-@container (min-width: 900px) { .roles { grid-template-columns: 1fr 1fr; } }
+@container (min-width: 900px) { .roles { grid-template-columns: 1fr 1fr; } .role-wide { grid-column: 1 / -1; } .role-wide .role-list { grid-template-columns: 1fr 1fr; } }
 .role { background: #ffffff; color: #13131b; border: 3px solid #0b0b10; border-radius: 8px; box-shadow: 6px 6px 0 #0b0b10; padding: clamp(20px, 3vw, 28px); display: flex; flex-direction: column; gap: 16px; transition: transform .15s ease, box-shadow .15s ease; }
 .role:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 #0b0b10; }
 .role-head { display: flex; justify-content: space-between; align-items: center; }
@@ -752,7 +752,7 @@ body::before { background: #f3efe4; }
 <section class="hero hero-stage" aria-labelledby="hero-title">
   <div class="hero-grid-bg" aria-hidden="true"></div>
   <div class="hero-portrait" role="img" aria-label="Portrait of James Jamora"><img src="img/portrait.jpg" alt=""></div>
-  <h1 class="hero-name" id="hero-title"><span class="hn-1">James</span><span class="hn-2">Jamora</span><span class="hn-sub">Full Stack Developer · Executive Virtual Assistant · AI Automation Specialist · Website Designer</span></h1>
+  <h1 class="hero-name" id="hero-title"><span class="hn-1">James</span><span class="hn-2">Jamora</span><span class="hn-sub">Full Stack Developer · Executive Virtual Assistant · AI Automation Specialist · Website Designer · AI Video &amp; Content Creator</span></h1>
   <div class="hero-copy">
     <span class="pill"><span class="dot"></span>Available for digital projects</span>
     <p>I create modern web experiences, streamline digital workflows, support executive operations, and use AI-powered tools to turn ideas into efficient digital solutions.</p>
@@ -811,6 +811,7 @@ body::before { background: #f3efe4; }
       <button class="svc-filter" type="button" data-filter="eva" aria-pressed="false">Executive Virtual Assistant</button>
       <button class="svc-filter" type="button" data-filter="ai" aria-pressed="false">AI Automation Specialist</button>
       <button class="svc-filter" type="button" data-filter="web" aria-pressed="false">Website Designer</button>
+      <button class="svc-filter" type="button" data-filter="video" aria-pressed="false">AI Video &amp; Content Creator</button>
     </div>
     <div class="svc-grid">
       <article class="svc-card" data-cat="fsd">
@@ -845,13 +846,21 @@ body::before { background: #f3efe4; }
         <div class="svc-chips"><span class="svc-chip">UI/UX</span><span class="svc-chip">Figma</span></div>
         <a class="svc-more" href="#contact">Explore service <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
       </article>
+      <article class="svc-card" data-cat="video">
+        <div class="svc-top"><span class="svc-tag">Video</span><span class="svc-num">05</span></div>
+        <div class="svc-icon material-symbols-outlined" aria-hidden="true">movie</div>
+        <h3>AI Video &amp; Content Creator</h3>
+        <p>AI images turned into short vertical videos and drama episodes, edited in CapCut and ready to post on Facebook.</p>
+        <div class="svc-chips"><span class="svc-chip">AI video</span><span class="svc-chip">CapCut</span></div>
+        <a class="svc-more" href="#contact">Explore service <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+      </article>
     </div>
   </div>
 </section>
 
 <section class="section sec-cream" id="skills">
   <div class="wrap">
-    <div class="section-head"><span class="label c-primary">Capabilities</span><h2 class="h-md">Four core roles</h2><p class="muted" style="margin:0">The technical, operational, and creative skills I bring to every project.</p></div>
+    <div class="section-head"><span class="label c-primary">Capabilities</span><h2 class="h-md">Five core roles</h2><p class="muted" style="margin:0">The technical, operational, and creative skills I bring to every project.</p></div>
     <div class="roles">
       <article class="role" style="--acc:#ffd60a">
         <div class="role-head"><span class="role-ico material-symbols-outlined" aria-hidden="true">code</span><span class="role-no">01</span></div>
@@ -872,6 +881,11 @@ body::before { background: #f3efe4; }
         <div class="role-head"><span class="role-ico material-symbols-outlined" aria-hidden="true">design_services</span><span class="role-no">04</span></div>
         <h3>Website Designer</h3>
         <ul class="role-list"><li>UI/UX design</li><li>Responsive layouts</li><li>Landing pages</li><li>Design systems</li></ul>
+      </article>
+      <article class="role role-wide" style="--acc:#7dd3fc">
+        <div class="role-head"><span class="role-ico material-symbols-outlined" aria-hidden="true">movie</span><span class="role-no">05</span></div>
+        <h3>AI Video &amp; Content Creator</h3>
+        <ul class="role-list"><li>Image to video with AI</li><li>AI drama series</li><li>Video editing in CapCut</li><li>Short vertical videos</li></ul>
       </article>
     </div>
     <div class="tool-strip" aria-label="Tools I use"><div class="tool"><span class="material-symbols-outlined" aria-hidden="true">brush</span>Figma</div><div class="tool"><span class="material-symbols-outlined" aria-hidden="true">image</span>Adobe Photoshop</div><div class="tool"><span class="material-symbols-outlined" aria-hidden="true">palette</span>Canva</div><div class="tool"><span class="material-symbols-outlined" aria-hidden="true">smart_toy</span>Claude AI</div><div class="tool"><span class="material-symbols-outlined" aria-hidden="true">memory</span>AI workflow tools</div></div>
