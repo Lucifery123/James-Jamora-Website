@@ -737,6 +737,23 @@ body::before { background: #f3efe4; }
 .mobile-menu .btn { flex: 0 0 auto; margin: 12px 0 0; padding: 14px 20px 12px; border-radius: 4px; font: 400 26px/1 "Bebas Neue", var(--font-head); letter-spacing: .035em; }
 @container (max-width: 1023px) { .nav-links { gap: 0; } .nav-links a, .nav-links a:hover { padding-left: 10px; padding-right: 10px; } }
 @media (prefers-reduced-motion: reduce) { .site-header .logo img { transition: none; } }
+
+/* Filters: the black fill slides from the old choice to the new one */
+.glides .svc-filter, .glides .pw-filter { position: relative; isolation: isolate; }
+.glides .is-active { z-index: 1; background: #ffffff; }
+.glides .is-active::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #13131b; transform-origin: 0 0; }
+
+/* Main buttons lean toward the cursor */
+.magnet { transition: transform .12s ease, box-shadow .12s ease, border-color .2s, translate .25s ease-out; }
+
+/* Send button: turns into a loading bar while the message is on its way */
+.btn.is-sending, .btn.is-sent { isolation: isolate; background: #13131b; color: #ffffff; cursor: default; }
+.btn.is-sending::before, .btn.is-sent::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #5b5bf7; transform-origin: 0 0; }
+.btn.is-sending::before { transform: scaleX(.9); animation: send-fill 8s cubic-bezier(.1, .7, .2, 1); }
+.btn.is-sent::before { animation: send-done .3s ease-out; }
+@keyframes send-fill { from { transform: scaleX(0); } }
+@keyframes send-done { from { transform: scaleX(var(--from, .9)); } }
+@media (prefers-reduced-motion: reduce) { .btn.is-sending::before { content: none; } }
 </style>
 
 <div class="stage" data-device="desktop" id="stage">

@@ -128,6 +128,27 @@
         navLinks.forEach(function (a) { a.style.translate = ''; a.style.scale = ''; });
       });
     }
+
+    // Main buttons lean toward the cursor while it is on or near them
+    if (fine) {
+      var magnets = document.querySelectorAll('.btn:not(.btn-block):not(.nav-cta):not(.reveal)');
+      var NEAR = 40;
+      magnets.forEach(function (b) { b.classList.add('magnet'); });
+      document.addEventListener('pointermove', function (e) {
+        magnets.forEach(function (b) {
+          var r = b.getBoundingClientRect();
+          // Measure from the resting place, not from where the lean has moved it
+          var at = getComputedStyle(b).translate.split(' ').map(parseFloat);
+          var dx = e.clientX - (r.left + r.width / 2 - (at[0] || 0));
+          var dy = e.clientY - (r.top + r.height / 2 - (at[1] || 0));
+          var near = r.width && Math.abs(dx) < r.width / 2 + NEAR && Math.abs(dy) < r.height / 2 + NEAR;
+          b.style.translate = near ? (dx * 0.12).toFixed(1) + 'px ' + (dy * 0.2).toFixed(1) + 'px' : '';
+        });
+      });
+      document.documentElement.addEventListener('pointerleave', function () {
+        magnets.forEach(function (b) { b.style.translate = ''; });
+      });
+    }
   })();
 
   // Mark the menu link of the section now on screen
@@ -160,7 +181,12 @@
       if (!contactForm.reportValidity()) return;
       cfStatus.textContent = 'Sending…';
       var submitBtn = contactForm.querySelector('button[type="submit"]');
-      if (submitBtn) submitBtn.disabled = true;
+      var sent = false;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending…';
+        submitBtn.classList.add('is-sending');
+      }
       var direct = ' Please email me directly at jamesivanrecover@gmail.com.';
       var errors = {
         invalid: 'Please check your details and try again.',
@@ -181,6 +207,7 @@
         signal: abort.signal
       }).then(function (res) { return res.json(); }).then(function (res) {
         if (res.ok) {
+          sent = true;
           cfStatus.textContent = 'Thanks! Your message was sent. I will get back to you soon.';
           contactForm.reset();
         } else {
@@ -190,7 +217,19 @@
         cfStatus.textContent = 'The message could not be sent.' + direct;
       }).finally(function () {
         clearTimeout(timer);
-        if (submitBtn) submitBtn.disabled = false;
+        if (!submitBtn) return;
+        function rest() {
+          submitBtn.classList.remove('is-sending', 'is-sent');
+          submitBtn.textContent = 'Send message';
+          submitBtn.disabled = false;
+        }
+        if (!sent) { rest(); return; }
+        // Fill the rest of the bar from where it is now, then show that it was sent
+        var now = new DOMMatrix(getComputedStyle(submitBtn, '::before').transform).a;
+        submitBtn.style.setProperty('--from', now.toFixed(3));
+        submitBtn.classList.replace('is-sending', 'is-sent');
+        submitBtn.textContent = 'Sent ✓';
+        setTimeout(rest, 2500);
       });
     });
   }
@@ -238,6 +277,18 @@
   reset();
 })();
 
+  // Slide the black fill of a filter group from the old choice to the new one
+  function glide(from, to) {
+    if (!from || from === to || !to.animate) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+    to.animate([
+      { transform: 'translate(' + (a.left - b.left) + 'px, ' + (a.top - b.top) + 'px) scale(' + a.width / b.width + ', ' + a.height / b.height + ')' },
+      { transform: 'none' }
+    ], { duration: 380, easing: 'cubic-bezier(.3, 1.25, .5, 1)', pseudoElement: '::before' });
+  }
+  document.querySelectorAll('.svc-filters, .pw-filters').forEach(function (g) { g.classList.add('glides'); });
+
   // Services filter: show only the chosen service card
   (function () {
     var filters = document.querySelectorAll('.svc-filter');
@@ -245,7 +296,9 @@
     filters.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var key = btn.getAttribute('data-filter');
+        var old = document.querySelector('.svc-filter.is-active');
         filters.forEach(function (f) { var on = f === btn; f.classList.toggle('is-active', on); f.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        glide(old, btn);
         cards.forEach(function (c) { c.hidden = !(key === 'all' || c.getAttribute('data-cat') === key); });
       });
     });
@@ -258,7 +311,9 @@
     pwFilters.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var key = btn.getAttribute('data-pw');
+        var old = document.querySelector('.pw-filter.is-active');
         pwFilters.forEach(function (f) { var on = f === btn; f.classList.toggle('is-active', on); f.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        glide(old, btn);
         pwCards.forEach(function (c) { c.hidden = !(key === 'all' || c.getAttribute('data-pw-cat') === key); });
       });
     });
