@@ -129,6 +129,16 @@
       });
     }
 
+    // Hero photo drifts a little to the side with the mouse. Sideways only: the hair touches the top edge.
+    var hero = document.querySelector('.hero-stage');
+    var photo = hero && hero.querySelector('.hero-portrait > img');
+    if (fine && photo) {
+      hero.addEventListener('pointermove', function (e) {
+        photo.style.translate = ((e.clientX / window.innerWidth - 0.5) * 28).toFixed(1) + 'px 0';
+      });
+      hero.addEventListener('pointerleave', function () { photo.style.translate = ''; });
+    }
+
     // Main buttons lean toward the cursor while it is on or near them
     if (fine) {
       var magnets = document.querySelectorAll('.btn:not(.btn-block):not(.nav-cta):not(.reveal)');
