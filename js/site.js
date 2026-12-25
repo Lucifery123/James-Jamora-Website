@@ -130,6 +130,27 @@
     }
   })();
 
+  // Mark the menu link of the section now on screen
+  var spyLinks = document.querySelectorAll('.nav-links a, .mobile-menu a:not(.btn)');
+  var spyIds = ['about', 'services', 'projects', 'contact'];
+  var spyTick = false;
+  function spy() {
+    spyTick = false;
+    var now = 'top';
+    spyIds.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.4) now = id;
+    });
+    spyLinks.forEach(function (a) {
+      if (a.getAttribute('href') === '#' + now) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  function queueSpy() { if (!spyTick) { spyTick = true; requestAnimationFrame(spy); } }
+  window.addEventListener('scroll', queueSpy, { passive: true });
+  window.addEventListener('resize', queueSpy);
+  spy();
+
   // Contact form: send to Google Apps Script, which emails the message
   var contactForm = document.getElementById('email-panel');
   var cfStatus = document.getElementById('cf-status');
@@ -263,7 +284,7 @@
         var el = document.getElementById(id);
         if (!el) return;
         var header = document.querySelector('.site-header');
-        var offset = header ? header.offsetHeight + 8 : 8;
+        var offset = header ? header.offsetHeight : 0;
         targetY = el.getBoundingClientRect().top + window.scrollY - offset;
       }
       e.preventDefault();
