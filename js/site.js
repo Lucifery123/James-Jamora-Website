@@ -168,10 +168,15 @@
       };
       var abort = new AbortController();
       var timer = setTimeout(function () { abort.abort(); }, 20000);
+      // The form server accepts only its own four service names (the option values),
+      // so the name the visitor picked goes at the top of the message
+      var data = new FormData(contactForm);
+      var picked = contactForm.elements.service;
+      data.set('message', 'Service chosen: ' + picked.options[picked.selectedIndex].text + '\n\n' + data.get('message'));
       // POST keeps the visitor's details out of the web address
       fetch(contactForm.action, {
         method: 'POST',
-        body: new URLSearchParams(new FormData(contactForm)),
+        body: new URLSearchParams(data),
         credentials: 'omit',
         signal: abort.signal
       }).then(function (res) { return res.json(); }).then(function (res) {
