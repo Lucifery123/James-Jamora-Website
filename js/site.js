@@ -324,7 +324,7 @@
         var old = document.querySelector('.pw-filter.is-active');
         pwFilters.forEach(function (f) { var on = f === btn; f.classList.toggle('is-active', on); f.setAttribute('aria-pressed', on ? 'true' : 'false'); });
         glide(old, btn);
-        pwCards.forEach(function (c) { c.hidden = !(key === 'all' || c.getAttribute('data-pw-cat') === key); });
+        pwCards.forEach(function (c) { c.hidden = !(key === 'all' || c.getAttribute('data-pw-cat').split(' ').indexOf(key) !== -1); });
       });
     });
   })();
