@@ -129,7 +129,7 @@
       });
     }
 
-    // Hero photo drifts a little to the side with the mouse. Sideways only: the hair touches the top edge.
+    // Hero photo drifts a little to the side with the mouse..
     var hero = document.querySelector('.hero-stage');
     var photo = hero && hero.querySelector('.hero-portrait > img');
     if (fine && photo) {
