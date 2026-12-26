@@ -653,8 +653,18 @@ html { scrollbar-width: auto; scrollbar-color: #5b5bf7 #13131b; }
 .hero-stage .pill { white-space: nowrap; letter-spacing: .04em; font-size: 12px; }
 .hero .btn-ghost { border-color: #f3efe4; --btn-edge: #8d8a83; }
 .hero .btn-ghost:hover { border-color: #f3efe4; }
+/* Wide screens: the photo fills the whole hero, James on the left and the text in a column on the right */
 @container (min-width: 760px) {
-  .hero-stage .hero-portrait { -webkit-mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, .12) 7%, rgba(0, 0, 0, .5) 15%, rgba(0, 0, 0, .88) 23%, #000 30%, #000 70%, rgba(0, 0, 0, .88) 77%, rgba(0, 0, 0, .5) 85%, rgba(0, 0, 0, .12) 93%, transparent); mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, .12) 7%, rgba(0, 0, 0, .5) 15%, rgba(0, 0, 0, .88) 23%, #000 30%, #000 70%, rgba(0, 0, 0, .88) 77%, rgba(0, 0, 0, .5) 85%, rgba(0, 0, 0, .12) 93%, transparent); }
+  .hero.hero-stage { min-height: min(clamp(600px, 94vh, 920px), 74cqi); display: grid; grid-template-columns: minmax(0, 1fr) 40cqi; align-content: center; row-gap: clamp(14px, 1.6cqi, 26px); padding: 28px 4cqi; }
+  .hero-stage .hero-portrait { left: 0; width: 100%; margin-left: 0; }
+  .hero-stage .hero-portrait > img { object-position: left top; -webkit-mask-image: none; mask-image: none; }
+  .hero-stage .hero-portrait::after { display: block; background: linear-gradient(90deg, transparent 34%, rgba(11, 11, 16, .62) 62%, rgba(11, 11, 16, .86)), linear-gradient(180deg, transparent 62%, rgba(11, 11, 16, .6) 86%, #0b0b10); }
+  .hero-stage .hero-grid-bg { display: none; }
+  .hero-stage .hero-name { position: relative; inset: auto; grid-column: 2; overflow: visible; }
+  .hero-stage .hn-1, .hero-stage .hn-2, .hero-stage .hn-sub { position: static; display: block; }
+  .hero-stage .hn-1, .hero-stage .hn-2 { font-size: 16cqi; }
+  .hero-stage .hn-sub { max-width: none; margin-top: 1.4cqi; text-align: left; }
+  .hero-stage .hero-copy { position: relative; inset: auto; grid-column: 2; width: auto; max-width: 460px; }
 }
 /* Narrow screens: let the badge wrap instead of leaving its box */
 @container (max-width: 1179px) { .hero-stage .pill { white-space: normal; } }
@@ -663,7 +673,7 @@ html { scrollbar-width: auto; scrollbar-color: #5b5bf7 #13131b; }
   .hero.hero-stage { min-height: 0; display: flex; flex-direction: column; gap: 18px; padding: 80cqi 20px 40px; }
   .hero-stage::after { display: none; }
   .hero-stage .hero-portrait { bottom: auto; height: 118cqi; }
-  .hero-stage .hero-portrait > img { -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent 96%); mask-image: linear-gradient(180deg, #000 50%, transparent 96%); }
+  .hero-stage .hero-portrait > img { object-position: left top; -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent 96%); mask-image: linear-gradient(180deg, #000 50%, transparent 96%); }
   .hero-stage .hero-name { position: relative; inset: auto; overflow: visible; }
   .hero-stage .hn-1, .hero-stage .hn-2, .hero-stage .hn-sub { position: static; display: block; }
   .hero-stage .hn-1, .hero-stage .hn-2 { font-size: 27cqi; }
