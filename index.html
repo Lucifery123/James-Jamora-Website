@@ -666,10 +666,10 @@ html { scrollbar-width: auto; scrollbar-color: #5b5bf7 #13131b; }
   .hero-stage .hn-sub { max-width: none; margin-top: 1.4cqi; text-align: left; }
   .hero-stage .hero-copy { position: relative; inset: auto; grid-column: 2; width: auto; max-width: 460px; }
 }
-/* Hero role line: the two main skills, readable at first glance */
-.hero-stage .hn-sub { font: 400 clamp(26px, 2.75cqi, 50px)/1.05 "Bebas Neue", var(--font-head); letter-spacing: .02em; text-transform: uppercase; color: #ffd60a; }
-.hero-stage .hn-amp { color: #f3efe4; }
-@container (max-width: 759px) { .hero-stage .hn-sub { font-size: clamp(22px, 7cqi, 50px); } }
+/* Hero role line: the main skills, readable at first glance */
+.hero-stage .hn-sub { font: 400 clamp(17px, 2.35cqi, 44px)/1.1 "Bebas Neue", var(--font-head); letter-spacing: .02em; text-transform: uppercase; color: #ffd60a; }
+.hero-stage .hn-dot { color: #f3efe4; }
+@container (max-width: 759px) { .hero-stage .hn-sub { font-size: clamp(16px, 5.35cqi, 40px); } }
 /* Hero intro: a small browser window like the one in the logo */
 .hero-stage .hero-copy { gap: 0; padding: 0; justify-items: stretch; background: #f3efe4; border: 3px solid #0b0b10; border-radius: 6px; box-shadow: 6px 6px 0 #5b5bf7; overflow: hidden; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .hero-stage .intro-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 16px 7px; background: #ffd60a; border-bottom: 3px solid #0b0b10; color: #0b0b10; font: 400 clamp(19px, 1.7cqi, 24px)/1.05 "Bebas Neue", var(--font-head); letter-spacing: .03em; text-transform: uppercase; }
@@ -801,10 +801,10 @@ body::before { background: #f3efe4; }
 <section class="hero hero-stage" aria-labelledby="hero-title">
   <div class="hero-grid-bg" aria-hidden="true"></div>
   <div class="hero-portrait" role="img" aria-label="Portrait of James Jamora"><img src="img/portrait.jpg" alt=""></div>
-  <h1 class="hero-name" id="hero-title"><span class="hn-1">James</span><span class="hn-2">Jamora</span><span class="hn-sub">AI Content Creator <span class="hn-amp">&amp;</span> AI Automation</span></h1>
+  <h1 class="hero-name" id="hero-title"><span class="hn-1">James</span><span class="hn-2">Jamora</span><span class="hn-sub">AI Content Creator <span class="hn-dot">·</span> AI Automation <span class="hn-dot">·</span> Vibe Coder</span></h1>
   <div class="hero-copy">
     <span class="intro-bar">Available for digital projects</span>
-    <p>I make drama videos, images, and scripts with AI. My first episode reached 77K views with no paid ads. I also build AI automations that save people time.</p>
+    <p>I make drama videos, images, and scripts with AI. My first episode reached 77K views with no paid ads. I also build AI automations and simple apps by directing AI.</p>
   </div>
   <div class="hero-bottom">
     <svg class="avatar" id="avatar" viewBox="0 0 100 100" role="img" aria-label="Cartoon drawing of James whose eyes follow your cursor">
@@ -850,7 +850,7 @@ body::before { background: #f3efe4; }
     <div style="display:grid;gap:16px;min-width:0">
       <span class="label c-primary">About me</span>
       <h2 class="h-md">Creativity meets technology.</h2>
-      <p class="muted" style="margin:0">I am an AI Content Creator. I make AI drama videos from script to final edit, and cartoon dramas animated with code. I also build AI automations that take over repetitive work, with the help of Claude Code.</p>
+      <p class="muted" style="margin:0">I am an AI Content Creator. I make AI drama videos from script to final edit, and cartoon dramas animated with code. I also build AI automations that take over repetitive work, and I am a vibe coder: I describe the website or app, Claude Code writes the code, and I test and fix it.</p>
       <p class="muted" style="margin:0">I also design websites in Figma and Photoshop, am trained in executive virtual assistance, and have helped many people recover their Facebook accounts. I use Google Sheets, Microsoft 365, Meta Business Suite, and n8n. I follow instructions carefully, test my work before I deliver it, and learn new tools quickly.</p>
       <div class="stats">
         <div class="stat"><b>1</b><span class="muted" style="font-size: clamp(12.35px, calc(12.38px + 0.1599vw), 16.25px)">Year practicing all skills</span></div>
@@ -866,12 +866,12 @@ body::before { background: #f3efe4; }
 
 <section class="section sec-blue" id="services">
   <div class="wrap">
-    <div class="section-head"><span class="label c-primary">What I offer</span><h2 class="h-md">Specialized digital services</h2><p class="muted" style="margin:0">AI content and AI automation come first. I can also help with websites and virtual assistance.</p></div>
+    <div class="section-head"><span class="label c-primary">What I offer</span><h2 class="h-md">Specialized digital services</h2><p class="muted" style="margin:0">AI content, AI automation, and vibe coding come first. I can also help with web design and virtual assistance.</p></div>
     <div class="svc-filters" role="group" aria-label="Filter services">
       <button class="svc-filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
       <button class="svc-filter" type="button" data-filter="video" aria-pressed="false">AI Content Creator</button>
       <button class="svc-filter" type="button" data-filter="ai" aria-pressed="false">AI Automation</button>
-      <button class="svc-filter" type="button" data-filter="fsd" aria-pressed="false">Full Stack Developer</button>
+      <button class="svc-filter" type="button" data-filter="fsd" aria-pressed="false">Vibe Coder</button>
       <button class="svc-filter" type="button" data-filter="web" aria-pressed="false">Website Designer</button>
       <button class="svc-filter" type="button" data-filter="eva" aria-pressed="false">Executive Virtual Assistant</button>
     </div>
@@ -899,9 +899,9 @@ body::before { background: #f3efe4; }
       <article class="svc-card" data-cat="fsd">
         <div class="svc-top"><span class="svc-tag">Development</span><span class="svc-num">03</span></div>
         <div class="svc-icon material-symbols-outlined" aria-hidden="true">code</div>
-        <h3>Full Stack Developer</h3>
-        <p>Front-end and back-end development with responsive layouts, forms, and integrations that work across every device.</p>
-        <div class="svc-chips"><span class="svc-chip">Front-end</span><span class="svc-chip">Back-end</span></div>
+        <h3>Vibe Coder</h3>
+        <p>Websites and simple apps built by directing AI tools like Claude Code. I plan it, test it, and fix what is wrong.</p>
+        <div class="svc-chips"><span class="svc-chip">Vibe coding</span><span class="svc-chip">Claude Code</span></div>
         <a class="svc-more" href="#contact">Explore service <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
       </article>
       <article class="svc-card" data-cat="web">
@@ -926,7 +926,7 @@ body::before { background: #f3efe4; }
 
 <section class="section sec-cream" id="skills">
   <div class="wrap">
-    <div class="section-head"><span class="label c-primary">Capabilities</span><h2 class="h-md">Two main skills</h2><p class="muted" style="margin:0">AI content and AI automation are my focus. The other skills support them.</p></div>
+    <div class="section-head"><span class="label c-primary">Capabilities</span><h2 class="h-md">Three main skills</h2><p class="muted" style="margin:0">AI content, AI automation, and vibe coding are my focus. The other skills support them.</p></div>
     <div class="roles">
       <article class="role role-wide" style="--acc:#7dd3fc">
         <div class="role-head"><span class="role-ico material-symbols-outlined" aria-hidden="true">movie</span><span class="role-no">01</span></div>
@@ -940,8 +940,8 @@ body::before { background: #f3efe4; }
       </article>
       <article class="role" style="--acc:#ffd60a">
         <div class="role-head"><span class="role-ico material-symbols-outlined" aria-hidden="true">code</span><span class="role-no">03</span></div>
-        <h3>Full Stack Developer</h3>
-        <ul class="role-list"><li>HTML, CSS, JavaScript</li><li>Responsive layouts</li><li>APIs &amp; integrations</li><li>Forms &amp; data handling</li></ul>
+        <h3>Vibe Coder</h3>
+        <ul class="role-list"><li>Websites and simple apps</li><li>Building with Claude Code</li><li>Clear instructions for AI</li><li>Testing and fixing</li></ul>
       </article>
       <article class="role" style="--acc:#1fcf7a">
         <div class="role-head"><span class="role-ico material-symbols-outlined" aria-hidden="true">design_services</span><span class="role-no">04</span></div>
@@ -1176,7 +1176,7 @@ body::before { background: #f3efe4; }
           <option value="Other">AI video and content creation</option>
           <option value="Other">AI automation</option>
           <option value="Web design">Website design</option>
-          <option value="Web design">Full stack web development</option>
+          <option value="Web design">Website or app (vibe coding)</option>
           <option>Executive virtual assistance</option>
           <option value="Account recovery assistance">Facebook account recovery</option>
           <option>Other</option>
@@ -1217,7 +1217,7 @@ body::before { background: #f3efe4; }
     <div class="foot-grid">
       <div class="foot-brand">
         <div class="foot-brand-row"><img src="img/logo.svg" width="48" height="48" alt=""><span class="foot-name">James Jamora</span></div>
-        <p>Filipino AI Content Creator. I make AI videos and build AI automations that save people time.</p>
+        <p>Filipino AI Content Creator. I make AI videos, build AI automations, and vibe code websites and simple apps.</p>
       </div>
       <nav class="foot-col" aria-label="Footer">
         <h4>Quick links</h4>
