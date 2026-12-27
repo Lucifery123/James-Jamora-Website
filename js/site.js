@@ -293,33 +293,6 @@
   reset();
 })();
 
-  // Slide the black fill of a filter group from the old choice to the new one
-  function glide(from, to) {
-    if (!from || from === to || !to.animate) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
-    to.animate([
-      { transform: 'translate(' + (a.left - b.left) + 'px, ' + (a.top - b.top) + 'px) scale(' + a.width / b.width + ', ' + a.height / b.height + ')' },
-      { transform: 'none' }
-    ], { duration: 380, easing: 'cubic-bezier(.3, 1.25, .5, 1)', pseudoElement: '::before' });
-  }
-  document.querySelectorAll('.pw-filters').forEach(function (g) { g.classList.add('glides'); });
-
-  // Selected work filter
-  (function () {
-    var pwFilters = document.querySelectorAll('.pw-filter');
-    var pwCards = document.querySelectorAll('.pw-card');
-    pwFilters.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var key = btn.getAttribute('data-pw');
-        var old = document.querySelector('.pw-filter.is-active');
-        pwFilters.forEach(function (f) { var on = f === btn; f.classList.toggle('is-active', on); f.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-        glide(old, btn);
-        pwCards.forEach(function (c) { c.hidden = !(key === 'all' || c.getAttribute('data-pw-cat').split(' ').indexOf(key) !== -1); });
-      });
-    });
-  })();
-
   // Slow, smooth scroll for in-page links (about ~1.1s, ease in-out); instant when reduced motion is on
   (function () {
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
