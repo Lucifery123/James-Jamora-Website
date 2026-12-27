@@ -801,56 +801,33 @@ body::before { background: #f3efe4; }
 #about { overflow: clip; }
 @container (min-width: 1024px) { .about-grid { grid-template-columns: 4fr 7fr; gap: 64px; } }
 
-/* Process: one strip of film, one scene from brief to finished reel */
-.strip-head { display: grid; gap: 20px; max-width: none; }
-.strip-head > div { display: grid; gap: 10px; }
-.strip-head p { margin: 0; max-width: 56ch; color: #ffffff; line-height: 1.55; }
-.strip-head .btn { justify-self: start; }
-.strip { --holes: transparent 0 10px, #5b5bf7 10px 30px, transparent 30px 40px; list-style: none; position: relative; margin: 0 calc(-1 * max(20px, env(safe-area-inset-right, 0px))) 0 calc(-1 * max(20px, env(safe-area-inset-left, 0px))); padding: 22px 44px; display: grid; gap: 22px; background: #0b0b10; color: #f3efe4; }
-.strip::before, .strip::after { content: ""; position: absolute; top: 0; bottom: 0; width: 14px; background: repeating-linear-gradient(180deg, var(--holes)); }
-.strip::before { left: 13px; }
-.strip::after { right: 13px; }
-.frame { min-width: 0; display: grid; grid-template-columns: minmax(0, 10fr) minmax(0, 11fr); gap: 16px; align-items: center; }
-.frame-art { position: relative; aspect-ratio: 3 / 4; border-radius: 6px; overflow: hidden; background: #f3efe4; color: #13131b; }
-.frame-art img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
-.frame-no { position: absolute; left: 0; top: 0; min-width: 32px; padding: 5px 9px 3px; background: #0b0b10; color: #ffd60a; border-radius: 0 0 6px 0; font: 400 24px/1 "Bebas Neue", var(--font-head); text-align: center; }
-.frame h3 { margin: 0; font: 400 32px/1 "Bebas Neue", var(--font-head); letter-spacing: .01em; }
-.frame-text { display: grid; gap: 7px; align-content: start; }
+/* Process: a storyboard on one sheet of film; a small project gets built from frame to frame */
+.film { --holes: transparent 0 10px, #5b5bf7 10px 30px, transparent 30px 40px; position: relative; margin: 0 calc(-1 * max(20px, env(safe-area-inset-right, 0px))) 0 calc(-1 * max(20px, env(safe-area-inset-left, 0px))); padding: 22px 42px; display: grid; gap: 20px; background: #0b0b10; color: #f3efe4; }
+.film::before, .film::after { content: ""; position: absolute; top: 0; bottom: 0; width: 14px; background: repeating-linear-gradient(180deg, var(--holes)); }
+.film::before { left: 13px; }
+.film::after { right: 13px; }
+.strip { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+.frame { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 15px; align-items: center; }
+.frame-art { position: relative; display: grid; place-items: center; aspect-ratio: 1; background: var(--acc); border-radius: 6px; overflow: hidden; }
+.frame-art svg { width: 100%; height: auto; stroke: #0b0b10; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.frame-no { position: absolute; z-index: 1; left: 0; top: 0; min-width: 30px; padding: 5px 9px 3px; background: #0b0b10; color: var(--acc); border-radius: 0 0 6px 0; font: 400 24px/1 "Bebas Neue", var(--font-head); text-align: center; }
+.frame h3 { margin: 0; font: 400 30px/1 "Bebas Neue", var(--font-head); letter-spacing: .01em; color: var(--acc); }
+.frame-text { display: grid; gap: 6px; align-content: start; }
 .frame-text p { margin: 0; color: #d8d5e4; font-size: 15px; line-height: 1.45; }
-.frame-text .you { color: #ffffff; font-weight: 600; }
-.you b { display: inline-block; margin-right: 4px; padding: 1px 7px; background: #ffd60a; color: #0b0b10; border-radius: 3px; }
-.art-brief { background: #ffd60a; }
-.art-brief > div, .art-script > div { position: absolute; inset: 0; display: grid; align-content: center; gap: 6px; padding: 34px 12px 10px; }
-.art-brief small, .art-script small { font-size: 12.5px; font-weight: 700; }
-.art-brief p, .art-script p { margin: 0; font-size: 13.5px; line-height: 1.4; }
-.art-brief p { font-weight: 700; }
-.art-script { background: #ffffff; }
-.art-edit img { height: 78%; object-position: center 24%; display: block; }
-.cut { position: absolute; left: 0; right: 0; bottom: 0; height: 24%; display: flex; gap: 3px; padding: 8px 6px; background: #13131b; border-top: 3px solid #0b0b10; }
-.cut i { flex: 2; border-radius: 3px; background: #ffd60a; }
-.cut i:nth-child(2) { flex: 3; background: #7dd3fc; }
-.cut i:nth-child(3) { flex: 1; }
-.cut i:nth-child(4) { flex: 3; background: #1fcf7a; }
-.cut::after { content: ""; position: absolute; left: 46%; top: 0; bottom: 0; width: 3px; background: #ff5a66; }
-.art-done a { position: absolute; inset: 0; display: block; }
-.art-done img { transition: scale .35s ease; }
-.art-done a:hover img { scale: 1.06; }
-.art-done a:hover .play { scale: 1.12; }
-.art-done a:focus-visible { outline: 3px solid #ffd60a; outline-offset: -3px; }
-.art-done .play { width: 54px; height: 54px; top: 44%; }
-.done-tag { position: absolute; left: 0; right: 0; bottom: 0; padding: 7px 8px; background: #ffd60a; color: #0b0b10; font: 700 13px/1.3 var(--font-head); text-align: center; }
+.mv { transition: translate .3s cubic-bezier(.3, 1.6, .5, 1); }
+.frame:hover .mv { translate: 5px -5px; }
 @container (max-width: 899px) { .section { scroll-margin-top: 28px; } }
-@container (min-width: 700px) and (max-width: 899px) { .frame { grid-template-columns: 200px 1fr; gap: 24px; } .frame-art { aspect-ratio: 1; } }
+@container (min-width: 600px) and (max-width: 899px) { .strip { grid-template-columns: 1fr 1fr; } .frame { grid-template-columns: minmax(0, 1fr); align-items: start; align-content: start; } .frame-art { aspect-ratio: 16 / 9; } }
 @container (min-width: 900px) {
-  .strip-head { grid-template-columns: 1fr auto; align-items: end; }
-  .strip { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; padding: 46px max(20px, calc((100cqi - 1200px) / 2)) 44px; }
-  .strip::before, .strip::after { left: 0; right: 0; width: auto; height: 16px; background: repeating-linear-gradient(90deg, var(--holes)); }
-  .strip::before { top: 14px; bottom: auto; }
-  .strip::after { top: auto; bottom: 14px; }
-  .frame { grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; align-content: start; }
-  .frame-art { aspect-ratio: 1; }
-  .art-brief > div, .art-script > div { padding-inline: 16px; }
-  .art-brief p, .art-script p { font-size: 15.5px; }
+  .film { padding: 0 max(20px, calc((100cqi - 1200px) / 2)); gap: 0; }
+  .film::before, .film::after, .strip + .strip::before { content: ""; position: absolute; left: 0; right: 0; width: auto; height: 16px; background: repeating-linear-gradient(90deg, var(--holes)); }
+  .film::before { top: 13px; bottom: auto; }
+  .film::after { top: auto; bottom: 13px; }
+  .strip { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding: 42px 0 22px; }
+  .strip + .strip { position: relative; padding-bottom: 50px; }
+  .strip + .strip::before { top: 13px; left: calc(-1 * max(20px, (100cqi - 1200px) / 2)); right: calc(-1 * max(20px, (100cqi - 1200px) / 2)); }
+  .frame { grid-template-columns: minmax(0, 1fr); gap: 13px; align-items: start; align-content: start; }
+  .frame-art { aspect-ratio: 16 / 8.8; }
 }
 
 /* Virtual assistant: a planner page, and certificates taped to the wall */
@@ -897,7 +874,7 @@ body::before { background: #f3efe4; }
 .foot-links a { padding: 6px 0; color: #c7c4d8; font: 600 15.5px/1.3 var(--font-head); }
 .foot-links a:hover { color: #ffd60a; }
 .foot-bottom { width: 100%; margin-top: 8px; }
-@media (prefers-reduced-motion: reduce) { .slate-arm, .badge, .pl-tick, .taped, .keys li, .art-done img, .take img, .play, .shot, .run-steps button { transition: none !important; } .is-running .shot-video.is-on > img, .is-running .shot-video.is-on > i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .slate-arm, .badge, .pl-tick, .taped, .keys li, .mv, .take img, .play, .shot, .run-steps button { transition: none !important; } .is-running .shot-video.is-on > img, .is-running .shot-video.is-on > i { animation: none; } }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-arrow_forward" viewBox="0 -960 960 960"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></symbol><symbol id="i-close" viewBox="0 -960 960 960"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></symbol></defs></svg>
@@ -1136,15 +1113,22 @@ body::before { background: #f3efe4; }
 
 <section class="section sec-blue" id="workflow">
   <div class="wrap">
-    <div class="section-head strip-head"><div><h2 class="h-md">From idea to launch</h2><p>How one scene from my drama becomes a finished video. Automations and websites follow the same order.</p></div><a class="btn btn-sun" href="#contact">Send me your idea</a></div>
+    <div class="section-head"><h2 class="h-md">From idea to launch</h2><p class="muted" style="margin:0">A streamlined 8-step blueprint for precision and efficiency.</p></div>
   </div>
-  <ol class="strip">
-    <li class="frame"><div class="frame-art art-brief"><div><small>Example brief</small><p>A CEO finds an old photo. Short, vertical, dramatic.</p></div><span class="frame-no" aria-hidden="true">1</span></div><div class="frame-text"><h3>Brief</h3><p>I ask about the story, the length, and the deadline.</p><p class="you"><b>You</b> share the idea</p></div></li>
-    <li class="frame"><div class="frame-art art-script"><div><small>Example script</small><p><b>Scene 1, office</b></p><p>The CEO looks closely at an old group photo.</p></div><span class="frame-no" aria-hidden="true">2</span></div><div class="frame-text"><h3>Script</h3><p>I write the script and list every scene.</p><p class="you"><b>You</b> check the script</p></div></li>
-    <li class="frame"><div class="frame-art art-scene"><img src="samples/ai-drama-episode-23.jpg" width="480" height="850" alt="A scene from Episode 23: the CEO looks closely at an old group photo" loading="lazy"><span class="frame-no" aria-hidden="true">3</span></div><div class="frame-text"><h3>Scenes</h3><p>I make the images with AI and turn them into video.</p><p class="you"><b>You</b> check the scenes</p></div></li>
-    <li class="frame"><div class="frame-art art-edit"><img src="samples/ai-drama-episode-23.jpg" width="480" height="850" alt="" loading="lazy"><div class="cut" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><span class="frame-no" aria-hidden="true">4</span></div><div class="frame-text"><h3>Edit</h3><p>I put the clips, voice, and sound together in CapCut.</p><p class="you"><b>You</b> ask for changes</p></div></li>
-    <li class="frame"><div class="frame-art art-done"><a href="https://www.facebook.com/reel/1819534716044185/" target="_blank" rel="noopener noreferrer" aria-label="Watch Episode 23 (opens in a new tab)"><img src="samples/ai-drama-episode-23.jpg" width="480" height="850" alt="" loading="lazy"><svg class="play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M26 20l19 12-19 12z"/></svg><span class="done-tag">Watch Episode 23</span></a><span class="frame-no" aria-hidden="true">5</span></div><div class="frame-text"><h3>Launch</h3><p>I send the finished video, ready to post.</p><p class="you"><b>You</b> post it</p></div></li>
-  </ol>
+  <div class="film">
+    <ol class="strip">
+      <li class="frame" style="--acc:#ffd60a"><div class="frame-art"><span class="frame-no">1</span><svg viewBox="0 0 160 88" aria-hidden="true"><g transform="rotate(-6 46 40)"><rect x="30" y="24" width="38" height="38" rx="2" fill="#0b0b10"/><rect x="26" y="20" width="38" height="38" rx="2" fill="#f3efe4" /><path d="M33 31h24M33 39h24M33 47h14" fill="none" stroke="#0b0b10" stroke-width="3"/></g><g transform="rotate(5 114 36)"><rect x="100" y="20" width="38" height="38" rx="2" fill="#0b0b10"/><rect x="96" y="16" width="38" height="38" rx="2" fill="#7dd3fc" /><path d="M103 27h24M103 35h24M103 43h12" fill="none" stroke="#0b0b10" stroke-width="3"/></g><g class="mv"><path d="M92 60l15 15" stroke="#0b0b10" stroke-width="9" fill="none"/><circle cx="80" cy="47" r="19" fill="#ffffff"/><path d="M71 44h18M71 51h11" fill="none" stroke="#5b5bf7" stroke-width="4"/></g></svg></div><div class="frame-text"><h3>Discover</h3><p>Understanding your goals, current tasks, and the tools you already use.</p></div></li>
+      <li class="frame" style="--acc:#ffd60a"><div class="frame-art"><span class="frame-no">2</span><svg viewBox="0 0 160 88" aria-hidden="true"><rect x="40" y="17" width="88" height="62" rx="2" fill="#0b0b10"/><rect x="36" y="13" width="88" height="62" rx="2" fill="#ffffff" /><path d="M36 27h88" fill="none" stroke="#0b0b10" stroke-width="3"/><path d="M60 27v48" fill="none" stroke="#c9c5b8" stroke-width="2"/><path d="M43 38h10M43 50h10M43 62h10" fill="none" stroke="#0b0b10" stroke-width="3"/><rect x="64" y="33" width="24" height="9" rx="2" fill="#5b5bf7" /><rect x="78" y="45" width="28" height="9" rx="2" fill="#ff5a66" /><g class="mv"><rect x="92" y="57" width="26" height="9" rx="2" fill="#1fcf7a" /></g></svg></div><div class="frame-text"><h3>Plan</h3><p>Mapping the scope, workflow, timeline, and deliverables.</p></div></li>
+      <li class="frame" style="--acc:#1fcf7a"><div class="frame-art"><span class="frame-no">3</span><svg viewBox="0 0 160 88" aria-hidden="true"><rect x="40" y="17" width="88" height="62" rx="2" fill="#0b0b10"/><rect x="36" y="13" width="88" height="62" rx="2" fill="#ffffff" /><path d="M36 25h88" fill="none" stroke="#0b0b10" stroke-width="3"/><rect x="44" y="32" width="32" height="24" rx="2" fill="#f3efe4" /><path d="M44 32l32 24M76 32L44 56" fill="none" stroke="#0b0b10" stroke-width="2"/><path d="M84 36h30M84 44h30M84 52h18" fill="none" stroke="#0b0b10" stroke-width="3"/><rect x="44" y="62" width="26" height="7" rx="2" fill="#f3efe4" /><g class="mv"><rect x="80" y="30" width="38" height="28" fill="none" stroke="#5b5bf7" stroke-width="3" stroke-dasharray="6 4"/><path d="M112 50l5 23 6-8 10-1z" fill="#5b5bf7"/></g></svg></div><div class="frame-text"><h3>Design</h3><p>Creating the layout, interface, and visual system in Figma.</p></div></li>
+      <li class="frame" style="--acc:#1fcf7a"><div class="frame-art"><span class="frame-no">4</span><svg viewBox="0 0 160 88" aria-hidden="true"><rect x="40" y="17" width="88" height="62" rx="2" fill="#0b0b10"/><rect x="36" y="13" width="88" height="62" rx="2" fill="#13131b" /><rect x="36" y="13" width="88" height="12" rx="2" fill="#f3efe4" /><circle cx="44" cy="19" r="1.5" fill="#0b0b10" stroke-width="2"/><circle cx="51" cy="19" r="1.5" fill="#0b0b10" stroke-width="2"/><path d="M44 35h16" fill="none" stroke="#ff5a66" stroke-width="4"/><path d="M66 35h26" fill="none" stroke="#ffffff" stroke-width="4"/><path d="M52 44h22" fill="none" stroke="#ffd60a" stroke-width="4"/><path d="M80 44h30" fill="none" stroke="#7dd3fc" stroke-width="4"/><path d="M52 53h34" fill="none" stroke="#1fcf7a" stroke-width="4"/><path d="M44 62h14" fill="none" stroke="#ff5a66" stroke-width="4"/><g class="mv"><path d="M66 57v10" fill="none" stroke="#ffffff" stroke-width="4"/></g></svg></div><div class="frame-text"><h3>Develop</h3><p>Building the front end, back end, and integrations.</p></div></li>
+    </ol>
+    <ol class="strip" start="5">
+      <li class="frame" style="--acc:#ff5a66"><div class="frame-art"><span class="frame-no">5</span><svg viewBox="0 0 160 88" aria-hidden="true"><path d="M46 44h26M88 44h14V25h12M102 44v21h12" fill="none" stroke="#0b0b10" stroke-width="4"/><rect x="24" y="35" width="28" height="26" rx="2" fill="#0b0b10"/><rect x="20" y="31" width="28" height="26" rx="2" fill="#ffffff" /><path d="M21 33l13 12 13-12" fill="none" stroke="#0b0b10" stroke-width="3"/><rect x="116" y="16" width="28" height="24" rx="2" fill="#0b0b10"/><rect x="112" y="12" width="28" height="24" rx="2" fill="#7dd3fc" /><path d="M121 24l3 4 7-8" fill="none" stroke="#0b0b10" stroke-width="3"/><rect x="116" y="57" width="28" height="24" rx="2" fill="#0b0b10"/><rect x="112" y="53" width="28" height="24" rx="2" fill="#1fcf7a" /><path d="M121 65l3 4 7-8" fill="none" stroke="#0b0b10" stroke-width="3"/><g class="mv"><circle cx="80" cy="44" r="17" fill="#ffd60a"/><path d="M83 31L72 47h7l-2 11 11-16h-7z" fill="#0b0b10" stroke-width="1"/></g></svg></div><div class="frame-text"><h3>Automate</h3><p>Adding AI tools and automation to remove repetitive work.</p></div></li>
+      <li class="frame" style="--acc:#ff5a66"><div class="frame-art"><span class="frame-no">6</span><svg viewBox="0 0 160 88" aria-hidden="true"><rect x="42" y="19" width="84" height="60" rx="2" fill="#0b0b10"/><rect x="38" y="15" width="84" height="60" rx="2" fill="#ffffff" /><rect x="38" y="15" width="84" height="14" rx="2" fill="#5b5bf7" /><path d="M54 9v11M106 9v11" fill="none" stroke="#0b0b10" stroke-width="5"/><rect x="45" y="35" width="14" height="13" rx="2" fill="#f3efe4" stroke-width="2"/><rect x="45" y="53" width="14" height="13" rx="2" fill="#7dd3fc" stroke-width="2"/><rect x="63.5" y="35" width="14" height="13" rx="2" fill="#ffd60a" stroke-width="2"/><rect x="63.5" y="53" width="14" height="13" rx="2" fill="#f3efe4" stroke-width="2"/><rect x="82" y="35" width="14" height="13" rx="2" fill="#f3efe4" stroke-width="2"/><rect x="82" y="53" width="14" height="13" rx="2" fill="#f3efe4" stroke-width="2"/><rect x="100.5" y="35" width="14" height="13" rx="2" fill="#f3efe4" stroke-width="2"/><rect x="100.5" y="53" width="14" height="13" rx="2" fill="#1fcf7a" stroke-width="2"/><g class="mv"><circle cx="118" cy="68" r="13" fill="#1fcf7a"/><path d="M112 68l5 5 8-10" fill="none" stroke="#0b0b10" stroke-width="4"/></g></svg></div><div class="frame-text"><h3>Support</h3><p>Setting up admin routines, calendars, and task handling.</p></div></li>
+      <li class="frame" style="--acc:#7dd3fc"><div class="frame-art"><span class="frame-no">7</span><svg viewBox="0 0 160 88" aria-hidden="true"><rect x="30" y="17" width="82" height="56" rx="2" fill="#0b0b10"/><rect x="26" y="13" width="82" height="56" rx="2" fill="#ffffff" /><path d="M26 25h82" fill="none" stroke="#0b0b10" stroke-width="3"/><rect x="33" y="31" width="7" height="7" rx="2" fill="#1fcf7a" stroke-width="2"/><path d="M47 34h34" fill="none" stroke="#0b0b10" stroke-width="3"/><rect x="33" y="43" width="7" height="7" rx="2" fill="#1fcf7a" stroke-width="2"/><path d="M47 46h34" fill="none" stroke="#0b0b10" stroke-width="3"/><rect x="33" y="55" width="7" height="7" rx="2" fill="#1fcf7a" stroke-width="2"/><path d="M47 58h34" fill="none" stroke="#0b0b10" stroke-width="3"/><rect x="104" y="30" width="32" height="52" rx="2" fill="#0b0b10"/><rect x="100" y="26" width="32" height="52" rx="2" fill="#f3efe4" /><path d="M111 32h10" fill="none" stroke="#0b0b10" stroke-width="3"/><g class="mv"><circle cx="116" cy="54" r="11" fill="#1fcf7a"/><path d="M111 54l4 4 7-8" fill="none" stroke="#0b0b10" stroke-width="4"/></g></svg></div><div class="frame-text"><h3>Test</h3><p>Checking responsiveness, forms, automations, and performance.</p></div></li>
+      <li class="frame" style="--acc:#7dd3fc"><div class="frame-art"><span class="frame-no">8</span><svg viewBox="0 0 160 88" aria-hidden="true"><rect x="32" y="21" width="82" height="58" rx="2" fill="#0b0b10"/><rect x="28" y="17" width="82" height="58" rx="2" fill="#ffffff" /><rect x="28" y="17" width="82" height="12" rx="2" fill="#5b5bf7" /><rect x="35" y="36" width="30" height="21" rx="2" fill="#ffd60a" /><path d="M72 39h30M72 47h22" fill="none" stroke="#0b0b10" stroke-width="3"/><rect x="35" y="63" width="24" height="7" rx="2" fill="#ff5a66" /><g class="mv"><path d="M94 50l48-34-16 44-12-9z" fill="#ffffff"/><path d="M142 16l-28 35" fill="none" stroke="#0b0b10" stroke-width="3"/><path d="M114 51l-2 15 14-6" fill="#7dd3fc"/></g></svg></div><div class="frame-text"><h3>Deliver</h3><p>Launching, handing over, and supporting the final result.</p></div></li>
+    </ol>
+  </div>
 </section>
 
 <section class="section sec-cream" id="eva">
