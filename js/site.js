@@ -82,7 +82,7 @@
     if ('IntersectionObserver' in window) {
       document.documentElement.classList.add('js-reveal');
       var dirs = ['r-up', 'r-left', 'r-right', 'r-zoom'];
-      var targets = document.querySelectorAll('.section-head, .grid > *, .cta-panel > *, .tools > *, .hero-copy > *, .hero-portrait');
+      var targets = document.querySelectorAll('.section-head, .grid > *, .cta-panel > *, .tools > *, .hero-copy, .hero-portrait');
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           entry.target.classList.toggle('is-in', entry.isIntersecting);
