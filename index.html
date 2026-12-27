@@ -709,11 +709,30 @@ body::before { background: #f3efe4; }
 .slate { --in: #f3efe4; display: flex; flex-direction: column; color: var(--in); }
 .slate-arm { height: 46px; margin-bottom: -3px; border: 3px solid #0b0b10; border-radius: 6px 6px 0 0; background: repeating-linear-gradient(115deg, #0b0b10 0 44px, #f3efe4 44px 88px); transform-origin: 6px 100%; rotate: -5deg; transition: rotate .16s cubic-bezier(.5, 0, 1, .6); }
 .slate:hover .slate-arm, .slate:focus-within .slate-arm { rotate: 0deg; }
-.slate-board { flex: 1; display: flex; flex-direction: column; gap: 18px; padding: clamp(20px, 2.6cqi, 30px); background: #13131b; border: 3px solid #0b0b10; border-radius: 0 0 8px 8px; box-shadow: 6px 6px 0 #0b0b10; }
-.slate-rows { flex: 1; list-style: none; margin: 0; padding: 0; display: grid; border: 2px solid #f3efe4; }
-.slate-rows li { display: flex; align-items: center; padding: 13px 14px; font-weight: 600; font-size: clamp(16px, 1.5cqi, 19px); line-height: 1.35; }
-.slate-rows li + li { border-top: 2px solid #f3efe4; }
-@container (min-width: 560px) { .slate-rows { grid-template-columns: 1fr 1fr; } .slate-rows li:nth-child(2) { border-top: 0; } .slate-rows li:nth-child(even) { border-left: 2px solid #f3efe4; } }
+.slate-board { flex: 1; display: grid; gap: 18px; padding: clamp(20px, 2.6cqi, 30px); background: #13131b; border: 3px solid #0b0b10; border-radius: 0 0 8px 8px; box-shadow: 6px 6px 0 #0b0b10; }
+.slate-text { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.take { position: relative; display: block; min-height: 300px; aspect-ratio: 1; border: 3px solid #f3efe4; border-radius: 6px; overflow: hidden; color: #0b0b10; }
+.take img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 12%; transition: scale .35s ease; }
+.take:hover img { scale: 1.05; }
+.take:focus-visible { outline: 3px solid #ffd60a; outline-offset: 3px; }
+.play { position: absolute; top: 50%; left: 50%; width: 64px; height: 64px; translate: -50% -50%; transition: scale .2s ease; }
+.play circle { fill: #ffd60a; stroke: #0b0b10; stroke-width: 4; }
+.play path { fill: #0b0b10; }
+.take:hover .play { scale: 1.12; }
+.take-tag { position: absolute; left: 0; right: 0; bottom: 0; padding: 9px 12px 10px; background: #ffd60a; border-top: 3px solid #0b0b10; font: 700 14px/1.25 var(--font-head); }
+.take-tag b { float: left; margin-right: 10px; font: 400 40px/.9 "Bebas Neue", var(--font-head); }
+@container (min-width: 520px) { .slate-board { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; column-gap: 24px; } .take { grid-row: 1 / span 2; grid-column: 1; aspect-ratio: auto; } .slate-board h3 { grid-column: 2; grid-row: 1; } .slate-text { grid-column: 2; grid-row: 2; } }
+.also-take { display: flex; align-items: center; gap: 13px; color: #f3efe4; border: 2px solid #f3efe4; border-radius: 6px; overflow: hidden; transition: background-color .15s ease; }
+.also-take:hover { background: #2b2b38; }
+.also-take:focus-visible, .shot-video:focus-visible { outline: 3px solid #ffd60a; outline-offset: 3px; }
+.shot-video:focus-visible { outline-offset: -5px; }
+.also-take img { flex: none; width: 84px; height: 84px; object-fit: cover; object-position: center 30%; }
+.also-take b { display: block; font: 700 15px/1.3 var(--font-head); color: #ffd60a; }
+.also-take small { display: block; margin-top: 3px; padding-right: 10px; font-size: 13.5px; line-height: 1.35; }
+.btn-sun { background: #ffd60a; color: #0b0b10; }
+.skills .svc-links { align-items: center; }
+.slate-rows { flex: 1; list-style: none; margin: 0; padding: 0; display: grid; border-bottom: 2px solid #4a4a58; }
+.slate-rows li { display: flex; align-items: center; padding: 10px 0; border-top: 2px solid #4a4a58; font-weight: 600; line-height: 1.35; }
 .slate .svc-more { color: #ffd60a; border-color: #ffd60a; }
 
 /* AI Automation: a small run you can start */
@@ -725,15 +744,35 @@ body::before { background: #f3efe4; }
 .run-btn { padding: 9px 14px; border: 0; border-radius: 4px; background: #0b0b10; color: #ffffff; font: 700 14px/1.2 var(--font-head); }
 .run-btn:hover { background: #2f2f3a; }
 .run-btn:disabled { opacity: .65; cursor: default; }
-.run-steps { list-style: none; margin: 0; padding: 18px 14px 6px; display: grid; gap: 18px; }
-.run-steps li { position: relative; display: grid; gap: 1px; padding: 9px 11px; background: #ffffff; border: 2px solid #0b0b10; border-radius: 6px; font-family: var(--font-head); transition: background-color .2s ease; }
+.run-main { display: grid; grid-template-columns: minmax(104px, 4fr) 9fr; gap: 14px; padding: 14px 14px 0; }
+.run-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.run-steps li { position: relative; display: grid; }
+.run-steps li + li::before { content: ""; position: absolute; left: 22px; bottom: 100%; width: 3px; height: 10px; background: #0b0b10; }
+.run-steps button { display: grid; align-content: center; gap: 1px; padding: 7px 11px; background: #ffffff; color: #13131b; border: 2px solid #0b0b10; border-radius: 6px; text-align: left; font-family: var(--font-head); cursor: pointer; transition: background-color .2s ease; }
+.run-steps button:hover { background: #fff3b0; }
+.run-steps button:focus-visible { outline: 3px solid #5b5bf7; outline-offset: 2px; }
 .run-steps b { font-size: 15px; }
 .run-steps small { font-size: 12.5px; color: #4b4b57; }
-.run-steps li + li::before { content: ""; position: absolute; left: 24px; bottom: 100%; width: 3px; height: 20px; background: #0b0b10; }
-.run-steps li.is-now { background: #ffd60a; }
-.run-steps li.is-done { background: #8fe9b8; }
-.run-note { padding: 6px 14px 13px; font-size: 14px; color: #4b4b57; }
-@container (min-width: 560px) { .run-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } .run-steps li + li::before { left: auto; right: 100%; bottom: auto; top: calc(50% - 1px); width: 18px; height: 3px; } }
+.run-steps .is-done { background: #8fe9b8; }
+.run-steps .is-on { background: #ffd60a; }
+.screen { position: relative; min-height: 236px; background: #13131b; border: 3px solid #0b0b10; border-radius: 6px; overflow: hidden; }
+.shot { position: absolute; inset: 0; visibility: hidden; opacity: 0; transition: opacity .25s ease, visibility 0s .25s; }
+.shot.is-on { visibility: visible; opacity: 1; transition: opacity .25s ease; }
+.shot-video:hover .play { scale: 1.12; }
+.shot > img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+.shot-prompt { display: grid; align-content: center; gap: 8px; padding: 18px; color: #f3efe4; }
+.shot-prompt small { font-size: 13px; color: #ffd60a; font-weight: 700; }
+.shot-prompt p { margin: 0; font-size: 15.5px; line-height: 1.5; }
+.shot-video > i { position: absolute; left: 0; bottom: 0; width: 100%; height: 7px; background: #ff5a66; transform-origin: 0 0; }
+.shot-files { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 3cqi, 30px); color: #f3efe4; font: 700 15px/1.3 var(--font-head); }
+.shot-files span { display: grid; justify-items: center; gap: 8px; }
+.shot-files svg { width: clamp(58px, 7cqi, 84px); fill: #ffd60a; stroke: #f3efe4; stroke-width: 3; stroke-linejoin: round; }
+.is-running .shot-video.is-on > img { animation: push 1.8s linear both; }
+.is-running .shot-video.is-on > i { animation: fill 1.8s linear both; }
+.is-running .shot-video .play { display: none; }
+@keyframes push { to { scale: 1.12; } }
+@keyframes fill { from { scale: 0 1; } }
+.run-box .run-note { margin: 0; padding: 11px 14px 13px; font-size: 14.5px; font-weight: 600; color: #13131b; }
 .run-list { margin: 0; padding-left: 1.2em; display: grid; gap: 4px 24px; }
 .run-list li::marker { color: #ff5a66; }
 @container (min-width: 560px) { .run-list { grid-template-columns: 1fr 1fr; } }
@@ -827,7 +866,7 @@ body::before { background: #f3efe4; }
 .foot-links a { padding: 6px 0; color: #c7c4d8; font: 600 15.5px/1.3 var(--font-head); }
 .foot-links a:hover { color: #ffd60a; }
 .foot-bottom { width: 100%; margin-top: 8px; }
-@media (prefers-reduced-motion: reduce) { .slate-arm, .badge, .pl-tick, .taped, .keys li, .frame-art svg, .run-steps li { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .slate-arm, .badge, .pl-tick, .taped, .keys li, .frame-art svg, .take img, .play, .shot, .run-steps button { transition: none !important; } .is-running .shot-video.is-on > img, .is-running .shot-video.is-on > i { animation: none; } }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-arrow_forward" viewBox="0 -960 960 960"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></symbol><symbol id="i-close" viewBox="0 -960 960 960"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></symbol></defs></svg>
@@ -1006,9 +1045,13 @@ body::before { background: #f3efe4; }
         <div class="slate-arm" aria-hidden="true"></div>
         <div class="slate-board">
           <h3>AI Content Creator</h3>
-          <p>Drama episodes and short vertical videos, from script to final edit. Episode 1 of my series has 77K views with no paid ads.</p>
-          <ul class="slate-rows"><li>Scripts, AI images and AI video</li><li>AI drama series</li><li>Cartoon drama made with code</li><li>Video editing in CapCut</li></ul>
-          <div class="svc-links"><a class="svc-more" href="https://www.facebook.com/reel/2513564575816604/" target="_blank" rel="noopener noreferrer">Watch Episode 1 <span class="icon" aria-hidden="true"><svg aria-hidden="true"><use href="#i-arrow_forward"/></svg></span></a><a class="svc-more" href="https://www.facebook.com/share/1D5bPCJakF/" target="_blank" rel="noopener noreferrer">Visit Draevora <span class="icon" aria-hidden="true"><svg aria-hidden="true"><use href="#i-arrow_forward"/></svg></span></a></div>
+          <a class="take" href="https://www.facebook.com/reel/2513564575816604/" target="_blank" rel="noopener noreferrer" aria-label="Watch Episode 1, 77K organic views (opens in a new tab)"><img src="samples/ai-drama-episode-1.jpg" width="480" height="852" alt="" loading="lazy"><svg class="play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M26 20l19 12-19 12z"/></svg><span class="take-tag"><b>77K</b> organic views<br>on Episode 1</span></a>
+          <div class="slate-text">
+            <p>I make drama episodes and short vertical videos, from script to final edit.</p>
+            <ul class="slate-rows"><li>Scripts, AI images and AI video</li><li>AI drama series</li><li>Cartoon drama made with code</li><li>Video editing in CapCut</li></ul>
+            <a class="also-take" href="https://drive.google.com/file/d/1APgE5sXz0X5ofHLp_4qZm2MrSR_l9BB5/view" target="_blank" rel="noopener noreferrer"><img src="samples/cartoon-ang-huling-litrato.jpg" width="600" height="1066" alt="" loading="lazy"><span><b>Watch the cartoon</b><small>Ang Huling Litrato, drawn by code</small></span></a>
+            <div class="svc-links"><a class="btn btn-sun" href="https://www.facebook.com/reel/2513564575816604/" target="_blank" rel="noopener noreferrer">Watch Episode 1</a><a class="svc-more" href="https://www.facebook.com/share/1D5bPCJakF/" target="_blank" rel="noopener noreferrer">Visit Draevora <span class="icon" aria-hidden="true"><svg aria-hidden="true"><use href="#i-arrow_forward"/></svg></span></a></div>
+          </div>
         </div>
       </article>
       <article class="runner">
@@ -1016,11 +1059,19 @@ body::before { background: #f3efe4; }
         <p>Simple tools that take over repetitive work. I build them by vibe coding: I direct AI, it writes the code, and I test it.</p>
         <div class="run-box">
           <div class="run-top"><span>My drama automation</span><button class="run-btn" type="button" id="run-demo">Run demo</button></div>
-          <ol class="run-steps"><li><b>Prompts</b><small>I write them</small></li><li><b>Images</b><small>Made by AI</small></li><li><b>Video</b><small>Made by AI</small></li><li><b>Files</b><small>Saved for me</small></li></ol>
-          <p class="run-note" id="run-note" role="status">Press Run demo to see the order of the steps.</p>
+          <div class="run-main">
+            <ol class="run-steps"><li><button type="button" data-show="0" aria-pressed="false"><b>Prompt</b><small>I write it</small></button></li><li><button type="button" data-show="1" aria-pressed="false"><b>Image</b><small>AI makes it</small></button></li><li><button type="button" data-show="2" aria-pressed="true" class="is-on"><b>Video</b><small>AI makes it</small></button></li><li><button type="button" data-show="3" aria-pressed="false"><b>Files</b><small>Auto-saved</small></button></li></ol>
+            <div class="screen" id="run-screen">
+              <div class="shot shot-prompt"><small>Example prompt</small><p>A young CEO in a navy suit holds a confidential letter. A worried woman stands beside him. Night, vertical frame.</p></div>
+              <div class="shot shot-image"><img src="samples/ai-drama-episode-26.jpg" width="600" height="1066" alt="Scene from Episode 26: a CEO holds a confidential letter beside a worried woman" loading="lazy"></div>
+              <a class="shot shot-video is-on" href="https://drive.google.com/file/d/19yEynOeiDkLbHA9ocFU-lMr-k9t8cfir/view" target="_blank" rel="noopener noreferrer" aria-label="Watch Episode 26 (opens in a new tab)"><img src="samples/ai-drama-episode-26.jpg" width="600" height="1066" alt="" loading="lazy"><svg class="play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M26 20l19 12-19 12z"/></svg><i aria-hidden="true"></i></a>
+              <div class="shot shot-files"><span><svg viewBox="0 0 64 50" aria-hidden="true"><path d="M3 8h20l6 7h32v32H3z"/></svg>Images</span><span><svg viewBox="0 0 64 50" aria-hidden="true"><path d="M3 8h20l6 7h32v32H3z"/></svg>Videos</span></div>
+            </div>
+          </div>
+          <p class="run-note" id="run-note" role="status">Episode 26 of my drama was made this way.</p>
         </div>
         <ul class="run-list"><li>Workflow automation</li><li>Prompt design</li><li>Chrome extensions</li><li>AI-assisted research</li></ul>
-        <div class="svc-links"><a class="svc-more" href="#automation-sample">See my automation <span class="icon" aria-hidden="true"><svg aria-hidden="true"><use href="#i-arrow_forward"/></svg></span></a></div>
+        <div class="svc-links"><a class="btn" href="#automation-sample">See my automation</a></div>
       </article>
     </div>
     <p class="also"><strong>I can also help with:</strong> websites and simple apps, website design, and virtual assistance.</p>
