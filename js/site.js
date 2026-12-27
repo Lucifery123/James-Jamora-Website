@@ -163,7 +163,7 @@
 
   // Mark the menu link of the section now on screen
   var spyLinks = document.querySelectorAll('.nav-links a, .mobile-menu a:not(.btn)');
-  var spyIds = ['about', 'services', 'projects', 'contact'];
+  var spyIds = ['projects', 'services', 'about', 'contact'];
   var spyTick = false;
   function spy() {
     spyTick = false;
@@ -297,22 +297,7 @@
       { transform: 'none' }
     ], { duration: 380, easing: 'cubic-bezier(.3, 1.25, .5, 1)', pseudoElement: '::before' });
   }
-  document.querySelectorAll('.svc-filters, .pw-filters').forEach(function (g) { g.classList.add('glides'); });
-
-  // Services filter: show only the chosen service card
-  (function () {
-    var filters = document.querySelectorAll('.svc-filter');
-    var cards = document.querySelectorAll('.svc-card');
-    filters.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var key = btn.getAttribute('data-filter');
-        var old = document.querySelector('.svc-filter.is-active');
-        filters.forEach(function (f) { var on = f === btn; f.classList.toggle('is-active', on); f.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-        glide(old, btn);
-        cards.forEach(function (c) { c.hidden = !(key === 'all' || c.getAttribute('data-cat') === key); });
-      });
-    });
-  })();
+  document.querySelectorAll('.pw-filters').forEach(function (g) { g.classList.add('glides'); });
 
   // Selected work filter
   (function () {
