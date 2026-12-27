@@ -78,14 +78,17 @@
     var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     if (reduce) return;
 
-    // Rows, cards, headings and the hero animate in when they enter the view, and out again when they leave
+    // Rows, cards, headings and the hero animate in when they enter the view, and out again when they leave (titles stay)
     if ('IntersectionObserver' in window) {
       document.documentElement.classList.add('js-reveal');
       var dirs = ['r-up', 'r-left', 'r-right', 'r-zoom'];
       var targets = document.querySelectorAll('.section-head, .grid > *, .cta-panel > *, .tools > *, .hero-copy, .hero-portrait');
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
-          entry.target.classList.toggle('is-in', entry.isIntersecting);
+          // Section titles stay once shown, so a full-page screenshot or print keeps them
+          var stays = entry.target.classList.contains('r-text');
+          if (entry.isIntersecting || !stays) entry.target.classList.toggle('is-in', entry.isIntersecting);
+          if (entry.isIntersecting && stays) io.unobserve(entry.target);
         });
       }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
       targets.forEach(function (el, i) {
