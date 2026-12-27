@@ -459,49 +459,7 @@ a.c-choice:hover, .c-choice:has(a:hover) { background: #ffd60a; }
 .foot-top:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #5b5bf7; }
 
 /* Selected work: filter chips and light cards, matching the services style */
-.pw-filters { display: flex; flex-wrap: wrap; gap: 14px 16px; justify-content: center; margin: 0 0 clamp(28px, 4vw, 40px); }
-.pw-filter { font: 700 clamp(12px, calc(12.1px + 0.14vw), 15px)/1.2 var(--font-head); letter-spacing: .04em; text-transform: uppercase; padding: 10px 16px; background: #ffffff; color: #13131b; border: 3px solid #0b0b10; border-radius: 4px; box-shadow: 4px 4px 0 #0b0b10; cursor: pointer; transition: transform .12s ease, box-shadow .12s ease, background .15s ease, color .15s ease; }
-.pw-filter:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #0b0b10; }
-.pw-filter:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #0b0b10; }
-.pw-filter.is-active { background: #13131b; color: #ffffff; }
-.pw-filter:focus-visible { outline: 3px solid #5b5bf7; outline-offset: 3px; }
-.pw-grid { display: grid; gap: 26px; }
-@container (min-width: 900px) { .pw-grid { grid-template-columns: 1fr 1fr; } }
-.pw-card { background: #ffffff; color: #13131b; border: 3px solid #0b0b10; border-radius: 8px; box-shadow: 6px 6px 0 #0b0b10; padding: clamp(18px, 3vw, 24px); display: grid; gap: 16px; align-content: start; }
-.pw-card[hidden] { display: none; }
-.pw-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-.pw-tag { display: inline-block; padding: 5px 10px; border: 2px solid #0b0b10; border-radius: 4px; background: #ffd60a; color: #0b0b10; font: 700 clamp(10.5px, calc(10.6px + 0.12vw), 13px)/1.2 var(--font-head); letter-spacing: .06em; text-transform: uppercase; }
-.pw-count { font: 600 clamp(11.5px, calc(11.6px + 0.12vw), 14px)/1 var(--font-head); color: #4b4b57; letter-spacing: .05em; text-transform: uppercase; }
-.pw-thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.pw-thumbs .thumb { border: 3px solid #0b0b10; border-radius: 4px; box-shadow: 3px 3px 0 #0b0b10; overflow: hidden; padding: 0; background: #fbfaf5; transition: transform .12s ease, box-shadow .12s ease; }
-.pw-thumbs .thumb:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 #0b0b10; }
-.pw-thumbs .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-/* AI automation sample: portrait poster beside the text, across both columns on wide screens */
-.pw-video { display: grid; gap: 20px; justify-items: start; }
-.pw-poster { display: block; width: 100%; max-width: 260px; justify-self: center; border: 3px solid #0b0b10; border-radius: 4px; box-shadow: 3px 3px 0 #0b0b10; overflow: hidden; transition: transform .12s ease, box-shadow .12s ease; }
-.pw-poster:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 #0b0b10; }
-.pw-poster:focus-visible { outline: 3px solid #5b5bf7; outline-offset: 3px; }
-.pw-poster img { width: 100%; height: auto; display: block; }
-.pw-video-text { display: grid; gap: 14px; justify-items: start; align-content: center; }
-.pw-video-text h3, .pw-video-text p { margin: 0; }
-.pw-video-text p { color: #4b4b57; }
 /* Tool sample: popup screenshot that opens full size, with numbered steps beside it */
-.pw-tool { display: block; width: 100%; max-width: 260px; justify-self: center; padding: 0; border: 3px solid #0b0b10; border-radius: 4px; box-shadow: 3px 3px 0 #0b0b10; overflow: hidden; background: #000000; cursor: pointer; transition: transform .12s ease, box-shadow .12s ease; }
-.pw-tool:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 #0b0b10; }
-.pw-tool:focus-visible { outline: 3px solid #5b5bf7; outline-offset: 3px; }
-.pw-tool img { width: 100%; height: auto; display: block; }
-.pw-series { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
-.pw-eps { display: grid; gap: clamp(10px, 2vw, 18px); grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@container (min-width: 900px) { .pw-series { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px; } .pw-series .pw-eps { order: -1; } }
-.pw-ep { display: block; border: 3px solid #0b0b10; border-radius: 4px; box-shadow: 3px 3px 0 #0b0b10; overflow: hidden; background: #fbfaf5; color: #13131b; text-decoration: none; transition: transform .12s ease, box-shadow .12s ease; }
-.pw-ep:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 #0b0b10; }
-.pw-ep:focus-visible { outline: 3px solid #5b5bf7; outline-offset: 3px; }
-.pw-ep img { width: 100%; height: auto; display: block; }
-.pw-ep span { display: grid; gap: 4px; padding: 10px clamp(7px, 1.5vw, 12px); border-top: 3px solid #0b0b10; font-family: var(--font-head); }
-.pw-ep small { color: #4b4b57; font-size: 13px; }
-.pw-steps { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; color: #4b4b57; }
-@container (min-width: 600px) { .pw-video { grid-template-columns: 240px 1fr; gap: 32px; } }
-@container (min-width: 900px) { .pw-card-wide { grid-column: 1 / -1; } }
 
 /* All boxes: white cards with thick borders and hard shadows, including inside the blue sections */
 .card { border: 3px solid #0b0b10; border-radius: 6px; box-shadow: 6px 6px 0 #0b0b10; }
@@ -603,7 +561,6 @@ html { scrollbar-width: auto; scrollbar-color: #5b5bf7 #13131b; }
 /* Headings share the hero typeface and start at the left edge of the content */
 .section-head { text-align: left; margin-left: 0; max-width: 720px; }
 .section-head h2, #about h2, .contact-main h2 { font: 400 clamp(42px, 5.4vw, 72px)/.98 "Bebas Neue", var(--font-head); letter-spacing: .005em; text-transform: uppercase; }
-.pw-filters { justify-content: flex-start; }
 .card .h-sm { font-weight: 700; }
 
 /* Hero: cream name with a blue block shadow, photo edges fade into the stage */
@@ -717,9 +674,6 @@ body::before { background: #f3efe4; }
 @media (prefers-reduced-motion: reduce) { .site-header .logo img { transition: none; } }
 
 /* Filters: the black fill slides from the old choice to the new one */
-.glides .pw-filter { position: relative; isolation: isolate; }
-.glides .is-active { z-index: 1; background: #ffffff; }
-.glides .is-active::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #13131b; transform-origin: 0 0; }
 
 /* Main buttons lean toward the cursor */
 .magnet { transition: transform .12s ease, box-shadow .12s ease, border-color .2s, translate .25s ease-out; }
@@ -746,6 +700,76 @@ body::before { background: #f3efe4; }
 .hero-stage .hero-comic { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; transition: translate .5s ease-out; }
 @container (min-width: 760px) { .hero-stage .hero-comic { width: calc(100% + 32px); left: -16px; } }
 @container (max-width: 759px) { .hero-stage .hero-comic { -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent 96%); mask-image: linear-gradient(180deg, #000 50%, transparent 96%); } }
+/* ===== Selected work: a video editor. Monitor on top, one clip per project on the timeline ===== */
+.ed-hint { margin: 0; color: #4b4b57; }
+.ed { --rail: 128px; background: #13131b; color: #13131b; border: 3px solid #0b0b10; border-radius: 10px; box-shadow: 8px 8px 0 #5b5bf7; overflow: hidden; }
+.ed-stage { display: grid; }
+.ed-panel { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.ed-view { position: relative; overflow: hidden; isolation: isolate; display: grid; place-items: center; padding: clamp(16px, 1.8cqi, 24px); background: #0b0b10; min-width: 0; }
+.ed-blur { position: absolute; inset: -40px; z-index: -1; width: calc(100% + 80px); height: calc(100% + 80px); max-width: none; object-fit: cover; filter: blur(26px) brightness(.5); }
+.ed-info { display: grid; gap: 9px; align-content: center; justify-items: start; padding: clamp(18px, 2cqi, 26px) clamp(20px, 2.6cqi, 32px); background: #ffffff; }
+.ed-info p, .ed-info ol { margin: 0; color: #4b4b57; font-size: clamp(14.5px, 1.1cqi, 15.5px); line-height: 1.45; }
+.ed-info strong { color: #13131b; }
+.ed-info .btn { margin-top: 4px; }
+.ed-title { margin: 0; font: 400 clamp(32px, 3.5cqi, 44px)/1 "Bebas Neue", var(--font-head); letter-spacing: .01em; color: #13131b; }
+.ed-info .pw-steps { display: grid; gap: 2px; padding-left: 1.3em; }
+.ed-shot { display: block; padding: 0; border: 0; background: none; border-radius: 6px; overflow: hidden; cursor: pointer; box-shadow: 0 0 0 3px #0b0b10; transition: scale .18s ease; }
+.ed-shot img { display: block; width: auto; height: clamp(300px, 26cqi, 350px); }
+.ed-shot:hover { scale: 1.02; }
+.ed-eps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.4cqi, 16px); width: 100%; max-width: 490px; }
+.ed-ep { display: grid; border-radius: 6px; overflow: hidden; background: #ffffff; box-shadow: 0 0 0 3px #0b0b10; transition: translate .18s ease; }
+.ed-ep:hover { translate: 0 -5px; }
+.ed-ep img { width: 100%; height: auto; }
+.ed-ep span { display: grid; gap: 2px; padding: 8px 10px 10px; font-family: var(--font-head); font-size: clamp(13px, 1.2cqi, 15px); line-height: 1.3; }
+.ed-ep small { color: #4b4b57; font-size: 12.5px; }
+.ed-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 1.4cqi, 16px); width: 100%; max-width: 460px; }
+.ed-grid .thumb { border: 0; border-radius: 6px; box-shadow: 0 0 0 3px #34343e; cursor: pointer; }
+.ed :is(.ed-shot, .ed-ep, .thumb, .ed-clip, .ed-step):focus-visible { outline: 3px solid #ffd60a; outline-offset: 3px; }
+
+/* Timeline: hidden until the script runs, so the projects still read as a plain list without it */
+.ed-time { display: none; }
+.ed.is-live .ed-time { position: relative; display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); grid-template-rows: 34px repeat(3, 44px); row-gap: 5px; padding: 0 14px 12px; border-top: 3px solid #0b0b10; background: #1f1f28; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.ed-tools { display: flex; gap: 6px; align-items: center; }
+.ed-step { padding: 5px 9px; border: 0; border-radius: 4px; background: #34343e; color: #ffffff; font: 600 13px/1.2 var(--font-head); }
+.ed-step:hover { background: #5b5bf7; }
+.ed-ruler { cursor: ew-resize; background: repeating-linear-gradient(90deg, #908fa1 0 1px, transparent 1px calc(100% / 12)) 0 100% / 100% 14px no-repeat, repeating-linear-gradient(90deg, #56555f 0 1px, transparent 1px calc(100% / 60)) 0 100% / 100% 7px no-repeat; }
+.ed-track { grid-column: 1; grid-row: var(--row); align-self: center; color: #c7c4d8; font: 600 13px/1.25 var(--font-head); }
+.ed-clips { grid-column: 2; grid-row: 2 / 5; display: grid; grid-template-columns: 1.1fr 1.2fr 1.15fr 1.15fr 1fr 1fr; grid-template-rows: repeat(3, 44px); row-gap: 5px; background: repeating-linear-gradient(180deg, #292933 0 44px, transparent 44px 49px); }
+.ed-clip { grid-column: var(--col); display: grid; grid-template-columns: 38px minmax(0, 1fr); align-items: center; gap: 9px; min-width: 0; margin: 0 1px; padding: 0 8px 0 0; border: 0; border-radius: 6px; overflow: hidden; text-align: left; background: var(--clip); color: #0b0b10; opacity: .82; transition: opacity .15s ease, box-shadow .15s ease; }
+.ed-clip[data-track="1"] { --clip: #7dd3fc; grid-row: 1; }
+.ed-clip[data-track="2"] { --clip: #ff7a84; grid-row: 2; }
+.ed-clip[data-track="3"] { --clip: #1fcf7a; grid-row: 3; }
+.ed-clip img { width: 38px; height: 44px; object-fit: cover; object-position: top; pointer-events: none; }
+.ed-clip span { display: grid; gap: 2px; min-width: 0; font-family: var(--font-head); }
+.ed-clip b { font-size: 13.5px; line-height: 1.2; font-weight: 700; }
+.ed-clip b, .ed-clip small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ed-clip small { font-size: 12px; line-height: 1.2; }
+.ed-clip:hover { opacity: 1; }
+.ed-clip[aria-pressed="true"] { opacity: 1; box-shadow: inset 0 0 0 3px #ffffff; }
+.ed-head { position: absolute; z-index: 2; top: 12px; bottom: 8px; left: 0; width: 25px; margin-left: -12px; translate: var(--x, 200px) 0; cursor: ew-resize; touch-action: none; transition: translate .32s cubic-bezier(.3, 1.2, .5, 1); }
+.ed-head::before { content: ""; position: absolute; top: 0; left: 3px; width: 19px; height: 22px; background: #ffd60a; clip-path: polygon(0 0, 100% 0, 100% 60%, 50% 100%, 0 60%); }
+.ed-head::after { content: ""; position: absolute; top: 18px; bottom: 0; left: 11px; width: 3px; background: #ffd60a; }
+.ed.is-drag .ed-head { transition: none; }
+@container (min-width: 1040px) {
+  .ed-panel { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
+  .ed.is-live .ed-panel { grid-area: 1 / 1; visibility: hidden; opacity: 0; }
+  .ed.is-live .ed-panel.is-on { visibility: visible; opacity: 1; transition: opacity .2s ease; }
+}
+@container (max-width: 1039px) {
+  /* Phones: the clips sit on top as one strip you can swipe; the chosen project opens below */
+  .ed.is-live { display: flex; flex-direction: column; }
+  .ed.is-live .ed-time { order: -1; display: block; padding: 10px 0 12px; border-top: 0; border-bottom: 3px solid #0b0b10; touch-action: auto; }
+  .ed-tools, .ed-ruler, .ed-track, .ed-head { display: none; }
+  .ed-clips { display: flex; gap: 8px; padding: 4px 12px; overflow-x: auto; background: none; scroll-snap-type: x proximity; scroll-padding-inline: 12px; scrollbar-width: none; }
+  .ed-clips::-webkit-scrollbar { display: none; }
+  .ed-clip { flex: 0 0 186px; height: 64px; scroll-snap-align: start; }
+  .ed-clip img { height: 64px; }
+  .ed.is-live .ed-panel { display: none; }
+  .ed.is-live .ed-panel.is-on { display: grid; }
+  .ed-shot img { height: min(104cqi, 430px); }
+}
+@container (max-width: 1039px) { .ed-hint { font-size: 0; } .ed-hint::after { content: "Swipe the clips and pick one."; font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .ed-head, .ed-panel, .ed-shot, .ed-ep { transition: none !important; } }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-movie" viewBox="0 -960 960 960"><path d="m160-800 80 160h120l-80-160h80l80 160h120l-80-160h80l80 160h120l-80-160h120q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800Z"/></symbol><symbol id="i-arrow_forward" viewBox="0 -960 960 960"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></symbol><symbol id="i-smart_toy" viewBox="0 -960 960 960"><path d="M160-360q-50 0-85-35t-35-85q0-50 35-85t85-35v-80q0-33 23.5-56.5T240-760h120q0-50 35-85t85-35q50 0 85 35t35 85h120q33 0 56.5 23.5T800-680v80q50 0 85 35t35 85q0 50-35 85t-85 35v160q0 33-23.5 56.5T720-120H240q-33 0-56.5-23.5T160-200v-160Zm242.5-97.5Q420-475 420-500t-17.5-42.5Q385-560 360-560t-42.5 17.5Q300-525 300-500t17.5 42.5Q335-440 360-440t42.5-17.5Zm240 0Q660-475 660-500t-17.5-42.5Q625-560 600-560t-42.5 17.5Q540-525 540-500t17.5 42.5Q575-440 600-440t42.5-17.5ZM320-280h320v-80H320v80Z"/></symbol><symbol id="i-folder_open" viewBox="0 -960 960 960"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h240l80 80h320q33 0 56.5 23.5T880-640H160v400l96-320h684L837-217q-8 26-29.5 41.5T760-160H160Z"/></symbol><symbol id="i-support_agent" viewBox="0 -960 960 960"><path d="M440-120v-80h320v-284q0-117-81.5-198.5T480-764q-117 0-198.5 81.5T200-484v244h-40q-33 0-56.5-23.5T80-320v-80q0-21 10.5-39.5T120-469l3-53q8-68 39.5-126t79-101q47.5-43 109-67T480-840q68 0 129 24t109 66.5Q766-707 797-649t40 126l3 52q19 9 29.5 27t10.5 38v92q0 20-10.5 38T840-249v49q0 33-23.5 56.5T760-120H440ZM331.5-411.5Q320-423 320-440t11.5-28.5Q343-480 360-480t28.5 11.5Q400-457 400-440t-11.5 28.5Q377-400 360-400t-28.5-11.5Zm240 0Q560-423 560-440t11.5-28.5Q583-480 600-480t28.5 11.5Q640-457 640-440t-11.5 28.5Q617-400 600-400t-28.5-11.5ZM241-462q-7-106 64-182t177-76q89 0 156.5 56.5T720-519q-91-1-167.5-49T435-698q-16 80-67.5 142.5T241-462Z"/></symbol><symbol id="i-checklist" viewBox="0 -960 960 960"><path d="M222-200 80-342l56-56 85 85 170-170 56 57-225 226Zm0-320L80-662l56-56 85 85 170-170 56 57-225 226Zm298 240v-80h360v80H520Zm0-320v-80h360v80H520Z"/></symbol><symbol id="i-calendar_month" viewBox="0 -960 960 960"><path d="M480-400q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240ZM200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Z"/></symbol><symbol id="i-close" viewBox="0 -960 960 960"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></symbol></defs></svg>
@@ -814,99 +838,104 @@ body::before { background: #f3efe4; }
 
 <section class="section sec-cream" id="projects">
   <div class="wrap">
-    <div class="section-head" style="margin-bottom:24px"><span class="label c-primary">Sample work</span><h2 class="h-md">Selected work</h2></div>
-    <div class="pw-filters" role="group" aria-label="Filter sample work">
-      <button class="pw-filter is-active" type="button" data-pw="all" aria-pressed="true">All</button>
-      <button class="pw-filter" type="button" data-pw="ai" aria-pressed="false">AI automation</button>
-      <button class="pw-filter" type="button" data-pw="video" aria-pressed="false">AI video</button>
-      <button class="pw-filter" type="button" data-pw="web" aria-pressed="false">Website design</button>
-      <button class="pw-filter" type="button" data-pw="eva" aria-pressed="false">EVA</button>
-    </div>
-    <div class="pw-grid">
-      <article class="pw-card pw-card-wide" data-pw-cat="video">
-        <div class="pw-head"><span class="pw-tag">AI video</span><span class="pw-count">3 samples</span></div>
-        <div class="pw-series">
-        <div class="pw-video-text">
-          <h3 class="h-md">Draevora: AI drama series</h3>
-          <p>My Filipino AI drama series, posted on my own Facebook page. Episode 1 reached 77K organic views, with no boost or paid ads. The page has 5.2K followers.</p>
-          <a class="btn" href="https://www.facebook.com/share/1D5bPCJakF/" target="_blank" rel="noopener noreferrer">Visit Draevora</a>
-        </div>
-        <div class="pw-eps">
-          <a class="pw-ep" href="https://www.facebook.com/reel/2513564575816604/" target="_blank" rel="noopener noreferrer"><img src="samples/ai-drama-episode-1.jpg" width="480" height="852" alt="Episode 1 scene: the CEO walks out of the elevator into the company lobby" loading="lazy"><span><b>Episode 1</b><small>77K organic views</small></span></a>
-          <a class="pw-ep" href="https://www.facebook.com/reel/1819534716044185/" target="_blank" rel="noopener noreferrer"><img src="samples/ai-drama-episode-23.jpg" width="480" height="852" alt="Episode 23 scene: the CEO looks closely at an old group photo" loading="lazy"><span><b>Episode 23</b><small>2K organic views</small></span></a>
-          <a class="pw-ep" href="https://drive.google.com/file/d/1AmZnEIMlQ0GgjG_pxS-Be7ndWYjhguV_/view" target="_blank" rel="noopener noreferrer"><img src="samples/ai-drama-episode-28.jpg" width="480" height="852" alt="Episode 28 scene: the two leads say goodbye outside the building at sunset" loading="lazy"><span><b>Episode 28</b><small>Watch on Google Drive</small></span></a>
-        </div>
-        </div>
-      </article>
-      <article class="pw-card pw-card-wide" data-pw-cat="video ai">
-        <div class="pw-head"><span class="pw-tag">Cartoon drama</span><span class="pw-count">3 min 4 sec</span></div>
-        <div class="pw-video">
-          <a class="pw-poster" href="https://drive.google.com/file/d/1APgE5sXz0X5ofHLp_4qZm2MrSR_l9BB5/view" target="_blank" rel="noopener noreferrer" aria-label="Watch the cartoon drama Ang Huling Litrato (opens in a new tab)"><img src="samples/cartoon-ang-huling-litrato.jpg" width="600" height="1066" alt="Scene from the cartoon drama Ang Huling Litrato: a mother at home at night, talking to her son on the phone" loading="lazy"></a>
-          <div class="pw-video-text">
-            <h3 class="h-md">Ang Huling Litrato</h3>
+    <div class="section-head" style="margin-bottom:24px"><h2 class="h-md">Selected work</h2><p class="ed-hint">Pick a clip, or drag the yellow line.</p></div>
+    <div class="ed" id="work-editor">
+      <div class="ed-stage">
+        <article class="ed-panel is-on" id="work-drama" aria-labelledby="clip-drama">
+          <div class="ed-view"><img class="ed-blur" src="samples/ai-drama-episode-28.jpg" alt="" aria-hidden="true" loading="lazy"><div class="ed-eps">
+          <a class="ed-ep" href="https://www.facebook.com/reel/2513564575816604/" target="_blank" rel="noopener noreferrer"><img src="samples/ai-drama-episode-1.jpg" width="480" height="852" alt="Episode 1 scene: the CEO walks out of the elevator into the company lobby" loading="lazy"><span><b>Episode 1</b><small>77K organic views</small></span></a>
+          <a class="ed-ep" href="https://www.facebook.com/reel/1819534716044185/" target="_blank" rel="noopener noreferrer"><img src="samples/ai-drama-episode-23.jpg" width="480" height="852" alt="Episode 23 scene: the CEO looks closely at an old group photo" loading="lazy"><span><b>Episode 23</b><small>2K organic views</small></span></a>
+          <a class="ed-ep" href="https://drive.google.com/file/d/1AmZnEIMlQ0GgjG_pxS-Be7ndWYjhguV_/view" target="_blank" rel="noopener noreferrer"><img src="samples/ai-drama-episode-28.jpg" width="480" height="852" alt="Episode 28 scene: the two leads say goodbye outside the building at sunset" loading="lazy"><span><b>Episode 28</b><small>Watch on Google Drive</small></span></a>
+        </div></div>
+          <div class="ed-info">
+            <h3 class="ed-title">Draevora: AI drama series</h3>
+            <p>My Filipino AI drama series, posted on my own Facebook page. Episode 1 reached 77K organic views, with no boost or paid ads. The page has 5.2K followers.</p>
+            <a class="btn" href="https://www.facebook.com/share/1D5bPCJakF/" target="_blank" rel="noopener noreferrer">Visit Draevora</a>
+          </div>
+        </article>
+        <article class="ed-panel" id="work-cartoon" aria-labelledby="clip-cartoon">
+          <div class="ed-view"><img class="ed-blur" src="samples/cartoon-ang-huling-litrato.jpg" alt="" aria-hidden="true" loading="lazy"><a class="ed-shot" href="https://drive.google.com/file/d/1APgE5sXz0X5ofHLp_4qZm2MrSR_l9BB5/view" target="_blank" rel="noopener noreferrer" aria-label="Watch the cartoon drama Ang Huling Litrato (opens in a new tab)"><img src="samples/cartoon-ang-huling-litrato.jpg" width="600" height="1066" alt="Scene from the cartoon drama Ang Huling Litrato: a mother at home at night, talking to her son on the phone" loading="lazy"></a></div>
+          <div class="ed-info">
+            <h3 class="ed-title">Ang Huling Litrato</h3>
             <p>A Filipino cartoon drama about a son who is always too busy to go home. The title means "The Last Photo".</p>
             <p>The whole cartoon is drawn by code, with no AI video generator. From my script and one voice recording, the automation makes:</p>
             <ol class="pw-steps">
-              <li>Characters that talk in time with the voice, blink, and cry.</li>
-              <li>36 shots with backgrounds and camera moves.</li>
-              <li>Word-by-word captions and sound effects.</li>
-              <li>A finished vertical video for Reels, TikTok, or Shorts.</li>
+            <li>Characters that talk in time with the voice, blink, and cry.</li>
+            <li>36 shots with backgrounds and camera moves.</li>
+            <li>Word-by-word captions and sound effects.</li>
+            <li>A finished vertical video for Reels, TikTok, or Shorts.</li>
             </ol>
             <p><strong>Tools:</strong> JavaScript, Node.js, FFmpeg, ElevenLabs. Built with the help of Claude Code.</p>
             <a class="btn" href="https://drive.google.com/file/d/1APgE5sXz0X5ofHLp_4qZm2MrSR_l9BB5/view" target="_blank" rel="noopener noreferrer">Watch the cartoon</a>
           </div>
-        </div>
-      </article>
-      <article class="pw-card pw-card-wide" id="automation-sample" data-pw-cat="ai">
-        <div class="pw-head"><span class="pw-tag">AI automation</span><span class="pw-count">1 sample</span></div>
-        <div class="pw-video">
-          <a class="pw-poster" href="https://drive.google.com/file/d/19yEynOeiDkLbHA9ocFU-lMr-k9t8cfir/view" target="_blank" rel="noopener noreferrer" aria-label="Watch the AI drama sample, Episode 26 (opens in a new tab)"><img src="samples/ai-drama-episode-26.jpg" width="600" height="1066" alt="Poster for the AI drama Ang CEO at ang Lalaking Hindi Niya Kayang Bilhin, Episode 26" loading="lazy"></a>
-          <div class="pw-video-text">
-            <h3 class="h-md">AI video automation</h3>
+        </article>
+        <article class="ed-panel" id="automation-sample" aria-labelledby="clip-automation">
+          <div class="ed-view"><img class="ed-blur" src="samples/ai-drama-episode-26.jpg" alt="" aria-hidden="true" loading="lazy"><a class="ed-shot" href="https://drive.google.com/file/d/19yEynOeiDkLbHA9ocFU-lMr-k9t8cfir/view" target="_blank" rel="noopener noreferrer" aria-label="Watch the AI drama sample, Episode 26 (opens in a new tab)"><img src="samples/ai-drama-episode-26.jpg" width="600" height="1066" alt="Poster for the AI drama Ang CEO at ang Lalaking Hindi Niya Kayang Bilhin, Episode 26" loading="lazy"></a></div>
+          <div class="ed-info">
+            <h3 class="ed-title">AI video automation</h3>
             <p>I write the prompts. The automation generates the images, turns them into video, and downloads the files by itself.</p>
             <p>This 50-second sample is Episode 26 of a Filipino drama series made with it.</p>
             <p><strong>Tools:</strong> ChatGPT, Claude, Google Flow</p>
             <a class="btn" href="https://drive.google.com/file/d/19yEynOeiDkLbHA9ocFU-lMr-k9t8cfir/view" target="_blank" rel="noopener noreferrer">Watch the sample</a>
           </div>
-        </div>
-      </article>
-      <article class="pw-card pw-card-wide" data-pw-cat="ai">
-        <div class="pw-head"><span class="pw-tag">AI automation</span><span class="pw-count">Chrome extension</span></div>
-        <div class="pw-video">
-          <button class="pw-tool" type="button" data-sample-src="samples/ai-drama-automation.png" data-sample-alt="Ai Drama Automation popup with sample prompts" aria-label="View the Ai Drama Automation screenshot full size"><img src="samples/ai-drama-automation.png" width="840" height="1200" alt="Ai Drama Automation popup with fields for the folder name, image prompts and video prompts, and Run, Pause, Stop and Reset buttons" loading="lazy"></button>
-          <div class="pw-video-text">
-            <h3 class="h-md">Drama workflow extension</h3>
+        </article>
+        <article class="ed-panel" id="work-extension" aria-labelledby="clip-extension">
+          <div class="ed-view"><img class="ed-blur" src="samples/ai-drama-automation.png" alt="" aria-hidden="true" loading="lazy"><button class="ed-shot" type="button" data-sample-src="samples/ai-drama-automation.png" data-sample-alt="Ai Drama Automation popup with sample prompts" aria-label="View the Ai Drama Automation screenshot full size"><img src="samples/ai-drama-automation.png" width="840" height="1200" alt="Ai Drama Automation popup with fields for the folder name, image prompts and video prompts, and Run, Pause, Stop and Reset buttons" loading="lazy"></button></div>
+          <div class="ed-info">
+            <h3 class="ed-title">Drama workflow extension</h3>
             <p>A Chrome extension I made for my AI drama workflow. I enter the prompts for each scene and press Run.</p>
             <ol class="pw-steps">
-              <li>It checks that every scene has an image prompt and a video prompt.</li>
-              <li>ChatGPT makes the images.</li>
-              <li>Oniibot turns each image into a video, one scene at a time.</li>
-              <li>The images and videos are saved in their own folders for each project.</li>
+            <li>It checks that every scene has an image prompt and a video prompt.</li>
+            <li>ChatGPT makes the images.</li>
+            <li>Oniibot turns each image into a video, one scene at a time.</li>
+            <li>The images and videos are saved in their own folders for each project.</li>
             </ol>
             <p>If a run stops, it continues with the remaining scenes and does not repeat the finished ones.</p>
             <p><strong>Tools:</strong> JavaScript, Chrome extension, ChatGPT, Oniibot. Built with the help of Claude Code.</p>
             <p><strong>Status:</strong> Version 1.4.2, in testing</p>
           </div>
-        </div>
-      </article>
-      <article class="pw-card" data-pw-cat="web">
-        <div class="pw-head"><span class="pw-tag">Website design</span><span class="pw-count">4 samples</span></div>
-        <div class="pw-thumbs">
+        </article>
+        <article class="ed-panel" id="work-web" aria-labelledby="clip-web">
+          <div class="ed-view"><div class="ed-grid">
           <button class="thumb" type="button" data-sample-src="samples/construction.jpg" data-sample-alt="CL Materials homepage design" aria-label="View CL Materials homepage design full size"><img src="samples/construction.jpg" alt="CL Materials homepage design preview" loading="lazy"><span>CL Materials</span></button>
           <button class="thumb" type="button" data-sample-src="samples/medstaff.jpg" data-sample-alt="MedStaff healthcare homepage design" aria-label="View MedStaff healthcare homepage design full size"><img src="samples/medstaff.jpg" alt="MedStaff healthcare homepage design preview" loading="lazy"><span>MedStaff</span></button>
           <button class="thumb" type="button" data-sample-src="samples/fitcore.jpg" data-sample-alt="Fit Core gym homepage design" aria-label="View Fit Core gym homepage design full size"><img src="samples/fitcore.jpg" alt="Fit Core gym homepage design preview" loading="lazy"><span>Fit Core</span></button>
           <button class="thumb" type="button" data-sample-src="samples/jabank.jpg" data-sample-alt="JABank banking homepage design" aria-label="View JABank banking homepage design full size"><img src="samples/jabank.jpg" alt="JABank banking homepage design preview" loading="lazy"><span>JABank</span></button>
-        </div>
-      </article>
-      <article class="pw-card" data-pw-cat="eva">
-        <div class="pw-head"><span class="pw-tag">EVA</span><span class="pw-count">4 samples</span></div>
-        <div class="pw-thumbs">
+        </div></div>
+          <div class="ed-info">
+            <h3 class="ed-title">Website designs</h3>
+            <p>Homepage designs I made in Figma and Photoshop for practice: a materials supplier, a healthcare staffing company, a gym, and a bank.</p>
+            <p>Open a design to see the full page.</p>
+          </div>
+        </article>
+        <article class="ed-panel" id="work-eva" aria-labelledby="clip-eva">
+          <div class="ed-view"><div class="ed-grid">
           <button class="thumb" type="button" data-sample-src="eva-samples/eva-calendar-month.jpg" data-sample-alt="EVA calendar management: month view" aria-label="View EVA calendar month view full size"><img src="eva-samples/eva-calendar-month.jpg" alt="EVA calendar management month view preview" loading="lazy"><span>Month view</span></button>
           <button class="thumb" type="button" data-sample-src="eva-samples/eva-calendar-week.jpg" data-sample-alt="EVA calendar management: week view" aria-label="View EVA calendar week view full size"><img src="eva-samples/eva-calendar-week.jpg" alt="EVA calendar management week view preview" loading="lazy"><span>Week view</span></button>
           <button class="thumb" type="button" data-sample-src="eva-samples/eva-event-weekly-meeting.jpg" data-sample-alt="EVA meeting scheduling: weekly team meeting" aria-label="View EVA weekly team meeting event full size"><img src="eva-samples/eva-event-weekly-meeting.jpg" alt="EVA weekly team meeting event preview" loading="lazy"><span>Meeting</span></button>
           <button class="thumb" type="button" data-sample-src="eva-samples/eva-event-workout.jpg" data-sample-alt="EVA calendar management: personal workout event" aria-label="View EVA personal workout event full size"><img src="eva-samples/eva-event-workout.jpg" alt="EVA personal workout event preview" loading="lazy"><span>Workout</span></button>
+        </div></div>
+          <div class="ed-info">
+            <h3 class="ed-title">Calendar management</h3>
+            <p>Samples from my virtual assistant practice: a planned month, a planned week, a team meeting, and a personal event.</p>
+            <p>Open a screen to see it full size.</p>
+          </div>
+        </article>
+      </div>
+      <div class="ed-time">
+        <div class="ed-tools"><button class="ed-step" type="button" data-step="-1" aria-label="Previous project">Back</button><button class="ed-step" type="button" data-step="1" aria-label="Next project">Next</button></div>
+        <div class="ed-ruler" aria-hidden="true"></div>
+        <span class="ed-track" style="--row:2" aria-hidden="true">AI video</span><span class="ed-track" style="--row:3" aria-hidden="true">Automation</span><span class="ed-track" style="--row:4" aria-hidden="true">Design and VA</span>
+        <div class="ed-clips" aria-label="Projects">
+          <button class="ed-clip" type="button" id="clip-drama" data-track="1" style="--col:1"><img src="samples/ai-drama-episode-1.jpg" alt="" loading="lazy"><span><b>Draevora</b><small>3 episodes</small></span></button>
+          <button class="ed-clip" type="button" id="clip-cartoon" data-track="1" style="--col:2"><img src="samples/cartoon-ang-huling-litrato.jpg" alt="" loading="lazy"><span><b>Ang Huling Litrato</b><small>3 min 4 sec</small></span></button>
+          <button class="ed-clip" type="button" id="clip-automation" data-track="2" style="--col:3"><img src="samples/ai-drama-episode-26.jpg" alt="" loading="lazy"><span><b>Video automation</b><small>50-second sample</small></span></button>
+          <button class="ed-clip" type="button" id="clip-extension" data-track="2" style="--col:4"><img src="samples/ai-drama-automation.png" alt="" loading="lazy"><span><b>Drama extension</b><small>Chrome extension</small></span></button>
+          <button class="ed-clip" type="button" id="clip-web" data-track="3" style="--col:5"><img src="samples/medstaff.jpg" alt="" loading="lazy"><span><b>Websites</b><small>4 homepages</small></span></button>
+          <button class="ed-clip" type="button" id="clip-eva" data-track="3" style="--col:6"><img src="eva-samples/eva-calendar-week.jpg" alt="" loading="lazy"><span><b>Calendar</b><small>4 screens</small></span></button>
         </div>
-      </article>
+        <div class="ed-head" aria-hidden="true"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -1134,3 +1163,4 @@ body::before { background: #f3efe4; }
 </div>
 <script src="js/site.js"></script>
 <script src="js/comic.js" defer></script>
+<script src="js/work.js" defer></script>
