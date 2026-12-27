@@ -132,11 +132,17 @@
     // Hero photo drifts a little to the side with the mouse..
     var hero = document.querySelector('.hero-stage');
     var photo = hero && hero.querySelector('.hero-portrait > img');
+    // The comic print sits on top of the photo and must move with it
+    function drift(to) {
+      photo.style.translate = to;
+      var comic = hero.querySelector('.hero-comic');
+      if (comic) comic.style.translate = to;
+    }
     if (fine && photo) {
       hero.addEventListener('pointermove', function (e) {
-        photo.style.translate = ((e.clientX / window.innerWidth - 0.5) * 28).toFixed(1) + 'px 0';
+        drift(((e.clientX / window.innerWidth - 0.5) * 28).toFixed(1) + 'px 0');
       });
-      hero.addEventListener('pointerleave', function () { photo.style.translate = ''; });
+      hero.addEventListener('pointerleave', function () { drift(''); });
     }
 
     // Main buttons lean toward the cursor while it is on or near them
