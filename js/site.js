@@ -135,11 +135,8 @@
     // Hero photo drifts a little to the side with the mouse..
     var hero = document.querySelector('.hero-stage');
     var photo = hero && hero.querySelector('.hero-portrait > img');
-    // The comic print sits on top of the photo and must move with it
     function drift(to) {
       photo.style.translate = to;
-      var comic = hero.querySelector('.hero-comic');
-      if (comic) comic.style.translate = to;
     }
     if (fine && photo) {
       hero.addEventListener('pointermove', function (e) {
