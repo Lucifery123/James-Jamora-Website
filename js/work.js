@@ -1,80 +1,146 @@
-// Selected work: pick a clip, step through them, or drag the playhead, and the monitor shows that project.
+// Carousels: drag, use the arrows, pick a square, or press a card at the side.
 (function () {
-  var ed = document.getElementById('work-editor');
-  if (!ed) return;
-  var time = ed.querySelector('.ed-time');
-  var strip = ed.querySelector('.ed-clips');
-  var clips = Array.prototype.slice.call(ed.querySelectorAll('.ed-clip'));
-  var panels = Array.prototype.slice.call(ed.querySelectorAll('.ed-panel'));
-  var head = ed.querySelector('.ed-head');
-  var now = 0;
-  ed.classList.add('is-live');
+  var all = Array.prototype.map.call(document.querySelectorAll('.car'), setup);
 
-  function place(x) { head.style.setProperty('--x', x + 'px'); }
-  // Rest the line between the clip's picture and its name, so it never covers the text
-  function centre() {
-    var t = time.getBoundingClientRect(), c = clips[now].getBoundingClientRect();
-    place(c.left - t.left + 42);
-  }
-  function show(i, keepHead) {
-    now = (i + clips.length) % clips.length;
-    clips.forEach(function (c, n) { c.setAttribute('aria-pressed', n === now ? 'true' : 'false'); });
-    panels.forEach(function (p, n) { p.classList.toggle('is-on', n === now); });
-    if (!keepHead) centre();
-    // Phones: keep the chosen clip in view inside the strip, without moving the page
-    if (strip.scrollWidth > strip.clientWidth + 1) {
-      var c = clips[now];
-      strip.scrollTo({ left: c.offsetLeft - strip.offsetLeft - (strip.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' });
+  function setup(car) {
+    var track = car.querySelector('.car-track');
+    var slides = Array.prototype.slice.call(track.children);
+    var tabs = Array.prototype.slice.call(car.querySelectorAll('.car-tab'));
+    var name = car.querySelector('.car-name');
+    var count = slides.length, now = 0, drag = null, dragged = false;
+    car.classList.add('is-live');
+
+    // Shortest way around the ring: 0 is in front, -1 is left, 1 is right
+    function away(i, at) {
+      var d = (i - at) % count;
+      if (d > count / 2) d -= count;
+      if (d < -count / 2) d += count;
+      return d;
     }
-  }
-
-  clips.forEach(function (c, i) {
-    c.addEventListener('click', function () { show(i); });
-    c.addEventListener('keydown', function (e) {
-      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (!d) return;
-      e.preventDefault();
-      show(i + d);
-      clips[now].focus();
-    });
-  });
-  ed.querySelectorAll('.ed-step').forEach(function (b) {
-    b.addEventListener('click', function () { show(now + Number(b.getAttribute('data-step'))); });
-  });
-
-  // Drag the playhead, or press anywhere on the ruler
-  function scrub(e) {
-    var t = time.getBoundingClientRect(), s = strip.getBoundingClientRect();
-    var x = Math.max(s.left + 2, Math.min(s.right - 2, e.clientX));
-    place(x - t.left);
-    for (var i = 0; i < clips.length; i++) {
-      if (x <= clips[i].getBoundingClientRect().right + 1) { if (i !== now) show(i, true); break; }
+    function place(at) {
+      var w = slides[now].offsetWidth;
+      slides.forEach(function (s, i) {
+        var d = away(i, at), far = Math.abs(d), near = Math.min(far, 1), side = d < 0 ? -1 : 1;
+        var x = side * w * (0.68 * near + 0.46 * Math.max(far - 1, 0));
+        s.style.transform = far < 0.001 ? 'none' :
+          'translateX(' + x.toFixed(1) + 'px) perspective(1300px) rotateY(' + (-side * 20 * near).toFixed(2) + 'deg) scale(' + (1 - 0.13 * near - 0.1 * Math.max(far - 1, 0)).toFixed(3) + ')';
+        s.style.zIndex = 50 - Math.round(far * 10);
+        s.style.opacity = far > 2.5 ? 0 : 1;
+        s.style.visibility = far > 2.5 ? 'hidden' : 'visible';
+      });
     }
-  }
-  [head, ed.querySelector('.ed-ruler')].forEach(function (el) {
-    el.addEventListener('pointerdown', function (e) {
-      e.preventDefault();
-      el.setPointerCapture(e.pointerId);
-      ed.classList.add('is-drag');
-      scrub(e);
-    });
-    el.addEventListener('pointermove', function (e) { if (ed.classList.contains('is-drag')) scrub(e); });
-    ['pointerup', 'pointercancel'].forEach(function (n) {
-      el.addEventListener(n, function () { ed.classList.remove('is-drag'); centre(); });
-    });
-  });
+    function go(i) {
+      var next = (i + count) % count;
+      if (next !== now) close();
+      now = next;
+      slides.forEach(function (s, n) { s.classList.toggle('is-on', n === now); s.inert = n !== now; });
+      tabs.forEach(function (t, n) { t.setAttribute('aria-pressed', n === now ? 'true' : 'false'); });
+      if (name) name.textContent = tabs[now].textContent + ' (' + (now + 1) + ' of ' + count + ')';
+      place(now);
+    }
 
-  // Links from other sections open the right clip before the page scrolls to it
+    // Long cards start short; "Read more" opens the rest of the text
+    function close() {
+      track.classList.remove('has-open');
+      track.querySelectorAll('.ed-info.is-open').forEach(function (n) {
+        n.classList.remove('is-open');
+        var b = n.querySelector('.ed-more');
+        b.textContent = 'Read more';
+        b.setAttribute('aria-expanded', 'false');
+      });
+    }
+    slides.forEach(function (s) {
+      var info = s.querySelector('.ed-info');
+      if (!info || !info.querySelector('.x')) return;
+      var acts = document.createElement('div'), more = document.createElement('button'), main = info.querySelector('.btn');
+      acts.className = 'ed-acts';
+      more.className = 'ed-more';
+      more.type = 'button';
+      more.textContent = 'Read more';
+      more.setAttribute('aria-expanded', 'false');
+      if (main) acts.appendChild(main);
+      acts.appendChild(more);
+      info.appendChild(acts);
+      more.addEventListener('click', function () {
+        if (info.classList.contains('is-open')) return close();
+        track.style.setProperty('--h', s.offsetHeight + 'px');
+        track.classList.add('has-open');
+        info.classList.add('is-open');
+        more.textContent = 'Show less';
+        more.setAttribute('aria-expanded', 'true');
+      });
+    });
+
+    // Drag with a mouse or a finger
+    track.addEventListener('pointerdown', function (e) {
+      dragged = false;
+      if (e.button === 0) drag = { x: e.clientX, at: now, on: false };
+    });
+    track.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x;
+      if (!drag.on) {
+        if (Math.abs(dx) < 8) return;
+        drag.on = dragged = true;
+        track.setPointerCapture(e.pointerId);
+        track.classList.add('is-drag');
+      }
+      drag.at = now - Math.max(-1, Math.min(1, dx / (slides[now].offsetWidth * 0.68)));
+      place(drag.at);
+    });
+    function drop(e) {
+      if (!drag) return;
+      var d = drag;
+      drag = null;
+      if (!d.on) return;
+      track.classList.remove('is-drag');
+      var moved = e.type === 'pointerup' ? d.at - now : 0;
+      go(now + (moved > 0.18 ? 1 : moved < -0.18 ? -1 : 0));
+    }
+    track.addEventListener('pointerup', drop);
+    track.addEventListener('pointercancel', drop);
+    track.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    // A drag that ends on a link must not open it
+    track.addEventListener('click', function (e) {
+      if (dragged) { dragged = false; e.preventDefault(); e.stopPropagation(); return; }
+      // The side cards are inert, so a press on them lands on the row itself
+      if (e.target !== track) return;
+      var hit = -1;
+      slides.forEach(function (s, i) {
+        var r = s.getBoundingClientRect();
+        if (i === now || s.style.visibility === 'hidden' || e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
+        if (hit < 0 || Math.abs(away(i, now)) < Math.abs(away(hit, now))) hit = i;
+      });
+      if (hit > -1) go(hit);
+    }, true);
+
+    car.querySelectorAll('.car-arrow').forEach(function (b) {
+      b.addEventListener('click', function () { go(now + Number(b.getAttribute('data-step'))); });
+    });
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { go(i); });
+      t.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        go(now + d);
+        tabs[now].focus();
+      });
+    });
+    window.addEventListener('resize', function () { place(now); });
+    go(0);
+    return { slides: slides, go: go };
+  }
+
+  // Links from other sections open the right card before the page scrolls to it
   function open(hash) {
-    for (var i = 0; i < panels.length; i++) if ('#' + panels[i].id === hash) { show(i); return; }
+    all.forEach(function (c) {
+      c.slides.forEach(function (s, i) { if (s.id && '#' + s.id === hash) c.go(i); });
+    });
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]');
     if (a) open(a.getAttribute('href'));
   }, true);
-
-  show(0);
   if (location.hash) open(location.hash);
-  if ('ResizeObserver' in window) new ResizeObserver(centre).observe(time);
-  else window.addEventListener('resize', centre);
 })();
