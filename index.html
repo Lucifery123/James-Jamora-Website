@@ -2,11 +2,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>James Jamora | AI Content Creator</title>
-<meta name="description" content="James Jamora is an AI Content Creator who makes AI drama videos and builds AI automations that save people time.">
+<meta name="description" content="James Jamora is an AI Content Creator who makes AI drama videos, builds AI automations that save people time, and works as an Executive Virtual Assistant.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://james-jamora-website.vercel.app/">
 <meta property="og:title" content="James Jamora | AI Content Creator">
-<meta property="og:description" content="I make AI drama videos and build AI automations that save people time.">
+<meta property="og:description" content="I make AI drama videos, build AI automations that save people time, and help as an Executive Virtual Assistant.">
 <meta property="og:image" content="https://james-jamora-website.vercel.app/img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -516,7 +516,7 @@ html { scrollbar-width: auto; scrollbar-color: #5b5bf7 #13131b; }
   .hero-stage .hero-grid-bg { display: none; }
   .hero-stage .hero-name { position: relative; inset: auto; grid-column: 2; overflow: visible; }
   .hero-stage .hn-1, .hero-stage .hn-2, .hero-stage .hn-sub { position: static; display: block; }
-  .hero-stage .hn-1, .hero-stage .hn-2 { font-size: 16cqi; }
+  .hero-stage .hn-1, .hero-stage .hn-2 { font-size: 14.8cqi; }
   .hero-stage .hn-sub { max-width: none; margin-top: 1.4cqi; text-align: left; }
   .hero-stage .hero-copy { position: relative; inset: auto; grid-column: 2; width: auto; max-width: 460px; }
 }
@@ -622,7 +622,7 @@ body::before { background: #f3efe4; }
 @keyframes send-fill { from { transform: scaleX(0); } }
 @keyframes send-done { from { transform: scaleX(var(--from, .9)); } }
 @media (prefers-reduced-motion: reduce) { .btn.is-sending::before { content: none; } }
-/* Two main skills: text inside the cards, and one quiet line for the rest */
+/* Three main skills: text inside the cards, and one quiet line for the rest */
 .also { margin: 28px 0 0; color: #ffffff; font-size: clamp(15px, calc(15.1px + 0.15vw), 18px); }
 /* Hero: comic print drawn over the photo, same box and same crop */
 .hero-stage .hero-comic { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; transition: translate .5s ease-out; }
@@ -780,6 +780,18 @@ button.ed-ep { padding: 0; border: 0; color: inherit; text-align: left; cursor: 
 .run-list li::marker { color: #ff5a66; }
 @container (min-width: 560px) { .run-list { grid-template-columns: 1fr 1fr; } }
 
+/* Executive Virtual Assistant: a desk calendar page across both columns */
+.eva-card { display: grid; gap: 26px; padding: clamp(20px, 2.6cqi, 30px); background: #ffd60a; color: #13131b; border: 3px solid #0b0b10; border-radius: 8px; box-shadow: 6px 6px 0 #0b0b10; }
+@container (min-width: 900px) { .eva-card { grid-column: 1 / -1; grid-template-columns: 6fr 7fr; gap: 40px; align-items: center; } }
+.eva-text { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.eva-text ul { list-style: none; margin: 0; padding: 0; border-bottom: 2px solid #0b0b10; }
+.eva-text li { padding: 10px 0; border-top: 2px solid #0b0b10; font-weight: 600; line-height: 1.35; }
+.eva-card .svc-more { color: #13131b; border-color: #13131b; }
+.eva-cal { display: block; width: 100%; min-width: 0; padding: 0; background: #ffffff; color: #13131b; border: 3px solid #0b0b10; border-radius: 6px; overflow: hidden; text-align: left; cursor: pointer; }
+.eva-cal img { display: block; width: 100%; height: auto; }
+.eva-cal span { display: block; padding: 10px 14px; border-top: 3px solid #0b0b10; font: 700 15px/1.3 var(--font-head); }
+.eva-cal:focus-visible { outline: 3px solid #5b5bf7; outline-offset: 3px; }
+
 /* Tools: keys on a keyboard */
 .keys { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 10px; }
 .keys li { padding: 13px 17px 12px; background: #f3efe4; color: #13131b; border: 3px solid #0b0b10; border-radius: 8px; box-shadow: inset 0 -5px 0 #d3ccb9, 0 4px 0 #0b0b10; font: 700 clamp(13.5px, 1.2cqi, 15.5px)/1.2 var(--font-head); transition: translate .08s ease, box-shadow .08s ease; }
@@ -795,7 +807,7 @@ button.ed-ep { padding: 0; border: 0; color: inherit; text-align: left; cursor: 
 .badge > img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 12%; border: 3px solid #0b0b10; border-radius: 8px; }
 .badge p { margin: 0; text-align: center; }
 .badge .badge-name { margin-top: 14px; font: 400 44px/1 "Bebas Neue", var(--font-head); letter-spacing: .01em; }
-.badge .badge-role { margin: 4px -20px 0; padding: 8px 20px; background: #5b5bf7; color: #ffffff; font: 700 16px/1.3 var(--font-head); }
+.badge .badge-role { text-wrap: balance; margin: 4px -20px 0; padding: 8px 20px; background: #5b5bf7; color: #ffffff; font: 700 16px/1.3 var(--font-head); }
 .badge dl { margin: 14px 0 0; display: grid; gap: 7px; font-size: 15px; }
 .badge dl div { display: grid; grid-template-columns: 76px 1fr; }
 .badge dt { color: #4b4b57; }
@@ -905,7 +917,7 @@ button.ed-ep { padding: 0; border: 0; color: inherit; text-align: left; cursor: 
 <section class="hero hero-stage" aria-labelledby="hero-title">
   <div class="hero-grid-bg" aria-hidden="true"></div>
   <div class="hero-portrait" role="img" aria-label="Portrait of James Jamora"><img src="img/portrait.jpg" alt=""></div>
-  <h1 class="hero-name" id="hero-title"><span class="hn-1">James</span><span class="hn-2">Jamora</span><span class="hn-sub">AI Content Creator <span class="hn-dot">&amp;</span> AI Automation</span></h1>
+  <h1 class="hero-name" id="hero-title"><span class="hn-1">James</span><span class="hn-2">Jamora</span><span class="hn-sub">AI Content Creator<span class="hn-dot">,</span> AI Automation <span class="hn-dot">&amp;</span> Executive Virtual Assistant</span></h1>
   <div class="hero-copy">
     <span class="intro-bar">Available for digital projects</span>
     <p>I make drama videos, images, and scripts with AI. My first episode reached 77K views with no paid ads. I also build AI automations that save people time.</p>
@@ -1069,7 +1081,7 @@ button.ed-ep { padding: 0; border: 0; color: inherit; text-align: left; cursor: 
 
 <section class="section sec-blue" id="services">
   <div class="wrap">
-    <div class="section-head"><h2 class="h-md">Two main skills</h2></div>
+    <div class="section-head"><h2 class="h-md">Three main skills</h2></div>
     <div class="skills">
       <article class="slate">
         <div class="slate-arm" aria-hidden="true"></div>
@@ -1103,8 +1115,17 @@ button.ed-ep { padding: 0; border: 0; color: inherit; text-align: left; cursor: 
         <ul class="run-list"><li>Workflow automation</li><li>Prompt design</li><li>Chrome extensions</li><li>AI-assisted research</li></ul>
         <div class="svc-links"><a class="btn" href="#automation-sample">See my automation</a></div>
       </article>
+      <article class="eva-card">
+        <div class="eva-text">
+          <h3>Executive Virtual Assistant</h3>
+          <p>I help keep your day in order, so you can focus on your main work. I finished executive and general virtual assistant training at ProVA in July 2026.</p>
+          <ul><li>Calendar and meeting scheduling</li><li>Email management</li><li>Travel planning</li><li>Admin support and task coordination</li></ul>
+          <div class="svc-links"><a class="btn" href="#work-eva">See calendar samples</a><a class="svc-more" href="#certifications">View certificates <span class="icon" aria-hidden="true"><svg aria-hidden="true"><use href="#i-arrow_forward"/></svg></span></a></div>
+        </div>
+        <button class="eva-cal" type="button" data-sample-src="eva-samples/eva-calendar-week.jpg" data-sample-alt="Practice calendar: repeating weekly events" aria-label="View my practice calendar full size"><img src="eva-samples/eva-calendar-week.jpg" alt="Practice calendar with repeating weekly events" loading="lazy"><span>Weekly meetings and events, from my practice</span></button>
+      </article>
     </div>
-    <p class="also"><strong>I can also help with:</strong> websites and simple apps, website design, and virtual assistance.</p>
+    <p class="also"><strong>I can also help with:</strong> websites and simple apps, and website design.</p>
     <ul class="keys" aria-label="Tools I use"><li>ChatGPT</li><li>Google Flow</li><li>CapCut</li><li>ElevenLabs</li><li>Claude Code</li><li>n8n</li><li>Canva</li><li>Figma</li><li>Adobe Photoshop</li></ul>
   </div>
 </section>
@@ -1116,15 +1137,15 @@ button.ed-ep { padding: 0; border: 0; color: inherit; text-align: left; cursor: 
         <div class="badge-strap" aria-hidden="true"></div>
         <img src="img/about.jpg" alt="Portrait of James Ivan" loading="lazy">
         <p class="badge-name">James Jamora</p>
-        <p class="badge-role">AI Content Creator</p>
+        <p class="badge-role">AI Content Creator, AI Automation, Executive Virtual Assistant</p>
         <dl><div><dt>From</dt><dd>Davao City, Philippines</dd></div><div><dt>Hours</dt><dd>10 AM to 9 PM, PH time</dd></div><div><dt>Practice</dt><dd>1 year, all skills</dd></div></dl>
       </div>
     </div>
     <div class="about-text">
       <h2 class="h-md">Creativity meets technology.</h2>
-      <p class="muted" style="margin:0">I am an AI Content Creator. I make AI drama videos from script to final edit, and cartoon dramas animated with code. I also build AI automations that take over repetitive work.</p>
+      <p class="muted" style="margin:0">I am an AI Content Creator. I make AI drama videos from script to final edit, and cartoon dramas animated with code. I also build AI automations that take over repetitive work, and I am trained in executive virtual assistance.</p>
       <p class="muted" style="margin:0"><strong>How I work: vibe coding.</strong> I do not code by hand. I describe what to build, Claude Code writes the code, and I test it and ask for fixes until it works.</p>
-      <p class="muted" style="margin:0">I also design websites in Figma and Photoshop and am trained in executive virtual assistance. I use Google Sheets, Microsoft 365, Meta Business Suite, and n8n. I follow instructions carefully, test my work before I deliver it, and learn new tools quickly.</p>
+      <p class="muted" style="margin:0">I also design websites in Figma and Photoshop. I use Google Sheets, Microsoft 365, Meta Business Suite, and n8n. I follow instructions carefully, test my work before I deliver it, and learn new tools quickly.</p>
       <div class="hero-actions" style="padding-top:4px">
         <button class="btn" type="button" data-modal-open="resume">View resume</button>
         <a class="btn btn-ghost" href="#services">View my skills</a>
