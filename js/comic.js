@@ -1,5 +1,5 @@
 // Hero photo: the cursor leaves a liquid trail that shows a comic print of the same photo.
-// Runs once by itself after loading, then follows the mouse or a tap. Off when reduced motion is on.
+// Stays clear until then, so the face shows first. Follows the mouse or a tap. Off when reduced motion is on.
 (function () {
   var hero = document.querySelector('.hero-stage');
   var box = hero && hero.querySelector('.hero-portrait');
@@ -14,7 +14,7 @@
   // Small canvas that holds the trail; the shader turns it into liquid shapes
   var trail = document.createElement('canvas');
   var pen = trail.getContext('2d');
-  var LIFE = 2600, points = [], raf = 0, ready = false, touched = false, last = null;
+  var LIFE = 2600, points = [], raf = 0, ready = false, last = null;
 
   var VERT = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
   var FRAG = 'precision mediump float;varying vec2 v;uniform sampler2D comic,trail;uniform vec2 fit;uniform float t,edge,wide,asp;' +
@@ -113,27 +113,12 @@
 
   function follow(e) {
     if (!ready) return;
-    touched = true;
     var r = canvas.getBoundingClientRect();
     var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
     if (x >= 0 && x <= 1 && y >= 0 && y <= 1) add(x, y);
   }
   hero.addEventListener('pointermove', follow, { passive: true });
   hero.addEventListener('pointerdown', follow, { passive: true });
-
-  // One sweep over the face, so visitors on phones see it too
-  function sweep() {
-    var s = Math.max(canvas.clientWidth / img.width, canvas.clientHeight / img.height);
-    var px = img.width * s / canvas.clientWidth, py = img.height * s / canvas.clientHeight, t0 = null;
-    function step(ts) {
-      if (touched) return;
-      if (t0 === null) t0 = ts;
-      var k = Math.min(1, (ts - t0) / 1500), e = k * k * (3 - 2 * k);
-      add((0.10 + 0.34 * e) * px, (0.20 + 0.34 * e + 0.05 * Math.sin(e * 9)) * py);
-      if (k < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
 
   canvas.addEventListener('webglcontextlost', function () { ready = false; canvas.remove(); });
 
@@ -144,7 +129,6 @@
     size();
     window.addEventListener('resize', function () { size(); wake(); });
     ready = true;
-    setTimeout(function () { if (!touched && window.scrollY < window.innerHeight * 0.5) sweep(); }, 900);
   };
   // Loads after everything else, so the page itself is not slower
   function load() { img.src = 'img/portrait-comic.png'; }
