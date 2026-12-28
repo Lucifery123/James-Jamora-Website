@@ -624,10 +624,6 @@ body::before { background: #f3efe4; }
 @media (prefers-reduced-motion: reduce) { .btn.is-sending::before { content: none; } }
 /* Three main skills: text inside the cards, and one quiet line for the rest */
 .also { margin: 28px 0 0; color: #ffffff; font-size: clamp(15px, calc(15.1px + 0.15vw), 18px); }
-/* Hero: comic print drawn over the photo, same box and same crop */
-.hero-stage .hero-comic { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; transition: translate .5s ease-out; }
-@container (min-width: 760px) { .hero-stage .hero-comic { width: calc(100% + 32px); left: -16px; } }
-@container (max-width: 759px) { .hero-stage .hero-comic { -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent 96%); mask-image: linear-gradient(180deg, #000 50%, transparent 96%); } }
 /* ===== Selected work: a video editor. Monitor on top, one clip per project on the timeline ===== */
 .ed-hint { margin: 0; color: #4b4b57; }
 .ed-panel { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
@@ -1341,6 +1337,5 @@ button.ed-ep { padding: 0; border: 0; color: inherit; text-align: left; cursor: 
   </div>
 </div>
 <script src="js/site.js"></script>
-<script src="js/comic.js" defer></script>
 <script src="js/work.js" defer></script>
 <script src="js/sections.js" defer></script>
