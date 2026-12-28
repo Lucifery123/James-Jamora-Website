@@ -646,6 +646,7 @@ body::before { background: #f3efe4; }
 .ed-shot:hover { scale: 1.02; }
 .ed-eps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.4cqi, 16px); width: 100%; max-width: 490px; }
 .ed-ep { display: grid; border-radius: 6px; overflow: hidden; background: #ffffff; box-shadow: 0 0 0 3px #0b0b10; transition: translate .18s ease; }
+button.ed-ep { padding: 0; border: 0; color: inherit; text-align: left; cursor: pointer; align-content: start; }
 .ed-ep:hover { translate: 0 -5px; }
 .ed-ep img { width: 100%; height: auto; }
 .ed-ep span { display: grid; gap: 2px; padding: 8px 10px 10px; font-family: var(--font-head); font-size: clamp(13px, 1.2cqi, 15px); line-height: 1.3; }
@@ -662,7 +663,7 @@ body::before { background: #f3efe4; }
 .ed-step:hover { background: #5b5bf7; }
 .ed-ruler { cursor: ew-resize; background: repeating-linear-gradient(90deg, #908fa1 0 1px, transparent 1px calc(100% / 12)) 0 100% / 100% 14px no-repeat, repeating-linear-gradient(90deg, #56555f 0 1px, transparent 1px calc(100% / 60)) 0 100% / 100% 7px no-repeat; }
 .ed-track { grid-column: 1; grid-row: var(--row); align-self: center; color: #c7c4d8; font: 600 13px/1.25 var(--font-head); }
-.ed-clips { grid-column: 2; grid-row: 2 / 5; display: grid; grid-template-columns: 1.1fr 1.2fr 1.15fr 1.15fr 1fr 1fr; grid-template-rows: repeat(3, 44px); row-gap: 5px; background: repeating-linear-gradient(180deg, #292933 0 44px, transparent 44px 49px); }
+.ed-clips { grid-column: 2; grid-row: 2 / 5; display: grid; grid-template-columns: 1.1fr 1.2fr 1.15fr 1.15fr 1.1fr 1fr 1fr; grid-template-rows: repeat(3, 44px); row-gap: 5px; background: repeating-linear-gradient(180deg, #292933 0 44px, transparent 44px 49px); }
 .ed-clip { grid-column: var(--col); display: grid; grid-template-columns: 38px minmax(0, 1fr); align-items: center; gap: 9px; min-width: 0; margin: 0 1px; padding: 0 8px 0 0; border: 0; border-radius: 6px; overflow: hidden; text-align: left; background: var(--clip); color: #0b0b10; opacity: .82; transition: opacity .15s ease, box-shadow .15s ease; }
 .ed-clip[data-track="1"] { --clip: #7dd3fc; grid-row: 1; }
 .ed-clip[data-track="2"] { --clip: #ff7a84; grid-row: 2; }
@@ -672,6 +673,8 @@ body::before { background: #f3efe4; }
 .ed-clip b { font-size: 13.5px; line-height: 1.2; font-weight: 700; }
 .ed-clip b, .ed-clip small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ed-clip small { font-size: 12px; line-height: 1.2; }
+/* Seven clips: no tiny pictures on the desktop timeline, so the names fit */
+@container (min-width: 1040px) { .ed.is-live .ed-clip { grid-template-columns: minmax(0, 1fr); padding: 0 8px 0 10px; } .ed.is-live .ed-clip img { display: none; } }
 .ed-clip:hover { opacity: 1; }
 .ed-clip[aria-pressed="true"] { opacity: 1; box-shadow: inset 0 0 0 3px #ffffff; }
 .ed-head { position: absolute; z-index: 2; top: 12px; bottom: 8px; left: 0; width: 25px; margin-left: -12px; translate: var(--x, 200px) 0; cursor: ew-resize; touch-action: none; transition: translate .32s cubic-bezier(.3, 1.2, .5, 1); }
@@ -1000,6 +1003,24 @@ body::before { background: #f3efe4; }
             <p><strong>Status:</strong> Version 1.4.2, in testing</p>
           </div>
         </article>
+        <article class="ed-panel" id="work-order-bot" aria-labelledby="clip-order-bot">
+          <div class="ed-view"><img class="ed-blur" src="samples/order-bot-order.jpg" alt="" aria-hidden="true" loading="lazy"><div class="ed-eps">
+          <button class="ed-ep" type="button" data-sample-src="samples/order-bot-order.jpg" data-sample-alt="Sample chat where the bot takes a pandesal order and shows the summary" aria-label="View Sample chat where the bot takes a pandesal order and shows the summary full size"><img src="samples/order-bot-order.jpg" width="480" height="803" alt="Sample chat where the bot takes a pandesal order and shows the summary" loading="lazy"><span><b>Takes the order</b><small>Sample order</small></span></button>
+          <button class="ed-ep" type="button" data-sample-src="samples/order-bot-paid.jpg" data-sample-alt="Sample chat where the bot tells the customer the order is confirmed, paid, and ready for pickup" aria-label="View Sample chat where the bot tells the customer the order is confirmed, paid, and ready for pickup full size"><img src="samples/order-bot-paid.jpg" width="480" height="803" alt="Sample chat where the bot tells the customer the order is confirmed, paid, and ready for pickup" loading="lazy"><span><b>Sends updates</b><small>Sample order</small></span></button>
+          <button class="ed-ep" type="button" data-sample-src="samples/order-bot-english.jpg" data-sample-alt="Sample Messenger chat where the bot answers in English with prices and stock" aria-label="View Sample Messenger chat where the bot answers in English with prices and stock full size"><img src="samples/order-bot-english.jpg" width="480" height="803" alt="Sample Messenger chat where the bot answers in English with prices and stock" loading="lazy"><span><b>Answers in English</b><small>Messenger chat</small></span></button>
+        </div></div>
+          <div class="ed-info">
+            <h3 class="ed-title">Facebook order bot</h3>
+            <p>I built this for RRJ Bread101, my family&#39;s bakery, so the owner does not have to answer every chat by hand.</p>
+            <ol class="pw-steps">
+            <li>It answers questions about prices and stock in Messenger.</li>
+            <li>It takes the full order: items, pickup or delivery, time, and payment.</li>
+            <li>The owner confirms the order, and the bot updates the customer.</li>
+            </ol>
+            <p>The owner can step into any chat, and gets a Telegram alert for each new order.</p>
+            <p><strong>Tools:</strong> Laravel, React, PostgreSQL, Messenger API, Gemini. Built with the help of Claude Code.</p>
+          </div>
+        </article>
         <article class="ed-panel" id="work-web" aria-labelledby="clip-web">
           <div class="ed-view"><div class="ed-grid">
           <button class="thumb" type="button" data-sample-src="samples/construction.jpg" data-sample-alt="CL Materials homepage design" aria-label="View CL Materials homepage design full size"><img src="samples/construction.jpg" alt="CL Materials homepage design preview" loading="lazy"><span>CL Materials</span></button>
@@ -1036,8 +1057,9 @@ body::before { background: #f3efe4; }
           <button class="ed-clip" type="button" id="clip-cartoon" data-track="1" style="--col:2"><img src="samples/cartoon-ang-huling-litrato.jpg" alt="" loading="lazy"><span><b>Ang Huling Litrato</b><small>3 min 4 sec</small></span></button>
           <button class="ed-clip" type="button" id="clip-automation" data-track="2" style="--col:3"><img src="samples/ai-drama-episode-26.jpg" alt="" loading="lazy"><span><b>Video automation</b><small>50-second sample</small></span></button>
           <button class="ed-clip" type="button" id="clip-extension" data-track="2" style="--col:4"><img src="samples/ai-drama-automation.png" alt="" loading="lazy"><span><b>Drama extension</b><small>Chrome extension</small></span></button>
-          <button class="ed-clip" type="button" id="clip-web" data-track="3" style="--col:5"><img src="samples/medstaff.jpg" alt="" loading="lazy"><span><b>Websites</b><small>4 homepages</small></span></button>
-          <button class="ed-clip" type="button" id="clip-eva" data-track="3" style="--col:6"><img src="eva-samples/eva-calendar-week.jpg" alt="" loading="lazy"><span><b>Calendar</b><small>4 screens</small></span></button>
+          <button class="ed-clip" type="button" id="clip-order-bot" data-track="2" style="--col:5"><img src="samples/order-bot-order.jpg" alt="" loading="lazy"><span><b>Order bot</b><small>Facebook Page</small></span></button>
+          <button class="ed-clip" type="button" id="clip-web" data-track="3" style="--col:6"><img src="samples/medstaff.jpg" alt="" loading="lazy"><span><b>Websites</b><small>4 homepages</small></span></button>
+          <button class="ed-clip" type="button" id="clip-eva" data-track="3" style="--col:7"><img src="eva-samples/eva-calendar-week.jpg" alt="" loading="lazy"><span><b>Calendar</b><small>4 screens</small></span></button>
         </div>
         <div class="ed-head" aria-hidden="true"></div>
       </div>
