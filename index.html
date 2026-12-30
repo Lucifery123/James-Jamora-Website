@@ -675,6 +675,10 @@ button.ed-ep { padding: 0; border: 0; color: inherit; text-align: left; cursor: 
 .sec-dark { background-color: #0b0b10; background-position: 50% 0; background-size: 80px 80px; background-image: linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px); }
 /* The cards stay white, with the light-section text and button colors */
 .sec-dark .ed-panel { --fg: #13131b; --fg-2: #4b4b57; --surface: #ffffff; --surface-low: #fbfaf5; --surface-high: #ebe6d8; --surface-top: #ddd7c6; --line: rgba(19, 19, 27, .14); --line-strong: rgba(19, 19, 27, .28); --primary: #3b5bfd; --primary-soft: #1e3ab8; --cyan: #2146e0; --violet-soft: #4a33c9; color: var(--fg); }
+.sec-dark :is(.car-arrow, .car-tab) { border-color: #f3efe4; }
+.sec-dark .car-tab { background: #2a2a36; }
+.sec-dark .car-tab:hover { background: #5b5bf7; }
+.sec-dark .car-tab[aria-pressed="true"] { background: #ffd60a; box-shadow: 2px 2px 0 #5b5bf7; }
 .sec-dark .car-arrow { box-shadow: 4px 4px 0 #5b5bf7; }
 .sec-dark .car-arrow:hover { box-shadow: 6px 6px 0 #5b5bf7; }
 .sec-dark .car-arrow:active { box-shadow: 1px 1px 0 #5b5bf7; }
