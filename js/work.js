@@ -135,7 +135,15 @@
   // Links from other sections open the right card before the page scrolls to it
   function open(hash) {
     all.forEach(function (c) {
-      c.slides.forEach(function (s, i) { if (s.id && '#' + s.id === hash) c.go(i); });
+      c.slides.forEach(function (s, i) {
+        if (!s.id || '#' + s.id !== hash) return;
+        // Turn the card at once, so the page scrolls to where the card really ends up
+        var track = s.parentNode;
+        track.classList.add('is-drag');
+        c.go(i);
+        s.getBoundingClientRect();
+        setTimeout(function () { track.classList.remove('is-drag'); }, 60);
+      });
     });
   }
   document.addEventListener('click', function (e) {

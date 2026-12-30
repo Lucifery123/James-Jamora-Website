@@ -1,3 +1,6 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -223,8 +226,7 @@ html { overflow-x: clip; }
 .js-reveal .reveal.r-left { translate: -44px 0; }
 .js-reveal .reveal.r-right { translate: 44px 0; }
 .js-reveal .reveal.r-zoom { scale: .92; }
-.js-reveal .reveal.r-text { translate: 0 14px; filter: blur(8px); }
-.js-reveal .reveal.is-in { opacity: 1; translate: 0 0; scale: 1; filter: blur(0); }
+.js-reveal .reveal.is-in { opacity: 1; translate: 0 0; scale: 1; }
 @media (prefers-reduced-motion: reduce) { .js-reveal .reveal { opacity: 1 !important; translate: none !important; scale: none !important; clip-path: none !important; transition: none !important; } }
 
 /* Buttons: lift on hover, press down on click, ripple from the click point */
@@ -530,6 +532,20 @@ html { scrollbar-width: auto; scrollbar-color: #5b5bf7 #13131b; }
 .hero-stage .intro-bar::after { content: ""; flex: none; width: 8px; height: 8px; margin: -2px 14px 0 0; border-radius: 50%; background: #0b0b10; box-shadow: 14px 0 0 #0b0b10; }
 .hero-stage .hero-copy p { padding: 14px 16px 16px; color: #13131b; font-weight: 500; font-size: clamp(14px, 1.05cqi, 17px); line-height: 1.55; text-wrap: pretty; }
 .hero-stage .hero-copy .work-style { border-top: 2px solid #0b0b10; padding: 11px 16px 13px; }
+/* Proof: four facts in one yellow bar under the hero */
+.proof { display: grid; grid-template-columns: 1fr 1fr; background: #ffd60a; border-block: 3px solid #0b0b10; }
+.proof a { display: grid; align-content: center; gap: 4px; padding: 16px 20px; color: #0b0b10; text-decoration: none; font: 700 14.5px/1.3 var(--font-body); }
+.proof a:nth-child(even) { border-left: 3px solid #0b0b10; }
+.proof a:nth-child(n+3) { border-top: 3px solid #0b0b10; }
+.proof b { font: 400 clamp(44px, 5cqi, 68px)/.9 "Bebas Neue", var(--font-head); }
+.proof a:hover { background: #0b0b10; color: #ffd60a; }
+.proof a:focus-visible { outline: 3px solid #5b5bf7; outline-offset: -6px; }
+@container (min-width: 760px) {
+  .proof { grid-template-columns: repeat(4, auto); }
+  .proof a { grid-template-columns: auto minmax(0, 13ch); align-items: center; justify-content: center; gap: 14px; }
+  .proof a:nth-child(n+3) { border-top: 0; }
+  .proof a + a { border-left: 3px solid #0b0b10; }
+}
 /* Phones: the photo stays clear at the top and the text follows below the face */
 @container (max-width: 759px) {
   .hero.hero-stage { min-height: 0; display: flex; flex-direction: column; gap: 18px; padding: 80cqi 20px 40px; }
@@ -628,7 +644,7 @@ body::before { background: #f3efe4; }
 /* Three main skills: text inside the cards, and one quiet line for the rest */
 .also { margin: 28px 0 0; color: #ffffff; font-size: clamp(15px, calc(15.1px + 0.15vw), 18px); }
 /* ===== Selected work: a video editor. Monitor on top, one clip per project on the timeline ===== */
-.ed-hint { margin: 0; color: #4b4b57; }
+.ed-hint { margin: 0; color: var(--fg-2); }
 .ed-panel { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
 .ed-view { position: relative; overflow: hidden; isolation: isolate; display: grid; place-items: center; padding: clamp(16px, 1.8cqi, 24px); background: #0b0b10; min-width: 0; }
 .ed-blur { position: absolute; inset: -40px; z-index: -1; width: calc(100% + 80px); height: calc(100% + 80px); max-width: none; object-fit: cover; filter: blur(26px) brightness(.5); }
@@ -655,6 +671,14 @@ button.ed-ep { padding: 0; border: 0; color: inherit; text-align: left; cursor: 
 .car { --slide: 460px; margin-inline: calc(-1 * max(20px, env(safe-area-inset-left, 0px))); }
 .skills-car { --slide: 660px; }
 #projects, #services { overflow-x: clip; }
+/* Selected work continues the dark hero; the white cards stand out on it */
+.sec-dark { background-color: #0b0b10; background-position: 50% 0; background-size: 80px 80px; background-image: linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px); }
+/* The cards stay white, with the light-section text and button colors */
+.sec-dark .ed-panel { --fg: #13131b; --fg-2: #4b4b57; --surface: #ffffff; --surface-low: #fbfaf5; --surface-high: #ebe6d8; --surface-top: #ddd7c6; --line: rgba(19, 19, 27, .14); --line-strong: rgba(19, 19, 27, .28); --primary: #3b5bfd; --primary-soft: #1e3ab8; --cyan: #2146e0; --violet-soft: #4a33c9; color: var(--fg); }
+.sec-dark .car-arrow { box-shadow: 4px 4px 0 #5b5bf7; }
+.sec-dark .car-arrow:hover { box-shadow: 6px 6px 0 #5b5bf7; }
+.sec-dark .car-arrow:active { box-shadow: 1px 1px 0 #5b5bf7; }
+.sec-dark .ed-more:focus-visible { outline-color: #5b5bf7; }
 .car-track { display: flex; gap: 20px; padding: 6px 20px 16px; overflow-x: auto; }
 .car-slide { flex: 0 0 min(var(--slide), 100cqi - 52px); min-width: 0; container-type: inline-size; scroll-margin-top: 110px; }
 .car.is-live .car-track { display: grid; justify-content: center; grid-template-columns: min(var(--slide), 100cqi - 84px); margin-inline: calc(50% - 50vw); padding: 10px 0 22px; overflow: visible; isolation: isolate; touch-action: pan-y; cursor: grab; }
@@ -679,8 +703,9 @@ button.ed-ep { padding: 0; border: 0; color: inherit; text-align: left; cursor: 
 .car-mid { display: grid; justify-items: center; gap: 10px; min-width: 0; }
 .car-name { margin: 0; color: #13131b; font: 700 16px/1.2 var(--font-head); text-align: center; }
 .sec-blue .car-name { color: #ffffff; }
-.car-tabs { display: flex; justify-content: center; gap: 9px; }
-.car-tab { position: relative; width: 18px; height: 18px; padding: 0; background: #ffffff; color: #13131b; border: 2px solid #0b0b10; border-radius: 4px; font-size: 0; transition: background-color .15s ease, translate .15s ease; }
+.car-tabs { display: flex; justify-content: center; gap: 9px; width: 100%; }
+@container (max-width: 480px) { .car-tabs { gap: 5px; } }
+.car-tab { position: relative; flex: 0 1 18px; min-width: 0; height: 18px; padding: 0; background: #ffffff; color: #13131b; border: 2px solid #0b0b10; border-radius: 4px; font-size: 0; transition: background-color .15s ease, translate .15s ease; }
 .car-tab::after { content: ""; position: absolute; inset: -8px -5px; }
 .car-tab:hover { background: #fff3b0; }
 .car-tab[aria-pressed="true"] { background: #ffd60a; box-shadow: 2px 2px 0 #0b0b10; translate: -1px -1px; }
@@ -704,6 +729,19 @@ button.ed-ep { padding: 0; border: 0; color: inherit; text-align: left; cursor: 
 .ed-more { padding: 10px 16px; background: #ffffff; color: #13131b; border: 3px solid #0b0b10; border-radius: 6px; box-shadow: 3px 3px 0 #0b0b10; font: 700 15px/1.2 var(--font-head); }
 .ed-more:hover { background: #fff3b0; }
 .ed-more:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #0b0b10; }
+
+/* Every project as a numbered list under the cards; a row opens its card */
+.index { margin: clamp(36px, 4vw, 56px) 0 0; padding: 0; list-style: none; counter-reset: n; border-top: 2px solid rgba(255, 255, 255, .2); }
+.index li { display: grid; }
+.index a { counter-increment: n; display: grid; grid-template-columns: 1.6em minmax(0, 1fr) auto; align-items: center; column-gap: 14px; min-height: 62px; padding: 10px 12px 10px 0; border-bottom: 2px solid rgba(255, 255, 255, .2); color: #ffffff; text-decoration: none; font: 400 28px/1 "Bebas Neue", var(--font-head); letter-spacing: .01em; }
+.index a::before { content: counter(n, decimal-leading-zero); color: var(--tone); }
+.index small { display: block; margin-top: 5px; color: rgba(255, 255, 255, .78); font: 500 14px/1.35 var(--font-body); letter-spacing: 0; }
+.index svg { width: 26px; height: 26px; fill: currentColor; transition: translate .15s ease; }
+.index a:hover, .index a:focus-visible { background: var(--tone); border-color: var(--tone); color: #0b0b10; padding-left: 12px; padding-right: 0; }
+.index a:is(:hover, :focus-visible)::before, .index a:is(:hover, :focus-visible) small { color: #0b0b10; }
+.index a:is(:hover, :focus-visible) svg { translate: -8px 0; }
+.index a:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; }
+@container (min-width: 760px) { .index { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(5, auto); grid-auto-flow: column; column-gap: 40px; } }
 
 /* Skills: the sample on top, the text below it */
 .car .slate { display: flex; }
@@ -925,8 +963,10 @@ button.ed-ep { padding: 0; border: 0; color: inherit; text-align: left; cursor: 
 
 /* Spacing: the same gap above and below every section, and under every heading */
 .section { padding-block: clamp(56px, 7vw, 84px); }
-.section-head, #projects .section-head { max-width: none; margin-bottom: clamp(24px, 3vw, 36px) !important; }
-.section-head p { max-width: 62ch; }
+/* Title on the left, its note on the right, one thick line under both */
+.section-head { max-width: none; margin-bottom: clamp(24px, 3vw, 36px); padding-bottom: 14px; border-bottom: 3px solid currentColor; }
+.section-head p { max-width: 46ch; }
+@container (min-width: 760px) { .section-head { grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 40px; } .section-head p { justify-self: end; } }
 
 /* One corner size and one shadow size for the big boxes; thinner lines for boxes inside them */
 .slate-board, .runner, .eva-card, .planner, .c-panel, .hero-stage .hero-copy { border-radius: 10px; }
@@ -953,6 +993,8 @@ button.ed-ep { padding: 0; border: 0; color: inherit; text-align: left; cursor: 
 .frame-text { gap: 8px; }
 
 </style>
+</head>
+<body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-arrow_forward" viewBox="0 -960 960 960"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></symbol><symbol id="i-close" viewBox="0 -960 960 960"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></symbol></defs></svg>
 
@@ -978,7 +1020,7 @@ button.ed-ep { padding: 0; border: 0; color: inherit; text-align: left; cursor: 
 
 <section class="hero hero-stage" aria-labelledby="hero-title">
   <div class="hero-grid-bg" aria-hidden="true"></div>
-  <div class="hero-portrait" role="img" aria-label="Portrait of James Jamora"><img src="img/portrait.jpg" alt=""></div>
+  <div class="hero-portrait" role="img" aria-label="Portrait of James Jamora"><img src="img/portrait.jpg" alt="" fetchpriority="high"></div>
   <h1 class="hero-name" id="hero-title"><span class="hn-1">James</span><span class="hn-2">Jamora</span><span class="hn-sub">AI Content Creator<span class="hn-dot">,</span> AI Automation <span class="hn-dot">&amp;</span> Executive Virtual Assistant</span></h1>
   <div class="hero-copy">
     <span class="intro-bar">Available for digital projects</span>
@@ -1018,9 +1060,16 @@ button.ed-ep { padding: 0; border: 0; color: inherit; text-align: left; cursor: 
   </div>
 </section>
 
-<section class="section sec-cream" id="projects">
+<div class="proof" role="group" aria-label="Results so far">
+  <a href="https://www.facebook.com/reel/2513564575816604/" target="_blank" rel="noopener noreferrer"><b>77K</b> organic views on Episode 1</a>
+  <a href="#work-drama"><b>5.2K</b> followers on the Draevora page</a>
+  <a href="#projects"><b>10</b> projects in Selected work</a>
+  <a href="#certifications"><b>2</b> ProVA certificates</a>
+</div>
+
+<section class="section sec-blue sec-dark" id="projects">
   <div class="wrap">
-    <div class="section-head" style="margin-bottom:24px"><h2 class="h-md">Selected work</h2><p class="ed-hint">Drag the cards or use the arrows.</p></div>
+    <div class="section-head"><h2 class="h-md">Selected work</h2><p class="ed-hint">Drag the cards or use the arrows.</p></div>
     <div class="car" role="group" aria-label="Selected work">
       <div class="car-track">
         <article class="ed-panel car-slide" id="work-drama" style="--tone:#7dd3fc">
@@ -1164,6 +1213,18 @@ button.ed-ep { padding: 0; border: 0; color: inherit; text-align: left; cursor: 
         <button class="car-arrow" type="button" data-step="1" aria-label="Next project"><svg aria-hidden="true"><use href="#i-arrow_forward"/></svg></button>
       </div>
     </div>
+    <ol class="index" aria-label="All projects">
+      <li><a href="#work-drama" style="--tone:#7dd3fc"><span>Draevora: AI drama series<small>77K organic views on Episode 1</small></span><svg aria-hidden="true"><use href="#i-arrow_forward"/></svg></a></li>
+      <li><a href="#work-cartoon" style="--tone:#7dd3fc"><span>Ang Huling Litrato<small>Filipino cartoon drama</small></span><svg aria-hidden="true"><use href="#i-arrow_forward"/></svg></a></li>
+      <li><a href="#work-promo" style="--tone:#7dd3fc"><span>Gym giveaway promo<small>30-second vertical video, test sample</small></span><svg aria-hidden="true"><use href="#i-arrow_forward"/></svg></a></li>
+      <li><a href="#work-scene" style="--tone:#7dd3fc"><span>AI drama scene<small>Short English dialogue, test sample</small></span><svg aria-hidden="true"><use href="#i-arrow_forward"/></svg></a></li>
+      <li><a href="#automation-sample" style="--tone:#ff7a84"><span>AI video automation<small>Prompts to images to video</small></span><svg aria-hidden="true"><use href="#i-arrow_forward"/></svg></a></li>
+      <li><a href="#work-extension" style="--tone:#ff7a84"><span>Drama workflow extension<small>Chrome extension</small></span><svg aria-hidden="true"><use href="#i-arrow_forward"/></svg></a></li>
+      <li><a href="#work-order-bot" style="--tone:#ff7a84"><span>Facebook order bot<small>For RRJ Bread101, my family's bakery</small></span><svg aria-hidden="true"><use href="#i-arrow_forward"/></svg></a></li>
+      <li><a href="#work-web" style="--tone:#1fcf7a"><span>Website designs<small>Figma and Photoshop practice</small></span><svg aria-hidden="true"><use href="#i-arrow_forward"/></svg></a></li>
+      <li><a href="#work-eva" style="--tone:#1fcf7a"><span>Calendar management<small>Virtual assistant practice</small></span><svg aria-hidden="true"><use href="#i-arrow_forward"/></svg></a></li>
+      <li><a href="#work-eva-automation" style="--tone:#1fcf7a"><span>EVA automation<small>For Executive Virtual Assistant work</small></span><svg aria-hidden="true"><use href="#i-arrow_forward"/></svg></a></li>
+    </ol>
   </div>
 </section>
 
@@ -1378,3 +1439,5 @@ button.ed-ep { padding: 0; border: 0; color: inherit; text-align: left; cursor: 
 <script src="js/site.js"></script>
 <script src="js/work.js" defer></script>
 <script src="js/sections.js" defer></script>
+</body>
+</html>
