@@ -78,22 +78,19 @@
     var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     if (reduce) return;
 
-    // Rows, cards, headings and the hero animate in when they enter the view, and out again when they leave (titles stay)
+    // Rows, cards and the hero animate in when they enter the view, and out again when they leave
     if ('IntersectionObserver' in window) {
       document.documentElement.classList.add('js-reveal');
       var dirs = ['r-up', 'r-left', 'r-right', 'r-zoom'];
-      var targets = document.querySelectorAll('.section-head, .grid > *, .cta-panel > *, .tools > *, .hero-copy, .hero-portrait');
+      var targets = document.querySelectorAll('.grid > *, .cta-panel > *, .tools > *, .hero-copy, .hero-portrait');
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
-          // Section titles stay once shown, so a full-page screenshot or print keeps them
-          var stays = entry.target.classList.contains('r-text');
-          if (entry.isIntersecting || !stays) entry.target.classList.toggle('is-in', entry.isIntersecting);
-          if (entry.isIntersecting && stays) io.unobserve(entry.target);
+          entry.target.classList.toggle('is-in', entry.isIntersecting);
         });
       }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
       targets.forEach(function (el, i) {
         var idx = Array.prototype.indexOf.call(el.parentNode.children, el);
-        var dir = el.matches('.section-head, .hero h1') ? 'r-text' : dirs[(idx + i) % dirs.length];
+        var dir = dirs[(idx + i) % dirs.length];
         el.classList.add('reveal', dir);
         el.style.setProperty('--d', (Math.min(idx, 4) * 0.1) + 's');
         io.observe(el);
@@ -319,6 +316,7 @@
         if (!el) return;
         var header = document.querySelector('.site-header');
         var offset = header ? header.offsetHeight : 0;
+        if (el.classList.contains('car-slide')) offset += 20; // a card keeps a gap under the header
         targetY = el.getBoundingClientRect().top + window.scrollY - offset;
       }
       e.preventDefault();
