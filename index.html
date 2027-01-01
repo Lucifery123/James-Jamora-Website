@@ -943,7 +943,8 @@ button.ed-ep { padding: 0; border: 0; color: inherit; text-align: left; cursor: 
 .talk + .talk { --acc: #ff7a85; margin-top: calc(8px - var(--s)); padding: 36px 14px 24px; clip-path: polygon(0 var(--s), 100% 0, 100% 100%, 0 100%); }
 .talk > img { width: min(70%, 250px); height: auto; margin-bottom: -6px; filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 -2px 0 #fff); }
 .talk > div { min-width: 0; position: relative; }
-.section .talk-say { position: relative; margin: 0; padding: 16px 18px; background: #ffffff; border: 4px solid #0b0b10; box-shadow: 6px 6px 0 #0b0b10; color: #13131b; font-size: 15.5px; line-height: 1.6; }
+.section .talk-say { position: relative; margin: 0; padding: 16px 18px; background: #ffffff; border: 4px solid #0b0b10; box-shadow: 6px 6px 0 #0b0b10; color: #13131b; font-size: 16.5px; line-height: 1.55; }
+.talk-say strong { display: block; margin-bottom: 6px; font-size: 1.14em; line-height: 1.3; }
 .talk-say::before, .talk-say::after { content: ""; position: absolute; left: 50%; top: -26px; width: 30px; height: 26px; background: #0b0b10; clip-path: polygon(0 100%, 30% 0, 100% 100%); }
 .talk-say::after { top: -15px; margin-left: 5px; width: 19px; height: 16px; background: #ffffff; }
 .talk .hero-actions { margin-top: 20px; }
@@ -954,10 +955,10 @@ button.ed-ep { padding: 0; border: 0; color: inherit; text-align: left; cursor: 
   .talk + .talk > img { order: 1; }
   .talk > img { align-self: end; max-width: none; width: 236px; margin: 0 0 -50px -16px; }
   .talk + .talk > img { margin: 0 0 -28px -14px; }
-  .talk-say::before { left: -29px; top: 44%; width: 26px; height: 30px; clip-path: polygon(100% 0, 0 30%, 100% 100%); }
-  .talk-say::after { left: -17px; top: calc(44% + 5px); margin: 0; width: 17px; height: 19px; clip-path: polygon(100% 0, 0 30%, 100% 100%); }
-  .talk + .talk .talk-say::before { left: auto; right: -35px; clip-path: polygon(0 0, 100% 30%, 0 100%); width: 32px; }
-  .talk + .talk .talk-say::after { left: auto; right: -19px; clip-path: polygon(0 0, 100% 30%, 0 100%); width: 19px; }
+  .talk-say::before { left: -29px; top: 18%; width: 26px; height: 30px; clip-path: polygon(100% 0, 0 30%, 100% 100%); }
+  .talk-say::after { left: -17px; top: calc(18% + 5px); margin: 0; width: 17px; height: 19px; clip-path: polygon(100% 0, 0 30%, 100% 100%); }
+  .talk + .talk .talk-say::before { top: 72%; left: auto; right: -35px; clip-path: polygon(0 0, 100% 30%, 0 100%); width: 32px; }
+  .talk + .talk .talk-say::after { top: calc(72% + 5px); left: auto; right: -19px; clip-path: polygon(0 0, 100% 30%, 0 100%); width: 19px; }
 }
 @container (min-width: 1000px) {
   .about-page { --s: 40px; grid-template-columns: 440px minmax(0, 1fr); gap: 0; padding: 10px; }
@@ -967,8 +968,6 @@ button.ed-ep { padding: 0; border: 0; color: inherit; text-align: left; cursor: 
   .talk + .talk { grid-template-columns: minmax(0, 1fr) 270px; padding: 56px 14px 28px 48px; }
   .talk > img { width: 300px; margin: 0 0 -50px -14px; }
   .talk + .talk > img { width: 290px; margin: 0 0 -30px -6px; }
-  .talk + .talk .talk-say::before { top: 24%; }
-  .talk + .talk .talk-say::after { top: calc(24% + 5px); }
 }
 
 /* Process: one manga page. Each step is a slanted panel with James in it; black gutters come from the page behind */
@@ -1459,8 +1458,8 @@ button.ed-ep { padding: 0; border: 0; color: inherit; text-align: left; cursor: 
       </div>
     </div></div>
     <div class="about-talk">
-      <div class="talk"><img src="img/james-maker.svg" width="610" height="570" alt="" loading="lazy"><div><p class="talk-say">I am an AI Content Creator, AI automation builder, Executive Virtual Assistant, and Full Stack Developer from Davao City. I make AI drama videos from script to final edit, and my first episode reached 77K views with no paid ads. I also build automations for repetitive work, like the order bot for my family&#39;s bakery. <strong>As a Full Stack Developer, I work by vibe coding:</strong> I describe what to build, Claude Code writes the code, and I test it until it works.</p></div></div>
-      <div class="talk"><img src="img/james-helper.svg" width="610" height="570" alt="" loading="lazy"><div><p class="talk-say"><strong>As an Executive Virtual Assistant,</strong> I help with calendars, meetings, email, travel plans, and daily admin tasks. I finished executive and general virtual assistant training at ProVA in July 2026. I also did a 10-day IT support work immersion (OJT) at the Department of Public Works and Highways (DPWH) in March 2025, where I fixed printers, PCs, software, and Wi-Fi, and checked employee records.</p>
+      <div class="talk"><img src="img/james-maker.svg" width="610" height="570" alt="" loading="lazy"><div><p class="talk-say"><strong>I make AI videos, automations, and websites.</strong> My first AI drama episode reached 77K views with no paid ads. I work by vibe coding: Claude Code writes the code, and I test it until it works.</p></div></div>
+      <div class="talk"><img src="img/james-helper.svg" width="610" height="570" alt="" loading="lazy"><div><p class="talk-say"><strong>I can also keep your day organized.</strong> I help with calendars, meetings, email, and travel plans. I trained as a virtual assistant at ProVA and did a 10-day IT support work immersion at a government office (DPWH).</p>
       <div class="hero-actions">
         <button class="btn" type="button" data-modal-open="resume">View resume</button>
         <a class="btn btn-ghost" href="#services">View my skills</a>
